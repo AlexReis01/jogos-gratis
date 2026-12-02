@@ -1,0 +1,70 @@
+import unittest
+from datetime import datetime, timezone
+
+from notificar_jogos import extract_rows, normalize_offer, parse_datetime, valid_https_url, FeedError
+
+
+NOW = datetime(2026, 12, 2, 12, 0, tzinfo=timezone.utc)
+
+
+class OfferValidationTests(unittest.TestCase):
+    def sample(self, **changes):
+        item = {
+            "id": 123,
+            "title": "Jogo de teste",
+            "status": "Active",
+            "end_date": "2026-12-10 23:59:00",
+            "open_giveaway_url": "https://www.gamerpower.com/open/jogo-de-teste",
+            "gamerpower_url": "https://www.gamerpower.com/jogo-de-teste",
+            "platforms": "PC, Steam",
+            "type": "Game",
+        }
+        item.update(changes)
+        return item
+
+    def test_valid_offer_is_normalized(self):
+        result = normalize_offer(self.sample(), NOW)
+        self.assertEqual(result["id"], "123")
+        self.assertEqual(result["titulo"], "Jogo de teste")
+        self.assertTrue(result["link"].startswith("https://"))
+
+    def test_expired_offer_is_rejected(self):
+        result = normalize_offer(self.sample(end_date="2026-12-01 23:59:00"), NOW)
+        self.assertIsNone(result)
+
+    def test_broken_redirect_falls_back_to_offer_page(self):
+        result = normalize_offer(self.sample(open_giveaway_url="https://www.gamerpower.com/open/n-a"), NOW)
+        self.assertEqual(result["link"], "https://www.gamerpower.com/jogo-de-teste")
+
+    def test_invalid_external_or_http_link_is_rejected(self):
+        self.assertIsNone(normalize_offer(self.sample(open_giveaway_url="http://gamerpower.com/open/test", gamerpower_url=None), NOW))
+        self.assertIsNone(normalize_offer(self.sample(open_giveaway_url="https://malware.example/claim", gamerpower_url=None), NOW))
+
+    def test_missing_id_or_title_is_rejected(self):
+        self.assertIsNone(normalize_offer(self.sample(id=None), NOW))
+        self.assertIsNone(normalize_offer(self.sample(title=" "), NOW))
+
+    def test_non_active_offer_is_rejected(self):
+        self.assertIsNone(normalize_offer(self.sample(status="Ended"), NOW))
+
+    def test_datetime_handles_naive_utc_and_z(self):
+        self.assertEqual(parse_datetime("2026-12-02 12:00:00"), NOW)
+        self.assertEqual(parse_datetime("2026-12-02T12:00:00Z"), NOW)
+        self.assertIsNone(parse_datetime("N/A"))
+
+    def test_extract_rows_accepts_documented_shapes(self):
+        self.assertEqual(extract_rows([{"id": 1}]), [{"id": 1}])
+        self.assertEqual(extract_rows({"giveaways": [{"id": 2}]}), [{"id": 2}])
+        self.assertEqual(extract_rows({"status": 0}), [])
+
+    def test_extract_rows_rejects_unknown_payload(self):
+        with self.assertRaises(FeedError):
+            extract_rows({"unexpected": True})
+
+    def test_only_gamerpower_https_links_are_accepted(self):
+        self.assertIsNotNone(valid_https_url("https://www.gamerpower.com/open/test"))
+        self.assertIsNone(valid_https_url("https://example.com/open/test"))
+
+
+if __name__ == "__main__":
+    unittest.main()
