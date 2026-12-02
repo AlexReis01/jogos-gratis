@@ -38,6 +38,10 @@ class OfferValidationTests(unittest.TestCase):
         result = normalize_offer(self.sample(open_giveaway_url="https://www.gamerpower.com/open/n-a"), NOW)
         self.assertEqual(result["link"], "https://www.gamerpower.com/jogo-de-teste")
 
+    def test_plain_na_link_falls_back_to_offer_page(self):
+        result = normalize_offer(self.sample(open_giveaway_url="https://www.gamerpower.com/n-a"), NOW)
+        self.assertEqual(result["link"], "https://www.gamerpower.com/jogo-de-teste")
+
     def test_invalid_external_or_http_link_is_rejected(self):
         self.assertIsNone(normalize_offer(self.sample(open_giveaway_url="http://gamerpower.com/open/test", gamerpower_url=None), NOW))
         self.assertIsNone(normalize_offer(self.sample(open_giveaway_url="https://malware.example/claim", gamerpower_url=None), NOW))
