@@ -83,7 +83,7 @@ def valid_https_url(value: Any) -> str | None:
         return None
     if parsed.hostname.lower() not in {"gamerpower.com", "www.gamerpower.com"}:
         return None
-    if parsed.path.rstrip("/").lower() in {"", "/open/n-a", "/open/na", "/open/none"}:
+    if parsed.path.rstrip("/").lower() in {"", "/open/n-a", "/open/na", "/open/none", "/n-a", "/na", "/none"}:
         return None
     return value
 
