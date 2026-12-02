@@ -1,6 +1,6 @@
 {
   "ntfy_topic": "TROQUE-POR-UM-NOME-SECRETO",
-  "plataformas": ["steam", "epic-games-store", "gog", "ubisoft", "itchio", "ps4", "ps5", "xbox-one", "xbox-series-xs", "switch", "android", "ios"],
-  "tipos": ["game"],
+  "plataformas": ["steam", "epic-games-store", "gog", "ubisoft", "itchio", "xbox-one", "xbox-series-xs", "switch", "android", "ios"],
+  "tipos": ["game", "loot"],
   "primeira_execucao_silenciosa": true
 }
