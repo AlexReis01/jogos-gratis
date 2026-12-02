@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jogos Grátis</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jogos Grátis">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0f1115">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--txt:#14171c;--mut:#5b6472;--bd:#e3e6ea;--acc:#16a34a;--chip:#eceff3}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#181b21;--txt:#eef0f3;--mut:#9aa3b0;--bd:#262b33;--acc:#4ade80;--chip:#22262e}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--txt);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+header{padding:20px 16px 8px;max-width:1000px;margin:0 auto}
+h1{margin:0;font-size:26px}
+.sub{color:var(--mut);font-size:14px;margin-top:4px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;max-width:1000px;margin:0 auto}
+.chip{flex:none;border:0;background:var(--chip);color:var(--txt);padding:8px 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--acc);color:#06210f;font-weight:600}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;padding:8px 16px 32px;max-width:1000px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--chip);display:block}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.t{font-weight:600}
+.m{color:var(--mut);font-size:13px}
+.price s{opacity:.8}
+.btn{margin-top:auto;display:block;text-align:center;background:var(--acc);color:#06210f;font-weight:600;text-decoration:none;padding:10px;border-radius:10px}
+.vazio{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>Jogos Grátis</h1>
+  <div class="sub" id="status">Carregando…</div>
+</header>
+<div class="chips" id="chips"></div>
+<main id="lista"></main>
+<script>
+var jogos = [], filtro = "todas";
+
+function rotulo(p){ return p.trim(); }
+function plataformasDe(j){ return (j.plataformas || "").split(",").map(rotulo).filter(Boolean); }
+
+function desenharChips(){
+  var set = {};
+  jogos.forEach(function(j){ plataformasDe(j).forEach(function(p){ set[p] = true; }); });
+  var nomes = ["todas"].concat(Object.keys(set).sort());
+  var box = document.getElementById("chips");
+  box.innerHTML = "";
+  nomes.forEach(function(n){
+    var b = document.createElement("button");
+    b.className = "chip" + (n === filtro ? " on" : "");
+    b.textContent = n === "todas" ? "Todas" : n;
+    b.onclick = function(){ filtro = n; desenharChips(); desenharLista(); };
+    box.appendChild(b);
+  });
+}
+
+function desenharLista(){
+  var box = document.getElementById("lista");
+  box.innerHTML = "";
+  var vis = jogos.filter(function(j){ return filtro === "todas" || plataformasDe(j).indexOf(filtro) >= 0; });
+  if (!vis.length){
+    box.innerHTML = '<div class="vazio">Nenhum jogo grátis nesta plataforma agora.</div>';
+    return;
+  }
+  vis.forEach(function(j){
+    var c = document.createElement("div");
+    c.className = "card";
+    var fim = (j.fim && j.fim !== "N/A") ? "Termina: " + j.fim : "Sem data de término";
+    var img = document.createElement("img");
+    img.loading = "lazy"; img.alt = ""; img.referrerPolicy = "no-referrer";
+    if (j.imagem) img.src = j.imagem;
+    var b = document.createElement("div");
+    b.className = "body";
+    var t = document.createElement("div"); t.className = "t"; t.textContent = j.titulo || "Jogo";
+    var p = document.createElement("div"); p.className = "m"; p.textContent = j.plataformas || "";
+    var v = document.createElement("div"); v.className = "m price";
+    v.innerHTML = (j.valor && j.valor !== "N/A") ? "<s></s> grátis" : "Grátis";
+    if (j.valor && j.valor !== "N/A") v.querySelector("s").textContent = j.valor;
+    var f = document.createElement("div"); f.className = "m"; f.textContent = fim;
+    var a = document.createElement("a");
+    a.className = "btn"; a.textContent = "Resgatar"; a.href = j.link || "#";
+    a.target = "_blank"; a.rel = "noopener noreferrer";
+    b.append(t, p, v, f, a);
+    c.append(img, b);
+    box.appendChild(c);
+  });
+}
+
+function carregar(){
+  fetch("data.json?t=" + Date.now(), { cache: "no-store" })
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      jogos = d.jogos || [];
+      var quando = d.atualizado ? new Date(d.atualizado).toLocaleString("pt-BR") : "";
+      document.getElementById("status").textContent =
+        jogos.length + " jogo(s) grátis agora" + (quando ? " · última mudança em " + quando : "");
+      desenharChips(); desenharLista();
+    })
+    .catch(function(){
+      document.getElementById("status").textContent = "Não foi possível carregar os jogos. Tentando de novo em instantes…";
+    });
+}
+
+carregar();
+setInterval(carregar, 5 * 60 * 1000);
+document.addEventListener("visibilitychange", function(){ if (!document.hidden) carregar(); });
+</script>
+</body>
+</html>
