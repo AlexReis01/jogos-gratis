@@ -9,7 +9,7 @@
   function persistPlatforms(){ try { localStorage.setItem("notgames-kiko-platforms", JSON.stringify([...state.platforms])); } catch (_) {} }
   function clean(value){ return String(value == null ? "" : value).trim(); }
   function platformList(offer){ return clean(offer.plataformas || offer.platforms).split(",").map(x=>x.trim()).filter(Boolean); }
-  function normalizedType(offer){ const t=clean(offer.tipo || offer.type).toLowerCase(); if(t.includes("loot")||t.includes("dlc")||t.includes("item")) return "loot"; if(t.includes("beta")) return "beta"; return "game"; }
+  function normalizedType(offer){ const t=clean(offer.tipo || offer.type).toLowerCase(); if(t.includes("loot")||t.includes("dlc")||t.includes("item")) return "loot"; if(t.includes("beta") || t.includes("early access")) return "beta"; return "game"; }
   function offerId(offer){ return clean(offer.id || offer.link || offer.titulo || offer.title); }
   function expiry(offer){ const raw=clean(offer.fim || offer.end_date); if(!raw || raw.toLowerCase()==="n/a") return null; const d=new Date(raw.replace(" ","T")); return Number.isNaN(d.getTime()) ? null : d; }
   function isExpired(offer){ const d=expiry(offer); return d ? d.getTime() < Date.now() : false; }
