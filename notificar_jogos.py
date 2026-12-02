@@ -159,11 +159,11 @@ def fetch_offers(config: dict[str, Any]) -> list[dict[str, Any]]:
     if not isinstance(kinds, list) or not kinds:
         raise FeedError("Configure ao menos um tipo em config.json.")
 
-    # A documentação da rota /filter usa valores separados por espaço,
-    # codificados como '+' na query string (não pontos).
+    # A rota /filter exige listas separadas por ponto: steam.gog.epic-games-store
+    # e game.loot.beta. Espaços produzem filtro inválido e catálogo vazio.
     params = {
-        "platform": " ".join(str(value).strip() for value in platforms),
-        "type": " ".join(str(value).strip() for value in kinds),
+        "platform": ".".join(str(value).strip() for value in platforms),
+        "type": ".".join(str(value).strip() for value in kinds),
     }
     url = f"{API}?{urllib.parse.urlencode(params)}"
     rows = extract_rows(request_json(url))
@@ -232,10 +232,8 @@ def run() -> None:
     # Falha na fonte interrompe a execução antes de tocar em data.json/vistos.json.
     # Isso impede que um erro temporário apague o catálogo ou marque tudo como visto.
     offers = fetch_offers(config)
-    if not offers:
-        print("A fonte não retornou ofertas válidas; catálogo anterior preservado por segurança.")
-        return
-
+    # Uma resposta vazia válida significa que não há ofertas ativas para os
+    # filtros configurados. Publicar lista vazia remove ofertas antigas do site.
     seen = load_seen()
     first_run = not SEEN_FILE.exists()
     silent_first_run = first_run and config.get("primeira_execucao_silenciosa", True)
