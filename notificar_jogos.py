@@ -261,7 +261,14 @@ def run() -> None:
     seen = load_seen()
     first_run = not SEEN_FILE.exists()
     silent_first_run = first_run and config.get("primeira_execucao_silenciosa", True)
-    new_offers = [offer for offer in offers if offer["id"] not in set(seen)]
+    # Na primeira execução com fontes extras, importa o catálogo sem disparar
+    # dezenas de alertas antigos de uma só vez. Novas ofertas futuras serão avisadas.
+    extra_marker = "__fontes_extras_inicializadas__"
+    if extra_marker not in seen:
+        seen.extend(offer["id"] for offer in offers if offer.get("fonte") != "GamerPower")
+        seen.append(extra_marker)
+    seen_ids = set(seen)
+    new_offers = [offer for offer in offers if offer["id"] not in seen_ids]
 
     save_site(offers)
     # Marca cada ID apenas depois do envio confirmado. Se ntfy falhar no meio
