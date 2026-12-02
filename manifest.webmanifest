@@ -1,11 +1,18 @@
 {
+  "id": "./",
   "name": "NotGames Kiko",
   "short_name": "NotGames",
   "description": "Jogos, DLCs e conteúdos grátis por tempo limitado.",
+  "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
   "background_color": "#090910",
   "theme_color": "#090910",
-  "icons": [{ "src": "icone.png", "sizes": "512x512", "type": "image/png" }]
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "icone.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
 }
