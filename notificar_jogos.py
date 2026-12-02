@@ -222,6 +222,8 @@ def send_notification(topic: str, title: str, message: str, click_url: str | Non
 def run() -> None:
     config = json.loads(CONFIG_FILE.read_text(encoding="utf-8"))
     topic = os.environ.get("NTFY_TOPIC") or config.get("ntfy_topic")
+    if topic == "TROQUE-POR-UM-NOME-SECRETO":
+        topic = None
     if "--teste" in sys.argv:
         if not topic or topic == "TROQUE-POR-UM-NOME-SECRETO":
             raise SystemExit("Configure o segredo NTFY_TOPIC para testar notificações.")
