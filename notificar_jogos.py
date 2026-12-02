@@ -16,6 +16,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from fontes_extras import fetch_extra_offers
+
 BASE = Path(__file__).parent
 CONFIG_FILE = BASE / "config.json"
 SEEN_FILE = BASE / "vistos.json"
@@ -246,6 +248,15 @@ def run() -> None:
     # Falha na fonte interrompe a execução antes de tocar em data.json/vistos.json.
     # Isso impede que um erro temporário apague o catálogo ou marque tudo como visto.
     offers = fetch_offers(config)
+    # Mantém o GamerPower e complementa com feeds de Epic, Steam, GOG e itch.io.
+    extra_offers = fetch_extra_offers()
+    known = {(offer.get("titulo", "").casefold(), offer.get("plataformas", "").casefold()) for offer in offers}
+    for offer in extra_offers:
+        key = (offer.get("titulo", "").casefold(), offer.get("plataformas", "").casefold())
+        if key not in known:
+            offers.append(offer)
+            known.add(key)
+    offers.sort(key=lambda offer: (offer.get("publicado") or "", offer.get("titulo", "").casefold()), reverse=True)
     guard_empty_catalog(offers)
     seen = load_seen()
     first_run = not SEEN_FILE.exists()
