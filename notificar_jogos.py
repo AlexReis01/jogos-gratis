@@ -222,10 +222,9 @@ def send_notification(topic: str, title: str, message: str, click_url: str | Non
 def run() -> None:
     config = json.loads(CONFIG_FILE.read_text(encoding="utf-8"))
     topic = os.environ.get("NTFY_TOPIC") or config.get("ntfy_topic")
-    if not topic or topic == "TROQUE-POR-UM-NOME-SECRETO":
-        raise SystemExit("Configure o segredo NTFY_TOPIC no GitHub Actions.")
-
     if "--teste" in sys.argv:
+        if not topic or topic == "TROQUE-POR-UM-NOME-SECRETO":
+            raise SystemExit("Configure o segredo NTFY_TOPIC para testar notificações.")
         send_notification(topic, "Teste NotGames Kiko", "As notificações estão funcionando!")
         print("Notificação de teste enviada.")
         return
@@ -244,7 +243,7 @@ def run() -> None:
 
     save_site(offers)
     for offer in reversed(new_offers):
-        if not silent_first_run:
+        if topic and not silent_first_run:
             end_label = offer.get("fim") or "prazo não informado"
             message = (
                 f'{offer.get("plataformas") or "Plataforma não informada"}\n'
