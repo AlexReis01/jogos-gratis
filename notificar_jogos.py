@@ -180,6 +180,18 @@ def fetch_offers(config: dict[str, Any]) -> list[dict[str, Any]]:
     )
 
 
+def guard_empty_catalog(offers: list[dict[str, Any]]) -> None:
+    """Preserva o último catálogo quando a fonte retorna zero ofertas inesperadamente."""
+    if offers or not DATA_FILE.exists():
+        return
+    try:
+        previous = json.loads(DATA_FILE.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return
+    if isinstance(previous, dict) and isinstance(previous.get("jogos"), list) and previous["jogos"]:
+        raise FeedError("A fonte retornou zero ofertas; o catálogo anterior foi preservado.")
+
+
 def save_site(offers: list[dict[str, Any]]) -> None:
     old: dict[str, Any] = {}
     if DATA_FILE.exists():
@@ -234,8 +246,7 @@ def run() -> None:
     # Falha na fonte interrompe a execução antes de tocar em data.json/vistos.json.
     # Isso impede que um erro temporário apague o catálogo ou marque tudo como visto.
     offers = fetch_offers(config)
-    # Uma resposta vazia válida significa que não há ofertas ativas para os
-    # filtros configurados. Publicar lista vazia remove ofertas antigas do site.
+    guard_empty_catalog(offers)
     seen = load_seen()
     first_run = not SEEN_FILE.exists()
     silent_first_run = first_run and config.get("primeira_execucao_silenciosa", True)
