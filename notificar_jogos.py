@@ -240,6 +240,8 @@ def run() -> None:
     new_offers = [offer for offer in offers if offer["id"] not in set(seen)]
 
     save_site(offers)
+    # Marca cada ID apenas depois do envio confirmado. Se ntfy falhar no meio
+    # do lote, os alertas já enviados não se repetem na próxima execução.
     for offer in reversed(new_offers):
         if topic and not silent_first_run:
             end_label = offer.get("fim") or "prazo não informado"
@@ -250,12 +252,17 @@ def run() -> None:
             )
             send_notification(topic, f'Grátis: {offer["titulo"]}', message, offer["link"])
             print("Avisado:", offer["titulo"])
-
-    seen.extend(offer["id"] for offer in new_offers)
-    SEEN_FILE.write_text(
-        json.dumps(list(dict.fromkeys(seen))[-MAX_VISTOS:], ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
+        seen.append(offer["id"])
+        seen = list(dict.fromkeys(seen))[-MAX_VISTOS:]
+        SEEN_FILE.write_text(
+            json.dumps(seen, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+    if not new_offers:
+        SEEN_FILE.write_text(
+            json.dumps(list(dict.fromkeys(seen))[-MAX_VISTOS:], ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
     print(f"{len(offers)} oferta(s) válidas; {len(new_offers)} novidade(s).")
 
 
