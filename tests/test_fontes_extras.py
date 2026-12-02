@@ -1,0 +1,45 @@
+import unittest
+from datetime import datetime, timezone
+
+from fontes_extras import parse_feed
+
+
+class ExtraFeedTests(unittest.TestCase):
+    def test_rss_item_is_normalized_with_image_and_source(self):
+        feed = """<?xml version="1.0"?>
+        <rss version="2.0"><channel><item>
+          <title>Jogo grátis de teste</title>
+          <link>https://store.example/game</link>
+          <guid>https://store.example/game</guid>
+          <pubDate>Wed, 02 Dec 2026 12:00:00 GMT</pubDate>
+          <description><![CDATA[<img src="https://cdn.example/cover.jpg" />]]></description>
+        </item></channel></rss>"""
+        now = datetime(2026, 12, 2, 13, 0, tzinfo=timezone.utc)
+        result = parse_feed(feed, "Teste", "PC, Steam", now=now)
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0]["titulo"], "Jogo grátis de teste")
+        self.assertEqual(result[0]["imagem"], "https://cdn.example/cover.jpg")
+        self.assertEqual(result[0]["fonte"], "Teste")
+
+    def test_old_community_posts_are_ignored(self):
+        feed = """<rss><channel><item>
+          <title>Oferta antiga</title>
+          <link>https://store.example/old</link>
+          <pubDate>Wed, 01 Oct 2026 12:00:00 GMT</pubDate>
+        </item></channel></rss>"""
+        now = datetime(2026, 12, 2, 13, 0, tzinfo=timezone.utc)
+        self.assertEqual(parse_feed(feed, "Teste", "PC, Steam", now=now), [])
+
+    def test_permanent_free_feed_keeps_older_entries(self):
+        feed = """<rss><channel><item>
+          <title>Jogo sempre grátis</title>
+          <link>https://itch.io/game</link>
+          <pubDate>Wed, 01 Oct 2026 12:00:00 GMT</pubDate>
+        </item></channel></rss>"""
+        now = datetime(2026, 12, 2, 13, 0, tzinfo=timezone.utc)
+        result = parse_feed(feed, "itch.io", "PC, itch.io", permanent_free=True, now=now)
+        self.assertEqual(len(result), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()
