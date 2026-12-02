@@ -1,9 +1,11 @@
 {
-  "name": "Jogos Grátis",
-  "short_name": "Jogos Grátis",
+  "name": "NotGames Kiko",
+  "short_name": "NotGames",
+  "description": "Jogos, DLCs e conteúdos grátis por tempo limitado.",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#0f1115",
-  "theme_color": "#0f1115",
+  "background_color": "#090910",
+  "theme_color": "#090910",
   "icons": [{ "src": "icone.png", "sizes": "512x512", "type": "image/png" }]
 }
