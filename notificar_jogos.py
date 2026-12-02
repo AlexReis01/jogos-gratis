@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Busca jogos grátis nas plataformas escolhidas, atualiza o site (data.json)
-e avisa no iPhone via ntfy quando aparece algo novo.
+"""Atualiza o catálogo NotGames Kiko e envia alertas sem apagar dados válidos.
 
-Fonte dos dados: GamerPower (https://www.gamerpower.com) - API gratuita.
-Uso:  python notificar_jogos.py            -> atualiza o site e notifica novidades
-      python notificar_jogos.py --teste    -> envia uma notificação de teste
+Fonte: GamerPower API (https://www.gamerpower.com/api-read).
+A API exige atribuição com link para GamerPower.
 """
+from __future__ import annotations
+
 import json
 import os
 import sys
@@ -14,6 +14,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Any
 
 BASE = Path(__file__).parent
 CONFIG_FILE = BASE / "config.json"
@@ -21,108 +22,249 @@ SEEN_FILE = BASE / "vistos.json"
 DATA_FILE = BASE / "data.json"
 API = "https://www.gamerpower.com/api/filter"
 NTFY = "https://ntfy.sh"
-MAX_VISTOS = 500
+MAX_VISTOS = 1500
+USER_AGENT = "NotGamesKiko/1.0 (+https://github.com/AlexReis01/jogos-gratis)"
 
 
-def http_json(url, data=None):
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(data).encode("utf-8") if data is not None else None,
-        headers={"Content-Type": "application/json", "User-Agent": "jogos-gratis-notificador"},
-    )
+class FeedError(RuntimeError):
+    """A fonte respondeu com dados inválidos; o último catálogo deve ser preservado."""
+
+
+def request_json(url: str, payload: dict[str, Any] | None = None) -> Any:
+    body = json.dumps(payload).encode("utf-8") if payload is not None else None
+    headers = {"User-Agent": USER_AGENT, "Accept": "application/json"}
+    if body is not None:
+        headers["Content-Type"] = "application/json; charset=utf-8"
+    request = urllib.request.Request(url, data=body, headers=headers)
     try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            body = resp.read().decode("utf-8")
-    except urllib.error.HTTPError as e:
-        if e.code in (201, 404):  # a API usa isso para "nada encontrado"
+        with urllib.request.urlopen(request, timeout=35) as response:
+            raw = response.read().decode("utf-8")
+    except urllib.error.HTTPError as error:
+        # GamerPower usa 201 para indicar que não há resultados para um filtro.
+        if error.code == 201 and payload is None:
             return []
         raise
-    return json.loads(body) if body.strip() else []
+    if not raw.strip():
+        return []
+    try:
+        return json.loads(raw)
+    except json.JSONDecodeError as error:
+        raise FeedError("A API retornou conteúdo que não é JSON válido.") from error
 
 
-def buscar_promocoes(plataformas, tipos):
-    params = {"platform": ".".join(plataformas), "type": ".".join(tipos), "sort-by": "date"}
-    dados = http_json(f"{API}?{urllib.parse.urlencode(params)}")
-    # Quando não há resultados a API devolve um objeto com "status": 0
-    lista = dados if isinstance(dados, list) else []
-    return [g for g in lista if g.get("status", "Active") == "Active"]
+def parse_datetime(value: Any) -> datetime | None:
+    text = str(value or "").strip()
+    if not text or text.lower() in {"n/a", "na", "none", "null", "tba"}:
+        return None
+    try:
+        parsed = datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError:
+        try:
+            parsed = datetime.strptime(text, "%Y-%m-%d %H:%M:%S")
+        except ValueError:
+            return None
+    if parsed.tzinfo is None:
+        # GamerPower publica datas em UTC.
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed.astimezone(timezone.utc)
 
 
-def link_de(g):
-    return g.get("open_giveaway_url") or g.get("open_giveaway") or g.get("gamerpower_url")
+def valid_https_url(value: Any) -> str | None:
+    if not isinstance(value, str):
+        return None
+    value = value.strip()
+    try:
+        parsed = urllib.parse.urlparse(value)
+    except ValueError:
+        return None
+    if parsed.scheme != "https" or not parsed.hostname:
+        return None
+    if parsed.username or parsed.password:
+        return None
+    if parsed.hostname.lower() not in {"gamerpower.com", "www.gamerpower.com"}:
+        return None
+    if parsed.path.rstrip("/").lower() in {"", "/open/n-a", "/open/na", "/open/none"}:
+        return None
+    return value
 
 
-def salvar_site(jogos):
-    """Grava data.json; só muda a data de atualização se o conteúdo mudou."""
-    itens = [
-        {
-            "id": g.get("id"),
-            "titulo": g.get("title"),
-            "valor": g.get("worth"),
-            "plataformas": g.get("platforms"),
-            "fim": g.get("end_date"),
-            "imagem": g.get("thumbnail") or g.get("image"),
-            "link": link_de(g),
-            "publicado": g.get("published_date"),
-            "tipo": g.get("type"),
-        }
-        for g in jogos
-    ]
-    atual = {"atualizado": datetime.now(timezone.utc).isoformat(timespec="seconds"), "jogos": itens}
+def extract_rows(payload: Any) -> list[dict[str, Any]]:
+    if isinstance(payload, list):
+        rows = payload
+    elif isinstance(payload, dict):
+        if payload.get("status") == 0:
+            return []
+        rows = payload.get("giveaways", payload.get("data", payload.get("results")))
+        if rows is None:
+            raise FeedError("A resposta da GamerPower não contém a lista de ofertas esperada.")
+    else:
+        raise FeedError("Formato inesperado recebido da GamerPower.")
+    if not isinstance(rows, list):
+        raise FeedError("A lista de ofertas recebida não é válida.")
+    if any(not isinstance(row, dict) for row in rows):
+        raise FeedError("A API retornou uma oferta em formato inválido.")
+    return rows
+
+
+def normalize_offer(raw: dict[str, Any], now: datetime | None = None) -> dict[str, Any] | None:
+    now = now or datetime.now(timezone.utc)
+    title = str(raw.get("title") or raw.get("titulo") or "").strip()
+    offer_id = str(raw.get("id") or "").strip()
+    if not title or not offer_id:
+        return None
+
+    status = str(raw.get("status") or "active").strip().lower()
+    if status not in {"active", "live", "1", "true"}:
+        return None
+
+    end_raw = raw.get("end_date") or raw.get("fim")
+    end = parse_datetime(end_raw)
+    if end and end <= now:
+        return None
+
+    # A API pode devolver um redirect quebrado (ex.: /open/n-a).
+    # Nesse caso, só usamos a página de detalhes válida da própria GamerPower.
+    link = valid_https_url(raw.get("open_giveaway_url") or raw.get("link"))
+    if not link:
+        link = valid_https_url(raw.get("gamerpower_url") or raw.get("url"))
+    if not link:
+        return None
+
+    image = raw.get("thumbnail") or raw.get("image") or raw.get("imagem")
+    image_url = valid_https_url(image)
+    platforms = str(raw.get("platforms") or raw.get("plataformas") or "").strip()
+    kind = str(raw.get("type") or raw.get("tipo") or "Game").strip()
+    worth = str(raw.get("worth") or raw.get("valor") or "").strip()
+
+    return {
+        "id": offer_id,
+        "titulo": title,
+        "valor": worth if worth and worth.lower() != "n/a" else "",
+        "plataformas": platforms,
+        "fim": end.isoformat(timespec="seconds").replace("+00:00", "Z") if end else "",
+        "imagem": image_url or "",
+        "link": link,
+        "publicado": str(raw.get("published_date") or raw.get("publicado") or "").strip(),
+        "tipo": kind,
+        "fonte": "GamerPower",
+        "fonte_url": "https://www.gamerpower.com",
+    }
+
+
+def fetch_offers(config: dict[str, Any]) -> list[dict[str, Any]]:
+    platforms = config.get("plataformas", ["steam", "epic-games-store", "gog"])
+    kinds = config.get("tipos", ["game", "loot", "beta"])
+    if not isinstance(platforms, list) or not platforms:
+        raise FeedError("Configure ao menos uma plataforma em config.json.")
+    if not isinstance(kinds, list) or not kinds:
+        raise FeedError("Configure ao menos um tipo em config.json.")
+
+    # A documentação da rota /filter usa valores separados por espaço,
+    # codificados como '+' na query string (não pontos).
+    params = {
+        "platform": " ".join(str(value).strip() for value in platforms),
+        "type": " ".join(str(value).strip() for value in kinds),
+    }
+    url = f"{API}?{urllib.parse.urlencode(params)}"
+    rows = extract_rows(request_json(url))
+    now = datetime.now(timezone.utc)
+    normalized: dict[str, dict[str, Any]] = {}
+    for row in rows:
+        offer = normalize_offer(row, now)
+        if offer:
+            normalized[offer["id"]] = offer
+    return sorted(
+        normalized.values(),
+        key=lambda offer: (offer.get("publicado") or "", offer["titulo"].casefold()),
+        reverse=True,
+    )
+
+
+def save_site(offers: list[dict[str, Any]]) -> None:
+    old: dict[str, Any] = {}
     if DATA_FILE.exists():
-        antigo = json.loads(DATA_FILE.read_text(encoding="utf-8"))
-        if antigo.get("jogos") == itens:
-            atual["atualizado"] = antigo.get("atualizado", atual["atualizado"])
-    DATA_FILE.write_text(json.dumps(atual, ensure_ascii=False, indent=1), encoding="utf-8")
+        try:
+            old = json.loads(DATA_FILE.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            old = {}
+    # A atualização só muda quando o conteúdo muda, para evitar commits inúteis.
+    updated_at = old.get("atualizado")
+    if old.get("jogos") != offers or not updated_at:
+        updated_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    DATA_FILE.write_text(
+        json.dumps({"atualizado": updated_at, "jogos": offers}, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
 
 
-def carregar_vistos():
-    if SEEN_FILE.exists():
-        return json.loads(SEEN_FILE.read_text(encoding="utf-8"))
-    return []
+def load_seen() -> list[str]:
+    if not SEEN_FILE.exists():
+        return []
+    try:
+        data = json.loads(SEEN_FILE.read_text(encoding="utf-8"))
+        return [str(value) for value in data] if isinstance(data, list) else []
+    except (OSError, json.JSONDecodeError):
+        return []
 
 
-def enviar(topico, titulo, mensagem, link=None):
-    payload = {"topic": topico, "title": titulo, "message": mensagem, "tags": ["video_game"]}
-    if link:
-        payload["click"] = link
-    http_json(NTFY, payload)
+def send_notification(topic: str, title: str, message: str, click_url: str | None = None) -> None:
+    payload: dict[str, Any] = {
+        "topic": topic,
+        "title": title,
+        "message": message,
+        "tags": ["video_game"],
+    }
+    if click_url:
+        payload["click"] = click_url
+    request_json(NTFY, payload)
 
 
-def main():
+def run() -> None:
     config = json.loads(CONFIG_FILE.read_text(encoding="utf-8"))
-    topico = os.environ.get("NTFY_TOPIC") or config.get("ntfy_topic")
-    if not topico or topico == "TROQUE-POR-UM-NOME-SECRETO":
-        sys.exit("Defina o tópico do ntfy no config.json ou na variável NTFY_TOPIC.")
+    topic = os.environ.get("NTFY_TOPIC") or config.get("ntfy_topic")
+    if not topic or topic == "TROQUE-POR-UM-NOME-SECRETO":
+        raise SystemExit("Configure o segredo NTFY_TOPIC no GitHub Actions.")
 
     if "--teste" in sys.argv:
-        enviar(topico, "Teste", "As notificações de jogos grátis estão funcionando!")
+        send_notification(topic, "Teste NotGames Kiko", "As notificações estão funcionando!")
         print("Notificação de teste enviada.")
         return
 
-    plataformas = config.get("plataformas", ["steam", "epic-games-store", "gog"])
-    tipos = config.get("tipos", ["game"])
-    primeira_vez = not SEEN_FILE.exists()
-    silenciosa = primeira_vez and config.get("primeira_execucao_silenciosa", True)
-    vistos = carregar_vistos()
+    # Falha na fonte interrompe a execução antes de tocar em data.json/vistos.json.
+    # Isso impede que um erro temporário apague o catálogo ou marque tudo como visto.
+    offers = fetch_offers(config)
+    if not offers:
+        print("A fonte não retornou ofertas válidas; catálogo anterior preservado por segurança.")
+        return
 
-    jogos = buscar_promocoes(plataformas, tipos)
-    salvar_site(jogos)
+    seen = load_seen()
+    first_run = not SEEN_FILE.exists()
+    silent_first_run = first_run and config.get("primeira_execucao_silenciosa", True)
+    new_offers = [offer for offer in offers if offer["id"] not in set(seen)]
 
-    novos = [g for g in jogos if g.get("id") not in vistos]
-    for g in reversed(novos):  # do mais antigo para o mais novo
-        if not silenciosa:
-            msg = (
-                f"{g.get('platforms', '')}\nValia {g.get('worth', 'N/A')}. "
-                f"Termina: {g.get('end_date', 'N/A')}\nFonte: GamerPower"
+    save_site(offers)
+    for offer in reversed(new_offers):
+        if not silent_first_run:
+            end_label = offer.get("fim") or "prazo não informado"
+            message = (
+                f'{offer.get("plataformas") or "Plataforma não informada"}\n'
+                f'Valor original: {offer.get("valor") or "não informado"}\n'
+                f'Prazo: {end_label}\nFonte: GamerPower'
             )
-            enviar(topico, f"Grátis: {g.get('title', 'Jogo')}", msg, link_de(g))
-            print("Notificado:", g.get("title"))
-        vistos.append(g["id"])
+            send_notification(topic, f'Grátis: {offer["titulo"]}', message, offer["link"])
+            print("Avisado:", offer["titulo"])
 
-    SEEN_FILE.write_text(json.dumps(vistos[-MAX_VISTOS:]), encoding="utf-8")
-    print(f"{len(jogos)} jogo(s) no site, {len(novos)} novidade(s)" + (" (1ª execução, sem avisos)." if silenciosa else "."))
+    seen.extend(offer["id"] for offer in new_offers)
+    SEEN_FILE.write_text(
+        json.dumps(list(dict.fromkeys(seen))[-MAX_VISTOS:], ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    print(f"{len(offers)} oferta(s) válidas; {len(new_offers)} novidade(s).")
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        run()
+    except (FeedError, urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as error:
+        print(f"ERRO: {error}", file=sys.stderr)
+        sys.exit(1)
