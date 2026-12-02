@@ -1,4 +1,4 @@
-name: Jogos grátis
+name: Jogos grátis - atualizar NotGames Kiko
 
 on:
   schedule:
@@ -12,7 +12,10 @@ jobs:
   checar:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Baixar a branch NotGames Kiko
+        uses: actions/checkout@v4
+        with:
+          ref: notgames-kiko
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -20,9 +23,9 @@ jobs:
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python notificar_jogos.py
-      - name: Salvar dados do site e lista de avisados
+      - name: Salvar dados somente na branch NotGames Kiko
         run: |
-          git config user.name "bot-jogos"
-          git config user.email "bot-jogos@users.noreply.github.com"
+          git config user.name "notgames-kiko-bot"
+          git config user.email "notgames-kiko-bot@users.noreply.github.com"
           git add vistos.json data.json
-          git diff --cached --quiet || (git commit -m "Atualiza vistos" && git push)
+          git diff --cached --quiet || (git commit -m "Atualiza catálogo de ofertas" && git push origin HEAD:notgames-kiko)
