@@ -252,8 +252,14 @@ def run() -> None:
                 f'Valor original: {offer.get("valor") or "não informado"}\n'
                 f'Prazo: {end_label}\nFonte: GamerPower'
             )
-            send_notification(topic, f'Grátis: {offer["titulo"]}', message, offer["link"])
-            print("Avisado:", offer["titulo"])
+            try:
+                send_notification(topic, f'Grátis: {offer["titulo"]}', message, offer["link"])
+                print("Avisado:", offer["titulo"])
+            except (urllib.error.URLError, TimeoutError, OSError) as error:
+                # Falha no provedor de notificações nunca deve impedir a publicação
+                # do catálogo. O ID fica pendente para uma tentativa posterior.
+                print(f"AVISO: notificação não enviada ({error}); catálogo será publicado.")
+                continue
         seen.append(offer["id"])
         seen = list(dict.fromkeys(seen))[-MAX_VISTOS:]
         SEEN_FILE.write_text(
