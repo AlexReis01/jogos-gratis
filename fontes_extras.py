@@ -21,7 +21,7 @@ HEADERS = {
 }
 FEEDS = (
     ("Epic Games", "PC, Epic Games Store", "https://feed.eikowagenknecht.com/lootscraper_epic_game.xml", False),
-    ("Steam", "PC, Steam", "https://steamcommunity.com/groups/freegamesfinders/rss/", False),
+    ("Free Games Finders", "PC, Free Games Finders", "https://steamcommunity.com/groups/freegamesfinders/rss/", False),
     ("GOG", "PC, GOG", "https://freegogpcgames.com/feed/", False),
     ("itch.io", "PC, itch.io", "https://itch.io/games/newest/free.xml", True),
 )
@@ -102,13 +102,23 @@ def parse_feed(xml_text: str, source: str, platforms: str, permanent_free: bool 
             continue
         description = " ".join((child.text or "") for child in entry.iter()
                                if _local_name(child.tag) in {"description", "encoded", "summary", "content"})
+        clean_title = html.unescape(re.sub(r"<[^>]+>", "", title)).strip()
+        item_platforms = platforms
+        if source == "Free Games Finders":
+            hint = (clean_title + " " + description).casefold()
+            if "epic games" in hint or "epic store" in hint:
+                item_platforms = "PC, Epic Games Store"
+            elif "gog" in hint:
+                item_platforms = "PC, GOG"
+            elif "steam" in hint or "fanatical" in hint:
+                item_platforms = "PC, Steam"
         image = _find_image(entry, description)
         identifier = hashlib.sha256(link.encode("utf-8")).hexdigest()[:16]
         offers.append({
             "id": f"{source.lower().replace(' ', '-')}-{identifier}",
-            "titulo": html.unescape(re.sub(r"<[^>]+>", "", title)).strip(),
+            "titulo": clean_title,
             "valor": "",
-            "plataformas": platforms,
+            "plataformas": item_platforms,
             "fim": "",
             "imagem": image,
             "link": link,
