@@ -42,18 +42,36 @@
     const card=document.createElement("article"); card.className="offer-card";
     const cover=document.createElement("div"); cover.className="cover";
     const imageUrl=safeUrl(offer.imagem || offer.image);
-    if(imageUrl){ const img=document.createElement("img"); img.src=imageUrl; img.alt=""; img.loading="lazy"; img.referrerPolicy="no-referrer"; img.onerror=()=>img.remove(); cover.appendChild(img); }
+    if(imageUrl){
+      const img=document.createElement("img");
+      img.alt="";
+      img.loading="lazy";
+      img.decoding="async";
+      let triedProxy=false;
+      img.addEventListener("error",()=>{
+        if(!triedProxy){
+          triedProxy=true;
+          img.src="https://images.weserv.nl/?url="+encodeURIComponent(imageUrl)+"&w=640&h=360&fit=cover&output=webp";
+          return;
+        }
+        img.remove();
+        cover.classList.add("image-unavailable");
+      });
+      img.src=imageUrl;
+      cover.appendChild(img);
+    }
     const label=document.createElement("span"); label.className="type-label"; label.textContent=({game:"JOGO",loot:"ITEM / DLC",beta:"BETA"})[normalizedType(offer)]; cover.appendChild(label);
     const save=document.createElement("button"); save.type="button"; save.className="save-button"+(state.saved.has(offerId(offer))?" saved":""); save.textContent=state.saved.has(offerId(offer))?"♥":"♡"; save.setAttribute("aria-label",state.saved.has(offerId(offer))?"Remover dos salvos":"Salvar oferta"); save.addEventListener("click",()=>toggleSaved(offer)); cover.appendChild(save);
     const content=document.createElement("div"); content.className="offer-content";
     const platform=document.createElement("div"); platform.className="platform-name"; platform.textContent=platformList(offer).join(" · ") || "Plataforma não informada";
+    const source=document.createElement("div"); source.className="source-name"; source.textContent=offer.fonte ? "Fonte: "+offer.fonte : "";
     const title=document.createElement("h3"); title.textContent=escapeText(offer.titulo || offer.title || "Oferta grátis");
     const meta=document.createElement("div"); meta.className="offer-meta";
     const end=document.createElement("span"); end.textContent=formatExpiry(offer);
     const price=document.createElement("span"); price.className="price-line"; const original=clean(offer.valor || offer.original_price); price.textContent=original && original!=="N/A" ? original+" → GRÁTIS" : "GRÁTIS";
     meta.append(end,price);
     const link=safeUrl(offer.link || offer.url); const action=document.createElement("a"); action.className="claim-button"; action.textContent="RESGATAR OFERTA ↗"; action.href=link || "#"; action.target="_blank"; action.rel="noopener noreferrer"; if(!link){action.setAttribute("aria-disabled","true");action.style.opacity=".5";action.addEventListener("click",e=>e.preventDefault());}
-    content.append(platform,title,meta,action); card.append(cover,content); return card;
+    content.append(platform,source,title,meta,action); card.append(cover,content); return card;
   }
   function visibleOffers(){
     return state.offers.filter(o=>{
