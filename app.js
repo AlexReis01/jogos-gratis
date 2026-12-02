@@ -61,7 +61,7 @@
       if(state.type==="saved" && !state.saved.has(offerId(o))) return false;
       if(["game","loot","beta"].includes(state.type) && normalizedType(o)!==state.type) return false;
       const offerPlatforms=platformList(o);
-      if(!offerPlatforms.some(name=>state.platforms.has(name))) return false;
+      if(state.platforms.size < platformCatalog.length && !offerPlatforms.some(name=>state.platforms.has(name))) return false;
       const hay=[o.titulo,o.title,o.plataformas,o.platforms,o.tipo,o.type].join(" ").toLocaleLowerCase("pt-BR");
       return !state.query || hay.includes(state.query);
     });
