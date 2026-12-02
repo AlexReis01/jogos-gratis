@@ -35,4 +35,11 @@ jobs:
           git config user.name "notgames-kiko-bot"
           git config user.email "notgames-kiko-bot@users.noreply.github.com"
           git add data.json vistos.json
-          git diff --cached --quiet || (git commit -m "Atualiza catálogo de ofertas" && git push)
+          if git diff --cached --quiet; then
+            echo "Nenhuma mudança no catálogo."
+            exit 0
+          fi
+          git commit -m "Atualiza catálogo de ofertas"
+          # Incorpora commits feitos enquanto a atualização automática rodava.
+          git pull --rebase origin notgames-kiko
+          git push origin HEAD:notgames-kiko
