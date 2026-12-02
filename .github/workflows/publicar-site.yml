@@ -3,9 +3,6 @@ name: Publicar NotGames Kiko
 on:
   push:
     branches: [notgames-kiko]
-    paths-ignore:
-      - "data.json"
-      - "vistos.json"
   workflow_dispatch:
 
 permissions:
