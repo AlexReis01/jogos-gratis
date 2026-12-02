@@ -1,9 +1,10 @@
 import unittest
+import json
 from unittest.mock import patch
 import urllib.parse
 from datetime import datetime, timezone
 
-from notificar_jogos import extract_rows, normalize_offer, parse_datetime, valid_https_url, fetch_offers, FeedError
+from notificar_jogos import extract_rows, normalize_offer, parse_datetime, valid_https_url, fetch_offers, guard_empty_catalog, FeedError
 
 
 NOW = datetime(2026, 12, 2, 12, 0, tzinfo=timezone.utc)
@@ -78,6 +79,18 @@ class OfferValidationTests(unittest.TestCase):
         params = urllib.parse.parse_qs(urllib.parse.urlparse(called_url).query)
         self.assertEqual(params["platform"], ["steam.epic-games-store.gog.ubisoft"])
         self.assertEqual(params["type"], ["game.loot"])
+
+    @patch("notificar_jogos.DATA_FILE")
+    def test_empty_feed_preserves_previous_catalog(self, data_file):
+        data_file.exists.return_value = True
+        data_file.read_text.return_value = json.dumps({"jogos": [{"id": "123"}]})
+        with self.assertRaisesRegex(FeedError, "catálogo anterior foi preservado"):
+            guard_empty_catalog([])
+
+    @patch("notificar_jogos.DATA_FILE")
+    def test_empty_feed_is_allowed_when_no_previous_catalog_exists(self, data_file):
+        data_file.exists.return_value = False
+        guard_empty_catalog([])
 
     def test_only_gamerpower_https_links_are_accepted(self):
         self.assertIsNotNone(valid_https_url("https://www.gamerpower.com/open/test"))
