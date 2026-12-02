@@ -1,25 +1,20 @@
 # NotGames Kiko
 
-Central de ofertas temporariamente gratuitas para jogos, DLCs, itens e conteúdos digitais.
+Aplicação web responsiva para encontrar jogos, DLCs e conteúdos gratuitos por tempo limitado.
 
-## Estado atual
-Primeira base visual e funcional:
-- Interface responsiva em português, tema escuro e identidade roxa.
-- Leitura de ofertas de `data.json`, mantendo compatibilidade com o formato legado `{ atualizado, jogos: [] }`.
-- Busca, filtros por plataforma e categoria.
-- Lista pessoal de ofertas salvas no dispositivo.
-- Atualização manual e automática, estados de carregamento, vazio e erro.
-- Links externos com proteções básicas.
+## Usar
+Abra o site publicado no navegador. No computador, use normalmente. No iPhone, abra pelo Safari, toque em **Compartilhar** e escolha **Adicionar à Tela de Início**.
+
+O botão **Instalar app** mostra as instruções no iPhone e usa a instalação nativa quando o navegador oferece essa opção.
+
+## PWA e funcionamento offline
+- Manifesto para instalação como aplicativo.
+- Service worker para guardar a estrutura da aplicação e permitir abrir a interface quando estiver sem conexão.
+- A lista de ofertas sempre tenta ser atualizada pela rede; se estiver offline, ela não é apresentada como atualizada.
+- Preferências de ofertas salvas ficam no armazenamento local do navegador.
+
+## Dados
+A interface lê `data.json`, aceitando o formato legado `{ "atualizado": "...", "jogos": [] }` e o formato `{ "updated_at": "...", "offers": [] }`.
 
 ## Desenvolvimento
-O projeto antigo permanece preservado na branch `main`. O novo trabalho está isolado em `notgames-kiko`.
-
-## Próximas etapas
-1. Auditar e corrigir coleta de dados, validade e datas de expiração.
-2. Ampliar fontes para lojas e plataformas oficiais.
-3. Adicionar preferências e notificações sem duplicidade, incluindo alertas de encerramento.
-4. Criar testes automatizados para normalização, filtros, expiração e deduplicação.
-5. Refinar instalação PWA e criar ícones próprios.
-
-## Importante
-A interface exibe somente registros recebidos em `data.json`. Fontes adicionais e notificações novas ainda não foram implementadas nesta etapa.
+A interface está em HTML, CSS e JavaScript sem dependências de build. O projeto está em evolução; integrações adicionais, coleta ampliada de fontes e testes automatizados ainda serão implementados.
