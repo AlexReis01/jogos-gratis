@@ -18,7 +18,8 @@
   ],
   "tipos": [
     "game",
-    "loot"
+    "loot",
+    "beta"
   ],
   "primeira_execucao_silenciosa": true
 }
