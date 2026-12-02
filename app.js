@@ -59,6 +59,8 @@
       });
       img.src=imageUrl;
       cover.appendChild(img);
+    } else {
+      cover.classList.add("image-unavailable");
     }
     const label=document.createElement("span"); label.className="type-label"; label.textContent=({game:"JOGO",loot:"ITEM / DLC",beta:"BETA"})[normalizedType(offer)]; cover.appendChild(label);
     const save=document.createElement("button"); save.type="button"; save.className="save-button"+(state.saved.has(offerId(offer))?" saved":""); save.textContent=state.saved.has(offerId(offer))?"♥":"♡"; save.setAttribute("aria-label",state.saved.has(offerId(offer))?"Remover dos salvos":"Salvar oferta"); save.addEventListener("click",()=>toggleSaved(offer)); cover.appendChild(save);
