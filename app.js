@@ -82,5 +82,43 @@
   $("clearFilters").addEventListener("click",()=>{state.type="all";state.platform="all";state.query="";$("searchInput").value="";$("platformFilter").value="all";document.querySelectorAll(".filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.type==="all"));render();});
   document.addEventListener("keydown",e=>{if(e.key==="/" && !["INPUT","TEXTAREA"].includes(document.activeElement.tagName)){e.preventDefault();$("searchInput").focus();}});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadOffers();});
+  let installPrompt = null;
+  const installButton = $("installButton");
+  const installHelp = $("installHelp");
+  const installHelpText = $("installHelpText");
+  function showInstallHelp(message){
+    installHelpText.textContent = message;
+    installHelp.hidden = false;
+  }
+  installButton.addEventListener("click", async () => {
+    if (installPrompt) {
+      installPrompt.prompt();
+      await installPrompt.userChoice;
+      installPrompt = null;
+      installButton.hidden = true;
+      return;
+    }
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+    if (isIOS && isSafari) {
+      showInstallHelp("No Safari do iPhone: toque no botão Compartilhar (quadrado com seta para cima), role a lista e escolha “Adicionar à Tela de Início”. Depois toque em “Adicionar”.");
+    } else {
+      showInstallHelp("Para instalar: abra o menu do navegador e procure “Instalar NotGames Kiko”, “Instalar aplicativo” ou “Adicionar à tela inicial”. Se essa opção não aparecer, continue usando pelo navegador.");
+    }
+  });
+  $("closeInstallHelp").addEventListener("click", () => { installHelp.hidden = true; });
+  window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    installPrompt = event;
+  });
+  window.addEventListener("appinstalled", () => {
+    installButton.hidden = true;
+    installHelp.hidden = true;
+  });
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
   loadOffers(); window.setInterval(loadOffers,5*60*1000);
 })();
