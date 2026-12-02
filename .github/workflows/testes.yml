@@ -1,0 +1,23 @@
+name: Testes do NotGames Kiko
+
+on:
+  push:
+    branches: [notgames-kiko]
+  pull_request:
+    branches: [notgames-kiko]
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Executar testes automatizados
+        run: python -m unittest discover -s tests -v
+      - name: Verificar sintaxe Python
+        run: python -m py_compile notificar_jogos.py tests/test_notificar_jogos.py
