@@ -1,20 +1,42 @@
 # NotGames Kiko
 
-Aplicação web responsiva para encontrar jogos, DLCs e conteúdos gratuitos por tempo limitado.
+Central de ofertas temporariamente grátis para jogos, DLCs, itens e betas.
 
-## Usar
-Abra o site publicado no navegador. No computador, use normalmente. No iPhone, abra pelo Safari, toque em **Compartilhar** e escolha **Adicionar à Tela de Início**.
+## O que já está preparado
 
-O botão **Instalar app** mostra as instruções no iPhone e usa a instalação nativa quando o navegador oferece essa opção.
+- Interface responsiva em português, com tema gamer escuro.
+- Busca, filtros por tipo/plataforma e lista de favoritos no navegador.
+- PWA instalável em navegadores compatíveis e instruções para iPhone.
+- Atualização automática do catálogo a cada 30 minutos pelo GitHub Actions.
+- Validação de links e datas antes de publicar uma oferta.
+- Testes automatizados para impedir links quebrados, ofertas expiradas e respostas inválidas.
+- Notificações ntfy sem repetir o mesmo ID de oferta.
+- O catálogo anterior é preservado se a fonte falhar ou retornar dados inválidos/vazios.
 
-## PWA e funcionamento offline
-- Manifesto para instalação como aplicativo.
-- Service worker para guardar a estrutura da aplicação e permitir abrir a interface quando estiver sem conexão.
-- A lista de ofertas sempre tenta ser atualizada pela rede; se estiver offline, ela não é apresentada como atualizada.
-- Preferências de ofertas salvas ficam no armazenamento local do navegador.
+## Fonte e atribuição
 
-## Dados
-A interface lê `data.json`, aceitando o formato legado `{ "atualizado": "...", "jogos": [] }` e o formato `{ "updated_at": "...", "offers": [] }`.
+O catálogo atual usa a API pública GamerPower: https://www.gamerpower.com/api-read.
+A API é gratuita e pede um link de atribuição para GamerPower.com. O app mantém essa atribuição no rodapé e nos dados das ofertas.
 
-## Desenvolvimento
-A interface está em HTML, CSS e JavaScript sem dependências de build. O projeto está em evolução; integrações adicionais, coleta ampliada de fontes e testes automatizados ainda serão implementados.
+A API agrega ofertas de várias plataformas; nem todas as lojas possuem uma API pública uniforme para promoções temporárias. Integrações oficiais adicionais serão adicionadas somente quando houver uma fonte estável e permitida.
+
+## Configuração das notificações
+
+No GitHub, abra **Settings → Secrets and variables → Actions** e crie o segredo `NTFY_TOPIC` com o nome secreto do tópico que você assinou no app ntfy. Não coloque esse valor em arquivos públicos.
+
+## Rodar localmente
+
+```bash
+python -m unittest discover -s tests -v
+python notificar_jogos.py
+```
+
+Para testar a notificação: `python notificar_jogos.py --teste`.
+
+## Formato de `data.json`
+
+O arquivo contém `atualizado` e `jogos`. Cada oferta possui ID, título, preço original quando informado, plataformas, fim da oferta, imagem, link de resgate e tipo.
+
+## Publicação
+
+A branch de desenvolvimento é `notgames-kiko`. A branch principal `main` permanece preservada até a conclusão dos testes e da revisão.
