@@ -20,9 +20,9 @@ A API é gratuita e pede um link de atribuição para GamerPower.com. O app mant
 
 A API agrega ofertas de várias plataformas; nem todas as lojas possuem uma API pública uniforme para promoções temporárias. Integrações oficiais adicionais serão adicionadas somente quando houver uma fonte estável e permitida.
 
-## Configuração das notificações
+## Configuração das notificações (opcional)
 
-No GitHub, abra **Settings → Secrets and variables → Actions** e crie o segredo `NTFY_TOPIC` com o nome secreto do tópico que você assinou no app ntfy. Não coloque esse valor em arquivos públicos.
+O catálogo pode ser atualizado mesmo sem configurar notificações. Para receber alertas no celular, abra **Settings → Secrets and variables → Actions** e crie o segredo `NTFY_TOPIC` com o nome secreto do tópico que você assinou no app ntfy. Não coloque esse valor em arquivos públicos. Sem esse segredo, as ofertas continuam sendo coletadas e publicadas, mas os avisos ficam desativados.
 
 ## Rodar localmente
 
