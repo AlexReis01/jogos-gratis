@@ -20,4 +20,4 @@ jobs:
       - name: Executar testes automatizados
         run: python -m unittest discover -s tests -v
       - name: Verificar sintaxe Python
-        run: python -m py_compile notificar_jogos.py tests/test_notificar_jogos.py
+        run: python -m py_compile notificar_jogos.py fontes_extras.py tests/*.py
