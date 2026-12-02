@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-02T21:58:22+00:00",
+  "atualizado": "2026-12-02T22:28:38+00:00",
   "jogos": [
     {
       "id": "3866",
@@ -193,6 +193,19 @@
       "link": "https://www.gamerpower.com/open/everwind-aw-51-pack-steam-key-giveaway",
       "publicado": "2026-10-06 10:44:38",
       "tipo": "DLC",
+      "fonte": "GamerPower",
+      "fonte_url": "https://www.gamerpower.com"
+    },
+    {
+      "id": "3802",
+      "titulo": "Scallywags Playtest Steam Key Giveaway",
+      "valor": "",
+      "plataformas": "PC, Steam",
+      "fim": "",
+      "imagem": "https://www.gamerpower.com/offers/1/6ac3f2b80d4cd.jpg",
+      "link": "https://www.gamerpower.com/open/scallywags-playtest-steam-key-giveaway",
+      "publicado": "2026-10-05 14:55:52",
+      "tipo": "Early Access",
       "fonte": "GamerPower",
       "fonte_url": "https://www.gamerpower.com"
     },
@@ -522,6 +535,19 @@
       "fonte_url": "https://www.gamerpower.com"
     },
     {
+      "id": "3486",
+      "titulo": "Chop Shop Playtest (Steam) Key Giveaway",
+      "valor": "",
+      "plataformas": "PC, Steam",
+      "fim": "",
+      "imagem": "https://www.gamerpower.com/offers/1/698625be7e6bf.jpg",
+      "link": "https://www.gamerpower.com/open/chop-shop-playtest-steam-key-giveaway",
+      "publicado": "2026-02-06 12:32:46",
+      "tipo": "Early Access",
+      "fonte": "GamerPower",
+      "fonte_url": "https://www.gamerpower.com"
+    },
+    {
       "id": "3482",
       "titulo": "Endless Space 2 - Untold Tales DLC (Steam) Giveaway",
       "valor": "$2.99",
@@ -622,6 +648,19 @@
       "link": "https://www.gamerpower.com/open/arena-breakout-infinite-koen-pack-key-giveaway",
       "publicado": "2025-09-26 09:20:41",
       "tipo": "DLC",
+      "fonte": "GamerPower",
+      "fonte_url": "https://www.gamerpower.com"
+    },
+    {
+      "id": "3293",
+      "titulo": "DungeonLoot: Open Beta Has Arrived!",
+      "valor": "",
+      "plataformas": "PC, Steam, Epic Games Store, Playstation 5, Xbox Series X|S, Nintendo Switch, Android, iOS",
+      "fim": "",
+      "imagem": "https://www.gamerpower.com/offers/1/68d2ea0b968f7.jpg",
+      "link": "https://www.gamerpower.com/open/dungeonloot-open-beta-has-arrived",
+      "publicado": "2025-09-23 14:42:19",
+      "tipo": "Early Access",
       "fonte": "GamerPower",
       "fonte_url": "https://www.gamerpower.com"
     },
@@ -739,6 +778,19 @@
       "link": "https://www.gamerpower.com/open/everspace-2-decal-dlc-steam-key-giveaway",
       "publicado": "2024-04-29 14:30:44",
       "tipo": "DLC",
+      "fonte": "GamerPower",
+      "fonte_url": "https://www.gamerpower.com"
+    },
+    {
+      "id": "2817",
+      "titulo": "Zero King (Beta) Steam Key Giveaway",
+      "valor": "",
+      "plataformas": "PC, Steam",
+      "fim": "",
+      "imagem": "https://www.gamerpower.com/offers/1/6601b1f21bec2.jpg",
+      "link": "https://www.gamerpower.com/open/zero-king-beta-steam-key-giveaway",
+      "publicado": "2024-03-25 13:18:42",
+      "tipo": "Early Access",
       "fonte": "GamerPower",
       "fonte_url": "https://www.gamerpower.com"
     },
@@ -934,6 +986,19 @@
       "link": "https://www.gamerpower.com/open/darkstory-online-gift-box-key-giveaway",
       "publicado": "2022-07-22 22:21:45",
       "tipo": "DLC",
+      "fonte": "GamerPower",
+      "fonte_url": "https://www.gamerpower.com"
+    },
+    {
+      "id": "1531",
+      "titulo": "GamerPower Mobile App",
+      "valor": "",
+      "plataformas": "Android",
+      "fim": "",
+      "imagem": "https://www.gamerpower.com/offers/1/62a1e473e31f0.jpg",
+      "link": "https://www.gamerpower.com/open/gamerpower-mobile-app",
+      "publicado": "2022-06-10 22:05:23",
+      "tipo": "Early Access",
       "fonte": "GamerPower",
       "fonte_url": "https://www.gamerpower.com"
     },
