@@ -1,6 +1,11 @@
 name: NotGames Kiko - validar e atualizar ofertas
 
 on:
+  push:
+    branches: [notgames-kiko]
+    paths-ignore:
+      - "data.json"
+      - "vistos.json"
   schedule:
     - cron: "*/30 * * * *"
   workflow_dispatch:
@@ -10,6 +15,7 @@ permissions:
 
 jobs:
   validar:
+    if: github.actor != 'notgames-kiko-bot'
     runs-on: ubuntu-latest
     steps:
       - name: Baixar repositório
