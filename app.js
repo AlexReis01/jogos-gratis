@@ -1,0 +1,86 @@
+(function(){
+  "use strict";
+  const DATA_URL = "data.json";
+  const $ = (id) => document.getElementById(id);
+  const state = { offers: [], type: "all", platform: "all", query: "", saved: new Set(readSaved()) };
+  function readSaved(){ try { return JSON.parse(localStorage.getItem("notgames-kiko-saved") || "[]"); } catch (_) { return []; } }
+  function persistSaved(){ try { localStorage.setItem("notgames-kiko-saved", JSON.stringify([...state.saved])); } catch (_) {} }
+  function clean(value){ return String(value == null ? "" : value).trim(); }
+  function platformList(offer){ return clean(offer.plataformas || offer.platforms).split(",").map(x=>x.trim()).filter(Boolean); }
+  function normalizedType(offer){ const t=clean(offer.tipo || offer.type).toLowerCase(); if(t.includes("loot")||t.includes("dlc")||t.includes("item")) return "loot"; if(t.includes("beta")) return "beta"; return "game"; }
+  function offerId(offer){ return clean(offer.id || offer.link || offer.titulo || offer.title); }
+  function expiry(offer){ const raw=clean(offer.fim || offer.end_date); if(!raw || raw.toLowerCase()==="n/a") return null; const d=new Date(raw.replace(" ","T")); return Number.isNaN(d.getTime()) ? null : d; }
+  function isExpired(offer){ const d=expiry(offer); return d ? d.getTime() < Date.now() : false; }
+  function escapeText(value){ return clean(value); }
+  function safeUrl(value){ try { const u=new URL(value, location.href); return ["http:","https:"].includes(u.protocol) ? u.href : ""; } catch (_) { return ""; } }
+  function formatExpiry(offer){ const d=expiry(offer); if(!d) return "Prazo não informado"; return "Até " + d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"}); }
+  function populatePlatforms(){
+    const select=$("platformFilter"), current=state.platform;
+    const values=[...new Set(state.offers.flatMap(platformList))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+    select.innerHTML='<option value="all">Todas as plataformas</option>';
+    values.forEach(name=>{ const o=document.createElement("option"); o.value=name; o.textContent=name; select.appendChild(o); });
+    select.value=values.includes(current)?current:"all"; state.platform=select.value;
+    $("platformCount").textContent=String(values.length);
+  }
+  function makeCard(offer){
+    const card=document.createElement("article"); card.className="offer-card";
+    const cover=document.createElement("div"); cover.className="cover";
+    const imageUrl=safeUrl(offer.imagem || offer.image);
+    if(imageUrl){ const img=document.createElement("img"); img.src=imageUrl; img.alt=""; img.loading="lazy"; img.referrerPolicy="no-referrer"; img.onerror=()=>img.remove(); cover.appendChild(img); }
+    const label=document.createElement("span"); label.className="type-label"; label.textContent=({game:"JOGO",loot:"ITEM / DLC",beta:"BETA"})[normalizedType(offer)]; cover.appendChild(label);
+    const save=document.createElement("button"); save.type="button"; save.className="save-button"+(state.saved.has(offerId(offer))?" saved":""); save.textContent=state.saved.has(offerId(offer))?"♥":"♡"; save.setAttribute("aria-label",state.saved.has(offerId(offer))?"Remover dos salvos":"Salvar oferta"); save.addEventListener("click",()=>toggleSaved(offer)); cover.appendChild(save);
+    const content=document.createElement("div"); content.className="offer-content";
+    const platform=document.createElement("div"); platform.className="platform-name"; platform.textContent=platformList(offer).join(" · ") || "Plataforma não informada";
+    const title=document.createElement("h3"); title.textContent=escapeText(offer.titulo || offer.title || "Oferta grátis");
+    const meta=document.createElement("div"); meta.className="offer-meta";
+    const end=document.createElement("span"); end.textContent=formatExpiry(offer);
+    const price=document.createElement("span"); price.className="price-line"; const original=clean(offer.valor || offer.original_price); price.textContent=original && original!=="N/A" ? original+" → GRÁTIS" : "GRÁTIS";
+    meta.append(end,price);
+    const link=safeUrl(offer.link || offer.url); const action=document.createElement("a"); action.className="claim-button"; action.textContent="RESGATAR OFERTA ↗"; action.href=link || "#"; action.target="_blank"; action.rel="noopener noreferrer"; if(!link){action.setAttribute("aria-disabled","true");action.style.opacity=".5";action.addEventListener("click",e=>e.preventDefault());}
+    content.append(platform,title,meta,action); card.append(cover,content); return card;
+  }
+  function visibleOffers(){
+    return state.offers.filter(o=>{
+      if(isExpired(o)) return false;
+      if(state.type==="saved" && !state.saved.has(offerId(o))) return false;
+      if(["game","loot","beta"].includes(state.type) && normalizedType(o)!==state.type) return false;
+      if(state.platform!=="all" && !platformList(o).includes(state.platform)) return false;
+      const hay=[o.titulo,o.title,o.plataformas,o.platforms,o.tipo,o.type].join(" ").toLocaleLowerCase("pt-BR");
+      return !state.query || hay.includes(state.query);
+    });
+  }
+  function render(){
+    const grid=$("offerGrid"); grid.innerHTML="";
+    const items=visibleOffers(); $("totalCount").textContent=String(state.offers.filter(o=>!isExpired(o)).length); $("savedCount").textContent=String(state.saved.size); $("resultCount").textContent=items.length+" resultado(s)";
+    items.forEach(o=>grid.appendChild(makeCard(o)));
+    $("emptyState").hidden=items.length!==0; grid.hidden=items.length===0; $("errorState").hidden=true;
+  }
+  function toggleSaved(offer){ const id=offerId(offer); if(state.saved.has(id)) state.saved.delete(id); else state.saved.add(id); persistSaved(); render(); }
+  async function loadOffers(){
+    const status=$("statusText"), grid=$("offerGrid"); $("errorState").hidden=true; $("emptyState").hidden=true; grid.hidden=false; grid.innerHTML='<div class="loading-card"><span class="spinner"></span><p>Procurando oportunidades gratuitas…</p></div>'; status.textContent="Atualizando ofertas…";
+    try{
+      const response=await fetch(DATA_URL+"?v="+Date.now(),{cache:"no-store"});
+      if(!response.ok) throw new Error("Servidor respondeu "+response.status);
+      const payload=await response.json(); const rows=Array.isArray(payload)?payload:(payload.jogos || payload.offers || []);
+      if(!Array.isArray(rows)) throw new Error("Formato de dados inesperado");
+      state.offers=rows.filter(o=>o && typeof o==="object");
+      populatePlatforms(); render();
+      const updated=payload.atualizado || payload.updated_at;
+      const when=updated?new Date(updated):null;
+      const whenText=when && !Number.isNaN(when.getTime()) ? when.toLocaleString("pt-BR") : "horário não informado";
+      status.textContent=state.offers.length+" oferta(s) recebida(s) · atualização: "+whenText;
+      $("updatedAt").textContent="Última atualização: "+whenText;
+    }catch(error){
+      status.textContent="Não foi possível atualizar";
+      grid.hidden=true; $("errorState").hidden=false; $("errorMessage").textContent="Detalhe: "+error.message+". Verifique a conexão e tente novamente.";
+    }
+  }
+  $("searchInput").addEventListener("input",e=>{state.query=e.target.value.trim().toLocaleLowerCase("pt-BR");render();});
+  $("platformFilter").addEventListener("change",e=>{state.platform=e.target.value;render();});
+  $("typeFilters").addEventListener("click",e=>{const button=e.target.closest("button[data-type]");if(!button)return;state.type=button.dataset.type;document.querySelectorAll(".filter-chip").forEach(b=>b.classList.toggle("active",b===button));render();});
+  $("refreshButton").addEventListener("click",loadOffers); $("retryButton").addEventListener("click",loadOffers);
+  $("clearFilters").addEventListener("click",()=>{state.type="all";state.platform="all";state.query="";$("searchInput").value="";$("platformFilter").value="all";document.querySelectorAll(".filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.type==="all"));render();});
+  document.addEventListener("keydown",e=>{if(e.key==="/" && !["INPUT","TEXTAREA"].includes(document.activeElement.tagName)){e.preventDefault();$("searchInput").focus();}});
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadOffers();});
+  loadOffers(); window.setInterval(loadOffers,5*60*1000);
+})();
