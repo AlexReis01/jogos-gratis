@@ -1,7 +1,9 @@
 import unittest
+from unittest.mock import patch
+import urllib.parse
 from datetime import datetime, timezone
 
-from notificar_jogos import extract_rows, normalize_offer, parse_datetime, valid_https_url, FeedError
+from notificar_jogos import extract_rows, normalize_offer, parse_datetime, valid_https_url, fetch_offers, FeedError
 
 
 NOW = datetime(2026, 12, 2, 12, 0, tzinfo=timezone.utc)
@@ -60,6 +62,18 @@ class OfferValidationTests(unittest.TestCase):
     def test_extract_rows_rejects_unknown_payload(self):
         with self.assertRaises(FeedError):
             extract_rows({"unexpected": True})
+
+    @patch("notificar_jogos.request_json", return_value=[])
+    def test_filter_uses_dot_separated_platforms_and_types(self, request):
+        config = {
+            "plataformas": ["steam", "epic-games-store", "gog", "ubisoft"],
+            "tipos": ["game", "loot"],
+        }
+        self.assertEqual(fetch_offers(config), [])
+        called_url = request.call_args.args[0]
+        params = urllib.parse.parse_qs(urllib.parse.urlparse(called_url).query)
+        self.assertEqual(params["platform"], ["steam.epic-games-store.gog.ubisoft"])
+        self.assertEqual(params["type"], ["game.loot"])
 
     def test_only_gamerpower_https_links_are_accepted(self):
         self.assertIsNotNone(valid_https_url("https://www.gamerpower.com/open/test"))
