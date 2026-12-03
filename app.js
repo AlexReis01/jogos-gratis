@@ -75,6 +75,12 @@
     const link=safeUrl(offer.link || offer.url); const action=document.createElement("a"); action.className="claim-button"; action.textContent="RESGATAR OFERTA ↗"; action.href=link || "#"; action.target="_blank"; action.rel="noopener noreferrer"; if(!link){action.setAttribute("aria-disabled","true");action.style.opacity=".5";action.addEventListener("click",e=>e.preventDefault());}
     content.append(platform,source,title,meta,action); card.append(cover,content); return card;
   }
+  function publishedTime(offer){
+    const raw=clean(offer.publicado || offer.published_at || offer.created_at);
+    if(!raw) return 0;
+    const time=Date.parse(raw);
+    return Number.isNaN(time) ? 0 : time;
+  }
   function visibleOffers(){
     return state.offers.filter(o=>{
       if(isExpired(o)) return false;
@@ -84,7 +90,7 @@
       if(state.platforms.size < platformCatalog.length && !offerPlatforms.some(name=>state.platforms.has(name))) return false;
       const hay=[o.titulo,o.title,o.plataformas,o.platforms,o.tipo,o.type].join(" ").toLocaleLowerCase("pt-BR");
       return !state.query || hay.includes(state.query);
-    });
+    }).sort((a,b)=>publishedTime(b)-publishedTime(a));
   }
   function render(){
     const grid=$("offerGrid"); grid.innerHTML="";
