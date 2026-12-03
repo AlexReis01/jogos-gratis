@@ -154,6 +154,7 @@ def parse_feed(xml_text: str, source: str, platforms: str, permanent_free: bool 
             "publicado": published.isoformat(timespec="seconds") if published else "",
             "tipo": "Game",
             "fonte": source,
+            "gratuito_permanente": bool(permanent_free),
             "fonte_url": urllib.parse.urlunparse((parsed.scheme, parsed.netloc, "", "", "", "")),
         })
     return offers
