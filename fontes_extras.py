@@ -55,6 +55,35 @@ def _find_image(element: ET.Element, description: str) -> str:
     return ""
 
 
+def _extract_meta_image(page_html: str, page_url: str) -> str:
+    """Extrai a imagem Open Graph/Twitter de uma página de oferta."""
+    for tag in re.findall(r"<meta\\b[^>]*>", page_html, flags=re.I):
+        attrs = {
+            key.lower(): html.unescape(value)
+            for key, _, value in re.findall(
+                r"""([\\w:-]+)\\s*=\\s*(['"])(.*?)\\2""", tag, flags=re.I
+            )
+        }
+        marker = (attrs.get("property") or attrs.get("name") or "").lower()
+        if marker in {"og:image", "og:image:url", "twitter:image", "twitter:image:src"}:
+            candidate = urllib.parse.urljoin(page_url, attrs.get("content", "").strip())
+            parsed = urllib.parse.urlparse(candidate)
+            if parsed.scheme == "https" and parsed.netloc:
+                return candidate
+    return ""
+
+
+def _fetch_page_image(page_url: str) -> str:
+    """Busca a capa na página do jogo, com limite de tempo e tamanho."""
+    request = urllib.request.Request(page_url, headers=HEADERS)
+    try:
+        with urllib.request.urlopen(request, timeout=8) as response:
+            page_html = response.read(1_000_000).decode("utf-8", errors="replace")
+        return _extract_meta_image(page_html, page_url)
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError):
+        return ""
+
+
 def _published_date(element: ET.Element) -> datetime | None:
     raw = _child_text(element, {"pubdate", "published", "updated", "date"})
     if not raw:
@@ -139,7 +168,13 @@ def fetch_extra_offers() -> list[dict]:
             with urllib.request.urlopen(request, timeout=20) as response:
                 xml_text = response.read().decode("utf-8", errors="replace")
             offers = parse_feed(xml_text, source, platforms, permanent_free)
-            print(f"Fonte {source}: {len(offers)} oferta(s).")
+            # Alguns feeds omitem a capa. Nesse caso, tenta obter og:image na
+            # própria página da oferta; falhas individuais não descartam o jogo.
+            for offer in offers:
+                if not offer["imagem"]:
+                    offer["imagem"] = _fetch_page_image(offer["link"])
+            with_images = sum(bool(offer["imagem"]) for offer in offers)
+            print(f"Fonte {source}: {len(offers)} oferta(s), {with_images} com capa.")
             all_offers.extend(offers)
         except (urllib.error.URLError, TimeoutError, OSError, ValueError) as error:
             print(f"AVISO: fonte {source} indisponível ({error}); seguindo com as outras.")
