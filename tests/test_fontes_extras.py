@@ -1,7 +1,7 @@
 import unittest
 from datetime import datetime, timezone
 
-from fontes_extras import parse_feed
+from fontes_extras import parse_feed, _extract_meta_image
 
 
 class ExtraFeedTests(unittest.TestCase):
@@ -20,6 +20,13 @@ class ExtraFeedTests(unittest.TestCase):
         self.assertEqual(result[0]["titulo"], "Jogo grátis de teste")
         self.assertEqual(result[0]["imagem"], "https://cdn.example/cover.jpg")
         self.assertEqual(result[0]["fonte"], "Teste")
+
+    def test_extracts_open_graph_cover_from_offer_page(self):
+        page = '<html><head><meta property="og:image" content="/covers/game.jpg"></head></html>'
+        self.assertEqual(
+            _extract_meta_image(page, "https://store.example/game"),
+            "https://store.example/covers/game.jpg",
+        )
 
     def test_old_community_posts_are_ignored(self):
         feed = """<rss><channel><item>
