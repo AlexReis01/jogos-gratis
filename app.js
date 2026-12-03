@@ -2,7 +2,7 @@
   "use strict";
   const DATA_URL = "data.json";
   const $ = (id) => document.getElementById(id);
-  const state = { offers: [], type: "all", platforms: readPlatformSelection(), query: "", saved: new Set(readSaved()) };
+  const state = { offers: [], type: "all", offerKind: "all", platforms: readPlatformSelection(), query: "", saved: new Set(readSaved()) };
   function readSaved(){ try { return JSON.parse(localStorage.getItem("notgames-kiko-saved") || "[]"); } catch (_) { return []; } }
   function persistSaved(){ try { localStorage.setItem("notgames-kiko-saved", JSON.stringify([...state.saved])); } catch (_) {} }
   function readPlatformSelection(){ try { const raw=localStorage.getItem("notgames-kiko-platforms"); return raw===null ? null : new Set(JSON.parse(raw)); } catch (_) { return null; } }
@@ -13,6 +13,8 @@
   function offerId(offer){ return clean(offer.id || offer.link || offer.titulo || offer.title); }
   function expiry(offer){ const raw=clean(offer.fim || offer.end_date); if(!raw || raw.toLowerCase()==="n/a") return null; const d=new Date(raw.replace(" ","T")); return Number.isNaN(d.getTime()) ? null : d; }
   function isExpired(offer){ const d=expiry(offer); return d ? d.getTime() < Date.now() : false; }
+  function isPermanentFree(offer){ return offer.gratuito_permanente === true || clean(offer.fonte).toLowerCase() === "itch.io"; }
+  function isEndingSoon(offer){ const d=expiry(offer); if(!d) return false; const remaining=d.getTime()-Date.now(); return remaining>=0 && remaining<=7*24*60*60*1000; }
   function escapeText(value){ return clean(value); }
   function safeUrl(value){ try { const u=new URL(value, location.href); return ["http:","https:"].includes(u.protocol) ? u.href : ""; } catch (_) { return ""; } }
   function formatExpiry(offer){ const d=expiry(offer); if(!d) return "Prazo não informado"; return "Até " + d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"}); }
@@ -86,6 +88,9 @@
       if(isExpired(o)) return false;
       if(state.type==="saved" && !state.saved.has(offerId(o))) return false;
       if(["game","loot","beta"].includes(state.type) && normalizedType(o)!==state.type) return false;
+      if(state.offerKind==="permanent" && !isPermanentFree(o)) return false;
+      if(state.offerKind==="temporary" && isPermanentFree(o)) return false;
+      if(state.offerKind==="ending" && !isEndingSoon(o)) return false;
       const offerPlatforms=platformList(o);
       if(state.platforms.size < platformCatalog.length && !offerPlatforms.some(name=>state.platforms.has(name))) return false;
       const hay=[o.titulo,o.title,o.plataformas,o.platforms,o.tipo,o.type].join(" ").toLocaleLowerCase("pt-BR");
@@ -138,13 +143,14 @@
   document.addEventListener("keydown",event=>{
     if(event.key==="Escape"){ $("platformPanel").hidden=true; $("platformTrigger").setAttribute("aria-expanded","false"); }
   });
-  $("typeFilters").addEventListener("click",e=>{const button=e.target.closest("button[data-type]");if(!button)return;state.type=button.dataset.type;document.querySelectorAll(".filter-chip").forEach(b=>b.classList.toggle("active",b===button));render();});
+  $("typeFilters").addEventListener("click",e=>{const button=e.target.closest("button[data-type]");if(!button)return;state.type=button.dataset.type;document.querySelectorAll("#typeFilters .filter-chip").forEach(b=>b.classList.toggle("active",b===button));render();});
+  $("offerKindFilters").addEventListener("click",e=>{const button=e.target.closest("button[data-kind]");if(!button)return;state.offerKind=button.dataset.kind;document.querySelectorAll("#offerKindFilters .filter-chip").forEach(b=>b.classList.toggle("active",b===button));render();});
   $("refreshButton").addEventListener("click",loadOffers); $("retryButton").addEventListener("click",loadOffers);
   $("clearFilters").addEventListener("click",()=>{
-    state.type="all"; state.platforms=new Set(platformCatalog); state.query=""; $("searchInput").value="";
+    state.type="all"; state.offerKind="all"; state.platforms=new Set(platformCatalog); state.query=""; $("searchInput").value="";
     $("platformOptions").querySelectorAll('input[type="checkbox"]').forEach(input=>input.checked=true);
     persistPlatforms(); updatePlatformSummary();
-    document.querySelectorAll(".filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.type==="all")); render();
+    document.querySelectorAll("#typeFilters .filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.type==="all")); document.querySelectorAll("#offerKindFilters .filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.kind==="all")); render();
   });
   document.addEventListener("keydown",e=>{if(e.key==="/" && !["INPUT","TEXTAREA"].includes(document.activeElement.tagName)){e.preventDefault();$("searchInput").focus();}});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadOffers();});
