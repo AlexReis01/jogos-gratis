@@ -29,9 +29,9 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: "."
-          name: notgames-kiko-pages
+          name: notgames-kiko-pages-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Publicar site
         id: deployment
         uses: actions/deploy-pages@v4
         with:
-          artifact_name: notgames-kiko-pages
+          artifact_name: notgames-kiko-pages-${{ github.run_id }}-${{ github.run_attempt }}
