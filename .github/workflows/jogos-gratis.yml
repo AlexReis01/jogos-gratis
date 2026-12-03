@@ -1,9 +1,16 @@
 name: Jogos grátis - atualizar NotGames Kiko
 
 on:
+  # Horários fora do início da hora para reduzir atrasos por congestionamento.
   schedule:
-    - cron: "*/30 * * * *"   # a cada 30 minutos (o GitHub pode atrasar um pouco)
-  workflow_dispatch:         # permite rodar manualmente
+    - cron: "13,28,43,58 * * * *"
+  workflow_dispatch:
+  # Executa uma verificação também quando a configuração do agendamento muda.
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/jogos-gratis.yml
 
 concurrency:
   group: catalog-notgames-kiko
@@ -15,6 +22,7 @@ permissions:
 jobs:
   checar:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Baixar a branch NotGames Kiko
         uses: actions/checkout@v4
