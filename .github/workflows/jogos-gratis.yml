@@ -1,11 +1,10 @@
 name: Jogos grátis - atualizar NotGames Kiko
 
 on:
-  # Horários fora do início da hora para reduzir atrasos por congestionamento.
+  # Verifica a cada 15 minutos, em horários fora do início da hora.
   schedule:
     - cron: "13,28,43,58 * * * *"
   workflow_dispatch:
-  # Executa uma verificação também quando a configuração do agendamento muda.
   push:
     branches:
       - main
@@ -18,16 +17,19 @@ concurrency:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 jobs:
   checar:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Baixar a branch NotGames Kiko
         uses: actions/checkout@v4
         with:
           ref: notgames-kiko
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -41,3 +43,17 @@ jobs:
           git config user.email "notgames-kiko-bot@users.noreply.github.com"
           git add vistos.json data.json
           git diff --cached --quiet || (git commit -m "Atualiza catálogo de ofertas" && git push origin HEAD:notgames-kiko)
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Preparar arquivos atualizados do site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+          name: notgames-kiko-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Aguardar processamento do artefato
+        run: sleep 10
+      - name: Publicar site atualizado
+        id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: notgames-kiko-pages-${{ github.run_id }}-${{ github.run_attempt }}
