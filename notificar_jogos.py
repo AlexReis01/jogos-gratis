@@ -201,10 +201,9 @@ def save_site(offers: list[dict[str, Any]]) -> None:
             old = json.loads(DATA_FILE.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             old = {}
-    # A atualização só muda quando o conteúdo muda, para evitar commits inúteis.
-    updated_at = old.get("atualizado")
-    if old.get("jogos") != offers or not updated_at:
-        updated_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    # Este campo representa a última verificação bem-sucedida, mesmo quando
+    # nenhuma oferta mudou. Assim o horário visível no site continua atualizado.
+    updated_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
     DATA_FILE.write_text(
         json.dumps({"atualizado": updated_at, "jogos": offers}, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
