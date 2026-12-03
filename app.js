@@ -93,7 +93,7 @@
       if(state.offerKind==="ending" && !isEndingSoon(o)) return false;
       const offerPlatforms=platformList(o);
       if(state.platforms.size < platformCatalog.length && !offerPlatforms.some(name=>state.platforms.has(name))) return false;
-      const hay=[o.titulo,o.title,o.plataformas,o.platforms,o.tipo,o.type].join(" ").toLocaleLowerCase("pt-BR");
+      const hay=[o.titulo,o.title,o.plataformas,o.platforms,o.tipo,o.type,o.fonte,o.descricao,o.description,o.genero,o.genre,o.categoria].join(" ").toLocaleLowerCase("pt-BR");
       return !state.query || hay.includes(state.query);
     }).sort((a,b)=>publishedTime(b)-publishedTime(a));
   }
