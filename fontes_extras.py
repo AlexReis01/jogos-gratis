@@ -57,11 +57,11 @@ def _find_image(element: ET.Element, description: str) -> str:
 
 def _extract_meta_image(page_html: str, page_url: str) -> str:
     """Extrai a imagem Open Graph/Twitter de uma página de oferta."""
-    for tag in re.findall(r"<meta\\b[^>]*>", page_html, flags=re.I):
+    for tag in re.findall(r"<meta\b[^>]*>", page_html, flags=re.I):
         attrs = {
             key.lower(): html.unescape(value)
             for key, _, value in re.findall(
-                r"""([\\w:-]+)\\s*=\\s*(['"])(.*?)\\2""", tag, flags=re.I
+                r"""([\w:-]+)\s*=\s*(['"])(.*?)\2""", tag, flags=re.I
             )
         }
         marker = (attrs.get("property") or attrs.get("name") or "").lower()
