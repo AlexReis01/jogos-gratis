@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-03T13:40:35+00:00",
+  "atualizado": "2026-12-03T13:41:42+00:00",
   "jogos": [
     {
       "id": "itch.io-ebb3bfb35d6d8b80",
@@ -361,6 +361,19 @@
       "link": "https://www.gamerpower.com/open/mafia-hotel-epic-games-giveaway",
       "publicado": "2026-12-03 18:55:39",
       "tipo": "Game",
+      "fonte": "GamerPower",
+      "fonte_url": "https://www.gamerpower.com"
+    },
+    {
+      "id": "3867",
+      "titulo": "Edge of Memories - Legacy Costume Pack Steam Giveaway",
+      "valor": "$2.99",
+      "plataformas": "PC, Steam",
+      "fim": "2026-12-17T23:59:00Z",
+      "imagem": "https://www.gamerpower.com/offers/1/6b116e6f89427.jpg",
+      "link": "https://www.gamerpower.com/open/edge-of-memories-legacy-costume-pack-steam-giveaway",
+      "publicado": "2026-12-03 08:28:15",
+      "tipo": "DLC",
       "fonte": "GamerPower",
       "fonte_url": "https://www.gamerpower.com"
     },
