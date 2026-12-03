@@ -47,6 +47,15 @@ class ExtraFeedTests(unittest.TestCase):
         result = parse_feed(feed, "itch.io", "PC, itch.io", permanent_free=True, now=now)
         self.assertEqual(len(result), 1)
 
+    def test_permanent_free_feed_marks_offer_as_permanent(self):
+        feed = """<rss><channel><item>
+          <title>Jogo sempre grátis</title>
+          <link>https://itch.io/game</link>
+        </item></channel></rss>"""
+        result = parse_feed(feed, "itch.io", "PC, itch.io", permanent_free=True)
+        self.assertEqual(len(result), 1)
+        self.assertIs(result[0]["gratuito_permanente"], True)
+
 
 if __name__ == "__main__":
     unittest.main()
