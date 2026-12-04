@@ -232,11 +232,189 @@ def _populate_missing_images(offers: list[dict]) -> list[dict]:
     return offers
 
 
+class _ItchGameCellParser(__import__("html.parser", fromlist=["HTMLParser"]).HTMLParser):
+    """Extrai cartões de jogos da listagem pública do itch.io."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.depth = 0
+        self.current = None
+        self.anchor_depth = 0
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        classes = set((attrs.get("class") or "").split())
+        if self.current is None:
+            if tag == "div" and "game_cell" in classes:
+                self.current = {"depth": 1, "title": "", "link": "", "image": "", "text": []}
+                self.depth = 1
+            return
+        self.depth += 1
+        if tag == "a":
+            href = html.unescape(attrs.get("href") or "")
+            parsed = urllib.parse.urlparse(urllib.parse.urljoin("https://itch.io", href))
+            host = (parsed.hostname or "").lower()
+            if not self.current["link"] and host.endswith(".itch.io") and parsed.scheme == "https":
+                self.current["link"] = urllib.parse.urlunparse((parsed.scheme, parsed.netloc, parsed.path.rstrip("/"), "", "", ""))
+                self.anchor_depth = self.depth
+        elif tag == "img" and not self.current["image"]:
+            candidate = (attrs.get("data-lazy_src") or attrs.get("data-src") or attrs.get("src") or "").strip()
+            if candidate.startswith("//"):
+                candidate = "https:" + candidate
+            elif candidate.startswith("/"):
+                candidate = urllib.parse.urljoin("https://itch.io", candidate)
+            if candidate.startswith("https://"):
+                self.current["image"] = candidate
+
+    def handle_data(self, data):
+        if self.current is None:
+            return
+        value = " ".join(data.split())
+        if value:
+            self.current["text"].append(value)
+            if self.anchor_depth == self.depth and not self.current["title"]:
+                self.current["title"] = value
+
+    def handle_endtag(self, tag):
+        if self.current is None:
+            return
+        if self.anchor_depth == self.depth and tag == "a":
+            self.anchor_depth = 0
+        self.depth -= 1
+        if self.depth <= 0:
+            self.current = None
+            self.depth = 0
+
+    def offers(self):
+        # A segunda passagem mantém a extração isolada dos cartões.
+        return []
+
+
+def parse_itch_adult_listing(page_html: str) -> list[dict]:
+    """Converte cartões do catálogo gratuito NSFW do itch.io em jogos adultos."""
+    from html.parser import HTMLParser
+
+    class Parser(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.depth = 0
+            self.card = None
+            self.cards = []
+
+        def handle_starttag(self, tag, attrs):
+            attrs = dict(attrs)
+            classes = set((attrs.get("class") or "").split())
+            if self.card is None:
+                if tag == "div" and "game_cell" in classes:
+                    self.card = {"depth": 1, "title": "", "link": "", "image": "", "text": [], "anchor": False}
+                    self.depth = 1
+                return
+            self.depth += 1
+            if tag == "a":
+                href = html.unescape(attrs.get("href") or "")
+                parsed = urllib.parse.urlparse(urllib.parse.urljoin("https://itch.io", href))
+                host = (parsed.hostname or "").lower()
+                if not self.card["link"] and host.endswith(".itch.io") and parsed.scheme == "https":
+                    self.card["link"] = urllib.parse.urlunparse((parsed.scheme, parsed.netloc, parsed.path.rstrip("/"), "", "", ""))
+                    self.card["anchor"] = True
+            elif tag == "img" and not self.card["image"]:
+                candidate = (attrs.get("data-lazy_src") or attrs.get("data-src") or attrs.get("src") or "").strip()
+                if candidate.startswith("//"):
+                    candidate = "https:" + candidate
+                elif candidate.startswith("/"):
+                    candidate = urllib.parse.urljoin("https://itch.io", candidate)
+                if candidate.startswith("https://"):
+                    self.card["image"] = candidate
+
+        def handle_data(self, data):
+            if self.card is None:
+                return
+            value = " ".join(data.split())
+            if value:
+                self.card["text"].append(value)
+                if self.card["anchor"] and not self.card["title"]:
+                    self.card["title"] = value
+
+        def handle_endtag(self, tag):
+            if self.card is None:
+                return
+            self.depth -= 1
+            if self.depth <= 0:
+                card = self.card
+                title = card["title"].strip()
+                link = card["link"]
+                if title and link:
+                    description = " ".join(dict.fromkeys(
+                        part for part in card["text"] if part and part != title
+                    ))
+                    identifier = hashlib.sha256(link.encode("utf-8")).hexdigest()[:16]
+                    self.cards.append({
+                        "id": f"itch-adult-{identifier}",
+                        "titulo": title,
+                        "valor": "",
+                        "plataformas": "PC, itch.io",
+                        "fim": "",
+                        "imagem": card["image"],
+                        "link": link,
+                        "publicado": "",
+                        "tipo": "Game",
+                        "fonte": "itch.io",
+                        "gratuito_permanente": True,
+                        "genero": "Adultos",
+                        "descricao": description[:500] or "Jogo gratuito marcado como NSFW pelo itch.io.",
+                        "tags": ["NSFW", "Adultos"],
+                        "fonte_url": "https://itch.io/games/free/tag-nsfw",
+                    })
+                self.card = None
+                self.depth = 0
+
+    parser = Parser()
+    parser.feed(page_html)
+    unique = {}
+    for offer in parser.cards:
+        unique[offer["link"]] = offer
+    return list(unique.values())
+
+
+def fetch_itch_adult_games(max_pages: int = 4) -> list[dict]:
+    """Descobre jogos gratuitos NSFW além da lista curada, com paginação limitada."""
+    discovered = {}
+    for page in range(1, max(1, min(int(max_pages), 6)) + 1):
+        query = urllib.parse.urlencode({"sort": "date", "page": page})
+        url = "https://itch.io/games/free/tag-nsfw?" + query
+        request = urllib.request.Request(url, headers=HEADERS)
+        try:
+            with urllib.request.urlopen(request, timeout=20) as response:
+                page_html = response.read(2_500_000).decode("utf-8", errors="replace")
+            rows = parse_itch_adult_listing(page_html)
+            if not rows:
+                print(f"itch.io NSFW: página {page} sem cartões; encerrando paginação.")
+                break
+            for offer in rows:
+                discovered[offer["link"]] = offer
+            print(f"itch.io NSFW: página {page}, {len(rows)} jogo(s) encontrados.")
+        except (urllib.error.URLError, TimeoutError, OSError, ValueError) as error:
+            print(f"AVISO: descoberta itch.io NSFW indisponível na página {page} ({error}).")
+            break
+    return list(discovered.values())
+
+
 def fetch_extra_offers() -> list[dict]:
     """Consulta feeds complementares; uma fonte fora do ar não derruba as demais."""
     all_offers: list[dict] = _populate_missing_images([dict(offer) for offer in ADULT_GAMES])
+    discovered_adults = fetch_itch_adult_games()
+    known_adult_links = {offer["link"].rstrip("/") for offer in all_offers}
+    added_adults = 0
+    for offer in discovered_adults:
+        if offer["link"].rstrip("/") not in known_adult_links:
+            all_offers.append(offer)
+            known_adult_links.add(offer["link"].rstrip("/"))
+            added_adults += 1
     adult_with_images = sum(bool(offer["imagem"]) for offer in all_offers)
-    print(f"Fonte itch.io Adultos: {len(ADULT_GAMES)} jogo(s), {adult_with_images} com capa.")
+    print(
+        f"Fonte itch.io Adultos: {len(all_offers)} jogo(s) no total "
+        f"({len(ADULT_GAMES)} curados + {added_adults} descobertos), "
+        f"{adult_with_images} com capa."
+    )
     for source, platforms, url, permanent_free in FEEDS:
         request = urllib.request.Request(url, headers=HEADERS)
         try:
