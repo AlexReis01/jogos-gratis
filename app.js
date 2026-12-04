@@ -6,6 +6,7 @@
   function readSaved(){ try { return JSON.parse(localStorage.getItem("notgames-kiko-saved") || "[]"); } catch (_) { return []; } }
   function persistSaved(){ try { localStorage.setItem("notgames-kiko-saved", JSON.stringify([...state.saved])); } catch (_) {} }
   function readPlatformSelection(){ try { const raw=localStorage.getItem("notgames-kiko-platforms"); return raw===null ? null : new Set(JSON.parse(raw)); } catch (_) { return null; } }
+  function readKnownPlatforms(){ try { const raw=localStorage.getItem("notgames-kiko-platform-catalog"); return raw===null ? null : JSON.parse(raw); } catch (_) { return null; } }
   function persistPlatforms(){ try { localStorage.setItem("notgames-kiko-platforms", JSON.stringify([...state.platforms])); } catch (_) {} }
   function clean(value){ return String(value == null ? "" : value).trim(); }
   function platformList(offer){ return clean(offer.plataformas || offer.platforms).split(",").map(x=>x.trim()).filter(Boolean); }
@@ -68,9 +69,20 @@
   }
   let platformCatalog=[];
   function populatePlatforms(){
+    const previousCatalog=readKnownPlatforms();
     platformCatalog=[...new Set(state.offers.flatMap(platformList))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
     if(state.platforms===null) state.platforms=new Set(platformCatalog);
-    else state.platforms=new Set([...state.platforms].filter(name=>platformCatalog.includes(name)));
+    else {
+      state.platforms=new Set([...state.platforms].filter(name=>platformCatalog.includes(name)));
+      // Migra usuários antigos: seleciona plataformas dos jogos permanentemente grátis
+      // para que os novos itens do itch.io não fiquem escondidos por filtros salvos.
+      const newlyAvailable=previousCatalog===null
+        ? state.offers.filter(isPermanentFree).flatMap(platformList)
+        : platformCatalog.filter(name=>!previousCatalog.includes(name));
+      newlyAvailable.forEach(name=>{ if(platformCatalog.includes(name)) state.platforms.add(name); });
+    }
+    try { localStorage.setItem("notgames-kiko-platform-catalog",JSON.stringify(platformCatalog)); } catch (_) {}
+    persistPlatforms();
     const options=$("platformOptions"); options.innerHTML="";
     platformCatalog.forEach((name,index)=>{
       const label=document.createElement("label"); label.className="platform-option";
