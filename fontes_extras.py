@@ -27,6 +27,68 @@ FEEDS = (
     ("GOG", "PC, GOG", "https://freegogpcgames.com/feed/", False),
 )
 
+# Jogos gratuitos 18+ verificados em páginas públicas do itch.io.
+# Lista separada do RSS geral porque jogos NSFW podem não aparecer na descoberta comum.
+ADULT_GAMES = (
+    {
+        "id": "itch-adult-kum3d", "titulo": "KUM3D",
+        "valor": "", "plataformas": "PC, itch.io", "fim": "", "imagem": "",
+        "link": "https://nacar3dx.itch.io/kum3d", "publicado": "", "tipo": "Game",
+        "fonte": "itch.io", "gratuito_permanente": True, "genero": "Adultos",
+        "descricao": "Mundo social 3D gratuito para adultos (18+), jogável no navegador.",
+        "fonte_url": "https://itch.io",
+    },
+    {
+        "id": "itch-adult-milk-homestead", "titulo": "Milk Homestead — Demo",
+        "valor": "", "plataformas": "PC, itch.io", "fim": "", "imagem": "",
+        "link": "https://fleshforgestudio.itch.io/milk-homestead", "publicado": "", "tipo": "Game",
+        "fonte": "itch.io", "gratuito_permanente": True, "genero": "Adultos",
+        "descricao": "Demo gratuita de uma visual novel adulta (18+).",
+        "fonte_url": "https://itch.io",
+    },
+    {
+        "id": "itch-adult-overwhored", "titulo": "Overwhored",
+        "valor": "", "plataformas": "PC, itch.io", "fim": "", "imagem": "",
+        "link": "https://outbreakgames.itch.io/overwhored", "publicado": "", "tipo": "Game",
+        "fonte": "itch.io", "gratuito_permanente": True, "genero": "Adultos",
+        "descricao": "RPG adulto gratuito para Windows.",
+        "fonte_url": "https://itch.io",
+    },
+    {
+        "id": "itch-adult-h-goddess-anomaly", "titulo": "H-Goddess Anomaly — Demo",
+        "valor": "", "plataformas": "PC, itch.io", "fim": "", "imagem": "",
+        "link": "https://bayolume.itch.io/h-goddess-anomaly", "publicado": "", "tipo": "Game",
+        "fonte": "itch.io", "gratuito_permanente": True, "genero": "Adultos",
+        "descricao": "Demo gratuita com classificação e tags adultas/NSFW.",
+        "fonte_url": "https://itch.io",
+    },
+    {
+        "id": "itch-adult-forgotten-realm", "titulo": "The Forgotten Realm — Chapter 1",
+        "valor": "", "plataformas": "PC, itch.io", "fim": "", "imagem": "",
+        "link": "https://adevoir.itch.io/the-forgotten-realm", "publicado": "", "tipo": "Game",
+        "fonte": "itch.io", "gratuito_permanente": True, "genero": "Adultos",
+        "descricao": "Capítulo 1 gratuito; página indica Adults Only / NSFW 18+.",
+        "fonte_url": "https://itch.io",
+    },
+    {
+        "id": "itch-adult-dont-fear-jester", "titulo": "Don't Fear the Jester",
+        "valor": "", "plataformas": "PC, itch.io", "fim": "", "imagem": "",
+        "link": "https://ohnoanotherbutton.itch.io/dont-fear-the-jester", "publicado": "", "tipo": "Game",
+        "fonte": "itch.io", "gratuito_permanente": True, "genero": "Adultos",
+        "descricao": "Jogo de cartas gratuito com conteúdo fetichista/NSFW.",
+        "fonte_url": "https://itch.io",
+    },
+    {
+        "id": "itch-adult-tickling-iris", "titulo": "Tickling Iris",
+        "valor": "", "plataformas": "PC, itch.io", "fim": "", "imagem": "",
+        "link": "https://shinlalala.itch.io/tickling-iris", "publicado": "", "tipo": "Game",
+        "fonte": "itch.io", "gratuito_permanente": True, "genero": "Adultos",
+        "descricao": "Jogo de animação gratuito marcado pelo criador como NSFW.",
+        "fonte_url": "https://itch.io",
+    },
+)
+
+
 
 def _local_name(tag: str) -> str:
     return tag.rsplit("}", 1)[-1].split(":")[-1].lower()
@@ -163,7 +225,8 @@ def parse_feed(xml_text: str, source: str, platforms: str, permanent_free: bool 
 
 def fetch_extra_offers() -> list[dict]:
     """Consulta feeds complementares; uma fonte fora do ar não derruba as demais."""
-    all_offers: list[dict] = []
+    all_offers: list[dict] = [dict(offer) for offer in ADULT_GAMES]
+    print(f"Fonte itch.io Adultos: {len(ADULT_GAMES)} jogo(s) 18+ curado(s).")
     for source, platforms, url, permanent_free in FEEDS:
         request = urllib.request.Request(url, headers=HEADERS)
         try:

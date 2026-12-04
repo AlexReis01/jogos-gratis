@@ -1,7 +1,7 @@
 import unittest
 from datetime import datetime, timezone
 
-from fontes_extras import FEEDS, parse_feed, _extract_meta_image
+from fontes_extras import ADULT_GAMES, FEEDS, parse_feed, _extract_meta_image
 
 
 class ExtraFeedTests(unittest.TestCase):
@@ -9,6 +9,13 @@ class ExtraFeedTests(unittest.TestCase):
         itch = next(feed for feed in FEEDS if feed[0] == "itch.io")
         self.assertEqual(itch[1], "PC, itch.io")
         self.assertTrue(itch[3])
+
+    def test_adult_games_are_curated_as_permanent_adult_offers(self):
+        self.assertGreaterEqual(len(ADULT_GAMES), 5)
+        self.assertTrue(all(game["genero"] == "Adultos" for game in ADULT_GAMES))
+        self.assertTrue(all(game["gratuito_permanente"] is True for game in ADULT_GAMES))
+        self.assertTrue(all(game["link"].startswith("https://") for game in ADULT_GAMES))
+        self.assertEqual(len({game["id"] for game in ADULT_GAMES}), len(ADULT_GAMES))
 
     def test_rss_item_is_normalized_with_image_and_source(self):
         feed = """<?xml version="1.0"?>
