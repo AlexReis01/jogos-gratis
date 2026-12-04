@@ -356,9 +356,9 @@ def parse_steam_search_results(payload: dict) -> list[str]:
                                   if isinstance(item, dict) and str(item.get("id", "")).isdigit()))
     if not isinstance(fragment, str):
         return []
-    ids = re.findall(r"""data-ds-appid=["'](\\d+)["']""", fragment)
+    ids = re.findall(r'data-ds-appid="(\d+)"', fragment)
     if not ids:
-        ids = re.findall(r"""data-ds-itemkey=["']App_(\\d+)["']""", fragment)
+        ids = re.findall(r'data-ds-itemkey="App_(\d+)"', fragment)
     return list(dict.fromkeys(ids))
 
 
