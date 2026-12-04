@@ -13,13 +13,13 @@
   function offerId(offer){ return clean(offer.id || offer.link || offer.titulo || offer.title); }
   function offerGenres(offer){
     const raw=[offer.genero,offer.genre,offer.categoria,offer.titulo,offer.title,offer.descricao,offer.description].map(clean).join(" ").toLocaleLowerCase("pt-BR");
+    const tags=[...raw.matchAll(/\[([^\]]+)\]/g)].map(match=>match[1]);
     const text=raw.normalize("NFD").replace(/[\u0300-\u036f]/g," ");
     const rules=[
       ["RPG",/\brpg\b|role.?playing|j.?rpg|crpg|mmorpg|arpg/],
       ["MMO",/\bmmo\b|massively multiplayer|mmorpg/],
       ["Luta",/\bfighting\b|\bfighter\b|\bversus\b|\bvs\b|\bluta\b/],
-      ["FPS",/\bfps\b|first.?person shooter/],
-      ["Tiro",/\bshooter\b|\btps\b|third.?person shooter/],
+      ["FPS",/\bfps\b|first.?person shooter|\bshooter\b|\btps\b|third.?person shooter/],
       ["Ação",/\baction\b|\bacao\b|hack.?and.?slash|beat.?em.?up/],
       ["Aventura",/\badventure\b|\baventura\b|exploration/],
       ["Estratégia",/\bstrategy\b|\bstrategic\b|\bestrategia\b|\brts\b|\b4x\b|tower.?defen[cs]e/],
@@ -32,9 +32,6 @@
       ["Cartas",/card game|\bcards\b|deck.?builder|trading card/],
       ["Música",/\brhythm\b|\bmusic\b/],
       ["Casual",/\bcasual\b|\bclicker\b|\bidle\b|hyper.?casual/],
-      ["Sobrevivência",/\bsurvival\b|\bsobrevivencia\b/],
-      ["Sandbox",/\bsandbox\b|\bsand box\b/],
-      ["Roguelike",/\broguelike\b|\brogue-lite\b/],
       ["Indie",/\bindie\b/]
     ];
     return rules.filter(([,pattern])=>pattern.test(text)).map(([name])=>name);
