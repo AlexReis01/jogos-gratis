@@ -17,3 +17,17 @@
 .offer-kind-filters{margin:-8px 0 18px;gap:7px}
 .offer-kind-filters .filter-chip{font-size:10px}
 @media(max-width:620px){.offer-kind-filters{margin:-5px 0 15px}}
+
+/* Seção independente de resgates para jogos mobile */
+.mobile-catalog{padding-top:34px;border-top:1px solid var(--line);margin-top:8px}
+.mobile-intro{margin:-5px 0 18px;color:var(--muted);font-size:12px;line-height:1.7}
+.mobile-reward-cover{height:125px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 35%,#56358a,#211831 72%)}
+.mobile-reward-cover:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#11111b)}
+.mobile-reward-cover>span:first-child{font-size:52px;filter:drop-shadow(0 8px 16px #0008)}
+.mobile-reward-cover .type-label{z-index:1}
+.mobile-reward-detail{margin:0 0 13px;color:var(--muted);font-size:10px;line-height:1.6}
+.mobile-reward-card .offer-content{min-height:205px}
+.mobile-source{margin:16px 0 0;color:var(--muted);font-size:10px}
+.mobile-source a{color:#c4b5fd;text-decoration:none}
+.mobile-source a:hover{text-decoration:underline}
+@media(max-width:620px){.mobile-catalog{padding-top:26px}.mobile-reward-cover{height:110px}.mobile-reward-card .offer-content{min-height:218px}}
