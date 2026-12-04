@@ -182,6 +182,15 @@ def fetch_offers(config: dict[str, Any]) -> list[dict[str, Any]]:
     )
 
 
+def enrich_catalog_images(offers: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Tenta obter a capa de toda oferta do catálogo que ainda não tenha imagem."""
+    missing_before = sum(not offer.get("imagem") for offer in offers)
+    enriched = _populate_missing_images(offers)
+    recovered = missing_before - sum(not offer.get("imagem") for offer in enriched)
+    print(f"Capas: {recovered}/{missing_before} imagens recuperadas; ofertas sem capa restantes: {missing_before - recovered}.")
+    return enriched
+
+
 def guard_empty_catalog(offers: list[dict[str, Any]]) -> None:
     """Preserva o último catálogo quando a fonte retorna zero ofertas inesperadamente."""
     if offers or not DATA_FILE.exists():
@@ -257,10 +266,7 @@ def run() -> None:
             known.add(key)
     # Garante uma tentativa de capa para toda oferta que chegar ao catálogo,
     # inclusive as vindas da GamerPower, não apenas dos feeds complementares.
-    missing_before = sum(not offer.get("imagem") for offer in offers)
-    offers = _populate_missing_images(offers)
-    recovered = missing_before - sum(not offer.get("imagem") for offer in offers)
-    print(f"Capas: {recovered}/{missing_before} imagens recuperadas; ofertas sem capa restantes: {missing_before - recovered}.")
+    offers = enrich_catalog_images(offers)
     offers.sort(key=lambda offer: (offer.get("publicado") or "", offer.get("titulo", "").casefold()), reverse=True)
     guard_empty_catalog(offers)
     seen = load_seen()
