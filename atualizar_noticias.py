@@ -24,7 +24,7 @@ def image_for(node):
             media_type = child.attrib.get("type", "")
             if url and (tag != "enclosure" or media_type.startswith("image/")) and url.startswith("https://"): return url
         if tag in {"description", "summary", "content:encoded", "encoded"} and child.text:
-            match = re.search(r'<img[^>]+src=[\"\\']([^\"\\']+)', child.text, re.I)
+            match = re.search(r"<img[^>]+src=['\"]([^'\"]+)", child.text, re.I)
             if match and match.group(1).startswith("https://"): return html.unescape(match.group(1))
     return ""
 def fetch_feed(source, url):
