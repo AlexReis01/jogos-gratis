@@ -101,6 +101,20 @@ class ExtraFeedTests(unittest.TestCase):
             }}
         }))
 
+    def test_itch_listing_ignores_collection_button_as_game_title(self):
+        page = """
+        <div class="game_cell">
+          <a href="https://exampleadult.itch.io/real-game">
+            <span>Add to collection</span>
+            <div class="game_title">Real Adult Game</div>
+          </a>
+          <img src="https://img.example/cover.jpg">
+        </div>
+        """
+        result = parse_itch_adult_listing(page)
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0]["titulo"], "Real Adult Game")
+
     def test_extracts_open_graph_cover_from_offer_page(self):
         page = '<html><head><meta property="og:image" content="/covers/game.jpg"></head></html>'
         self.assertEqual(
