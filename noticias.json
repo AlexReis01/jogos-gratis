@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-04T20:06:23+00:00",
+  "atualizado": "2026-12-04T20:18:10+00:00",
   "noticias": [
     {
       "titulo": "Last Chance to Save on These Samsung Nintendo Switch 2 Memory Card Deals During Cyber Week",
@@ -266,6 +266,14 @@
       "publicado": "Thu, 03 Dec 2026 21:57:46 +0000"
     },
     {
+      "titulo": "Crusader Kings 3 game director admits he used AI to help write new scenes that \"did not meet our quality standards\"",
+      "resumo": "Crusader Kings 3 's Silk and Silver update recently went live with some events that were written using AI, which sparked backlash from the acclaimed strategy game's playerbase. Game director Alexander Oltner has now said the scenes in question were handled by him, they're being removed, and the studio is making sure future updates are reviewed by several developers.    Read more",
+      "link": "https://www.eurogamer.net/crusader-kings-3-director-ai-new-scenes",
+      "imagem": "https://assetsio.gnwcdn.com/Crusader-Kings-3.png?width=690&quality=85&format=jpg&auto=webp",
+      "fonte": "Eurogamer",
+      "publicado": "Fri, 04 Dec 2026 20:08:50 +0000"
+    },
+    {
       "titulo": "GTA 6 players manage to boundary break into the zombie minigame, and some fans reckon it looks a lot like Liberty City",
       "resumo": "GTA 6  players have managed to break into a map housing the crime fest's playable zombie minigame, and what they've found is an area that seems almost too detailed and too similar to Liberty City for a simple, fleeting side activity.    Read more",
       "link": "https://www.eurogamer.net/gta-6-liberty-city-zombie-minigame",
@@ -376,14 +384,6 @@
       "imagem": "https://assetsio.gnwcdn.com/gta-6-nicole-cartel-heist-outcome-1.png?width=690&quality=85&format=jpg&auto=webp",
       "fonte": "Eurogamer",
       "publicado": "Thu, 03 Dec 2026 15:05:00 +0000"
-    },
-    {
-      "titulo": "Why is Nintendo reportedly pushing for digital versions of games? Because boxed releases are far \"less profitable\", apparently",
-      "resumo": "Nintendo is currently facing an ongoing battle with how it chooses to distribute games. As major platform-holders like Sony  ready themselves for a controversial 'all digital future' , Nintendo is experimenting with a variety of methods to thread the needle between physical and digital distribution. Over the past few days, Nintendo attracted the fury of online commenters by confirming the first of its 2027 Switch 2 e",
-      "link": "https://www.eurogamer.net/nintendo-game-key-cards-profit-digital-kirby",
-      "imagem": "https://assetsio.gnwcdn.com/game-key-card-s2-kirby.jpg?width=690&quality=85&format=jpg&auto=webp",
-      "fonte": "Eurogamer",
-      "publicado": "Thu, 03 Dec 2026 14:45:00 +0000"
     }
   ]
 }
