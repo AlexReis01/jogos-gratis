@@ -272,7 +272,7 @@
   $("offerKindFilters").addEventListener("click",e=>{const button=e.target.closest("button[data-kind]");if(!button)return;state.offerKind=button.dataset.kind;document.querySelectorAll("#offerKindFilters .filter-chip").forEach(b=>b.classList.toggle("active",b===button));render();});
   $("refreshButton").addEventListener("click",loadOffers); $("retryButton").addEventListener("click",loadOffers);
   $("clearFilters").addEventListener("click",()=>{
-    state.type="all"; state.genre="all"; state.offerKind="all"; state.platforms=new Set(platformCatalog); state.query=""; $("searchInput").value="";
+    state.type="all"; state.genre="all"; state.offerKind="all"; state.platforms=new Set(platformCatalog); state.query=""; state.extraFilters={multiplayer:false,coop:false,online:false,age:"all"}; $("extraFilters").querySelectorAll("input[data-extra]").forEach(input=>input.checked=false); $("ageFilter").value="all"; $("searchInput").value="";
     $("platformOptions").querySelectorAll('input[type="checkbox"]').forEach(input=>input.checked=true);
     persistPlatforms(); updatePlatformSummary();
     document.querySelectorAll("#typeFilters .filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.type==="all")); document.querySelectorAll("#genreFilters .filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.genre==="all")); document.querySelectorAll("#offerKindFilters .filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.kind==="all")); render();
