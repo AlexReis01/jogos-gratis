@@ -223,10 +223,20 @@ def parse_feed(xml_text: str, source: str, platforms: str, permanent_free: bool 
     return offers
 
 
+
+def _populate_missing_images(offers: list[dict]) -> list[dict]:
+    """Preenche capas ausentes consultando a imagem Open Graph da página do jogo."""
+    for offer in offers:
+        if not offer.get("imagem") and offer.get("link"):
+            offer["imagem"] = _fetch_page_image(offer["link"])
+    return offers
+
+
 def fetch_extra_offers() -> list[dict]:
     """Consulta feeds complementares; uma fonte fora do ar não derruba as demais."""
-    all_offers: list[dict] = [dict(offer) for offer in ADULT_GAMES]
-    print(f"Fonte itch.io Adultos: {len(ADULT_GAMES)} jogo(s) 18+ curado(s).")
+    all_offers: list[dict] = _populate_missing_images([dict(offer) for offer in ADULT_GAMES])
+    adult_with_images = sum(bool(offer["imagem"]) for offer in all_offers)
+    print(f"Fonte itch.io Adultos: {len(ADULT_GAMES)} jogo(s), {adult_with_images} com capa.")
     for source, platforms, url, permanent_free in FEEDS:
         request = urllib.request.Request(url, headers=HEADERS)
         try:
