@@ -1,6 +1,244 @@
 {
-  "atualizado": "2026-12-04T19:14:14+00:00",
+  "atualizado": "2026-12-04T19:50:26+00:00",
   "jogos": [
+    {
+      "id": "itch.io-67623c75a003446d",
+      "titulo": "Alien Massacre 3D [Free] [Shooter] [Windows]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzAzMzY4LnBuZw==/315x250%23c/sYl4K9.png",
+      "link": "https://maramoxine.itch.io/alien-massacre-3d",
+      "publicado": "2026-12-04T19:43:24+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://maramoxine.itch.io"
+    },
+    {
+      "id": "itch.io-89f8b0daa4afdf84",
+      "titulo": "Ride your Bike. casual time waster ONE clicker [Free] [Windows]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzAyOTM1LnBuZw==/315x250%23c/Z0%2FOtT.png",
+      "link": "https://sabwham.itch.io/ride-your-bike-casual-time-waster-one-clicker",
+      "publicado": "2026-12-04T19:32:34+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://sabwham.itch.io"
+    },
+    {
+      "id": "itch.io-6e6a5c02874c34ac",
+      "titulo": "Fire Across the Rivers [Free]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzAzNDM0LnBuZw==/315x250%23c/GhvGZh.png",
+      "link": "https://rifqc.itch.io/fire-across-the-rivers",
+      "publicado": "2026-12-04T19:32:13+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://rifqc.itch.io"
+    },
+    {
+      "id": "itch.io-054db10741fd7799",
+      "titulo": "Techno Beats [Free] [Rhythm]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzAyOTE2LnBuZw==/315x250%23c/r1R%2FpO.png",
+      "link": "https://cgleason78.itch.io/techno-beats",
+      "publicado": "2026-12-04T19:30:53+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://cgleason78.itch.io"
+    },
+    {
+      "id": "itch.io-aef1c98e4c539dde",
+      "titulo": "Bloomology [Free] [Platformer]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzAyOTMwLnBuZw==/315x250%23c/bUhqlg.png",
+      "link": "https://occasionalspooks.itch.io/bloomology",
+      "publicado": "2026-12-04T19:26:34+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://occasionalspooks.itch.io"
+    },
+    {
+      "id": "itch.io-a4e255a533c1a439",
+      "titulo": "Last Christmas: The Video Game [Free] [Adventure]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzAyNjY3LnBuZw==/315x250%23c/QgYj4z.png",
+      "link": "https://genius0234.itch.io/last-christmas-the-video-game",
+      "publicado": "2026-12-04T19:26:06+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://genius0234.itch.io"
+    },
+    {
+      "id": "itch.io-dc8f30872aeec95c",
+      "titulo": "Santa's Reindeer Stable | Christmas Logic Puzzle [Free] [Puzzle]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzAzMTYxLmpwZw==/315x250%23c/nlxNf3.jpg",
+      "link": "https://13voices.itch.io/httpsreindeertablelogicpuzzle",
+      "publicado": "2026-12-04T19:25:49+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://13voices.itch.io"
+    },
+    {
+      "id": "itch.io-a50fcf01308af285",
+      "titulo": "Car Goo [Free]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzAzMzYzLnBuZw==/315x250%23c/SAGkiS.png",
+      "link": "https://cargoo.itch.io/car-goo",
+      "publicado": "2026-12-04T19:25:48+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://cargoo.itch.io"
+    },
+    {
+      "id": "itch.io-6ba33b01339d908b",
+      "titulo": "space [Free]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzAyNDI5LnBuZw==/315x250%23c/T4S1Mx.png",
+      "link": "https://lanren123.itch.io/space",
+      "publicado": "2026-12-04T19:25:15+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://lanren123.itch.io"
+    },
+    {
+      "id": "itch.io-748eaf694dc829e9",
+      "titulo": "Rogue Retro [Free] [Adventure]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzAyNjQyLnBuZw==/315x250%23c/tAnFPs.png",
+      "link": "https://sr3design.itch.io/rogue-retro",
+      "publicado": "2026-12-04T19:25:06+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://sr3design.itch.io"
+    },
+    {
+      "id": "itch.io-e6017b01897031d4",
+      "titulo": "The Visitor — Development Demo [Free] [Adventure] [Windows]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzAyNzYxLnBuZw==/315x250%23c/1pwz9o.png",
+      "link": "https://samuelnunhart.itch.io/gamejamcavargosi",
+      "publicado": "2026-12-04T19:21:38+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://samuelnunhart.itch.io"
+    },
+    {
+      "id": "itch.io-656ca1ff6dfda1d5",
+      "titulo": "Dead of Night Dark Ascent [Free] [Adventure]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzAyNDcyLnBuZw==/315x250%23c/cmZNBf.png",
+      "link": "https://jefricms.itch.io/dead-of-nigth-dark-ascent",
+      "publicado": "2026-12-04T19:18:25+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://jefricms.itch.io"
+    },
+    {
+      "id": "itch.io-03089335d117c1ac",
+      "titulo": "Bisiklet 3D [Free]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzAyMjY5LmdpZg==/original/8DdVVE.gif",
+      "link": "https://ahmet4444.itch.io/bisiklet-3d",
+      "publicado": "2026-12-04T19:17:40+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://ahmet4444.itch.io"
+    },
+    {
+      "id": "itch.io-21788e462dd71175",
+      "titulo": "Gaby's Skyventure [Free] [Shooter]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzAyNDUwLnBuZw==/315x250%23c/5NjY8P.png",
+      "link": "https://gavinci.itch.io/gabys-skyventure",
+      "publicado": "2026-12-04T19:16:20+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://gavinci.itch.io"
+    },
+    {
+      "id": "itch.io-a480f0980193e9d4",
+      "titulo": "Neon Rush [Free]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzAxOTc5LnBuZw==/315x250%23c/feewMx.png",
+      "link": "https://yagiz-altun.itch.io/neon-rush",
+      "publicado": "2026-12-04T19:13:28+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://yagiz-altun.itch.io"
+    },
+    {
+      "id": "itch.io-f416913ce8dc3993",
+      "titulo": "ERASURE [Free] [Platformer]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzAyMjkzLnBuZw==/315x250%23c/1GMqun.png",
+      "link": "https://bunbun237.itch.io/erasure",
+      "publicado": "2026-12-04T19:08:21+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://bunbun237.itch.io"
+    },
+    {
+      "id": "itch.io-67d17eb05059b86a",
+      "titulo": "CheatSim [Free] [Simulation]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzAyNDA0LnBuZw==/315x250%23c/dmdCwB.png",
+      "link": "https://blinkly-cpu.itch.io/cheatsim",
+      "publicado": "2026-12-04T19:06:29+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://blinkly-cpu.itch.io"
+    },
     {
       "id": "itch.io-b86ffc490ebf8c00",
       "titulo": "AVLP Simulator - Demo [Free] [Simulation]",
@@ -72,6 +310,20 @@
       "fonte_url": "https://alzieexx.itch.io"
     },
     {
+      "id": "itch.io-54a06647ca2689c6",
+      "titulo": "Gölge Kurye: Shadow Courier [Free] [Action]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzAxMjcyLnBuZw==/315x250%23c/1Xc9nB.png",
+      "link": "https://sanlinegames.itch.io/golge-kurye",
+      "publicado": "2026-12-04T18:57:14+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://sanlinegames.itch.io"
+    },
+    {
       "id": "itch.io-b700185154aac55a",
       "titulo": "Karma [Free] [Action]",
       "valor": "",
@@ -114,6 +366,20 @@
       "fonte_url": "https://tapergames.itch.io"
     },
     {
+      "id": "itch.io-1157f96c209c3c43",
+      "titulo": "Sweet Shop Shuffle [Free] [Simulation]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzAxMzEwLnBuZw==/315x250%23c/9EdGye.png",
+      "link": "https://ashleyapp.itch.io/sweet-shop-shuffle",
+      "publicado": "2026-12-04T18:53:28+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://ashleyapp.itch.io"
+    },
+    {
       "id": "itch.io-463bf756786a671f",
       "titulo": "Royal Ludo & Snakes [Free] [Card Game]",
       "valor": "",
@@ -140,6 +406,20 @@
       "fonte": "itch.io",
       "gratuito_permanente": true,
       "fonte_url": "https://blaublue.itch.io"
+    },
+    {
+      "id": "itch.io-41b4f60e2808b1c0",
+      "titulo": "Deadline Sector09 [Free]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzAyODU1LmpwZw==/315x250%23c/JnZKk9.jpg",
+      "link": "https://mikolasch.itch.io/deadline-sector09",
+      "publicado": "2026-12-04T18:51:53+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://mikolasch.itch.io"
     },
     {
       "id": "itch.io-99994e8fb827a89a",
@@ -352,6 +632,34 @@
       "fonte_url": "https://khaderalloush.itch.io"
     },
     {
+      "id": "itch.io-e0ec6b0b713208f0",
+      "titulo": "Survival Desert [Free] [Action]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzAyNjA1LnBuZw==/315x250%23c/CqLyK9.png",
+      "link": "https://agustinrios31.itch.io/survival-desert",
+      "publicado": "2026-12-04T18:43:27+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://agustinrios31.itch.io"
+    },
+    {
+      "id": "itch.io-9c60f7599e755a66",
+      "titulo": "RawAim [Free] [Shooter] [Windows]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzAxNTk0LnBuZw==/315x250%23c/CUBmpo.png",
+      "link": "https://zpaulin.itch.io/rawaim",
+      "publicado": "2026-12-04T18:40:28+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://zpaulin.itch.io"
+    },
+    {
       "id": "itch.io-516f613d22c0e58d",
       "titulo": "Hegemony: Century of Commerce [Free]",
       "valor": "",
@@ -478,6 +786,20 @@
       "fonte_url": "https://nadia-estrada7221.itch.io"
     },
     {
+      "id": "itch.io-7b69a5977edc82f6",
+      "titulo": "Bloxorz PSP [Free] [Puzzle]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzAxMDg4LnBuZw==/315x250%23c/gkJtqd.png",
+      "link": "https://azooozegamer612.itch.io/bloxorz-psp",
+      "publicado": "2026-12-04T18:28:51+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://azooozegamer612.itch.io"
+    },
+    {
       "id": "itch.io-db0b64a9f46804df",
       "titulo": "Hallway Mayhem [Free]",
       "valor": "",
@@ -504,6 +826,20 @@
       "fonte": "itch.io",
       "gratuito_permanente": true,
       "fonte_url": "https://gamecraft-paraiba-do-sul.itch.io"
+    },
+    {
+      "id": "itch.io-510048e553333563",
+      "titulo": "Kintsugi echo [Free] [Puzzle]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzAxNjE4LnBuZw==/315x250%23c/%2FkQD1Y.png",
+      "link": "https://cosmodest-9.itch.io/kintsugi-echo",
+      "publicado": "2026-12-04T18:27:17+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://cosmodest-9.itch.io"
     },
     {
       "id": "itch.io-3ad2cdab9168ad38",
@@ -758,6 +1094,34 @@
       "fonte_url": "https://zsigisti.itch.io"
     },
     {
+      "id": "itch.io-38d885610562adf6",
+      "titulo": "Last Encore [Free] [Action]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzAyNjIwLnBuZw==/315x250%23c/0f%2BJ5Q.png",
+      "link": "https://realwillyg.itch.io/last-encore-demo",
+      "publicado": "2026-12-04T18:16:30+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://realwillyg.itch.io"
+    },
+    {
+      "id": "itch.io-116ac660764b8e82",
+      "titulo": "APO Sektor 02 [Free] [Racing] [Windows]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzAwNDUwLnBuZw==/315x250%23c/HlPi1n.png",
+      "link": "https://oshq.itch.io/aposektor02",
+      "publicado": "2026-12-04T18:15:09+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://oshq.itch.io"
+    },
+    {
       "id": "itch.io-82ce04f18b324fc1",
       "titulo": "Under the Wind · Free Demo [Free] [Survival]",
       "valor": "",
@@ -868,6 +1232,20 @@
       "fonte": "itch.io",
       "gratuito_permanente": true,
       "fonte_url": "https://gabsi1924u.itch.io"
+    },
+    {
+      "id": "itch.io-16757553038e2955",
+      "titulo": "Vladet [Free] [Puzzle] [Windows] [Android]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMjk3ODg4LnBuZw==/315x250%23c/Ls9rq%2F.png",
+      "link": "https://inqxir3.itch.io/vladet",
+      "publicado": "2026-12-04T17:55:29+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://inqxir3.itch.io"
     },
     {
       "id": "itch.io-321b09e5706b27ac",
@@ -1192,6 +1570,20 @@
       "fonte_url": "https://omar-hernandez.itch.io"
     },
     {
+      "id": "itch.io-4398da957afc2d8c",
+      "titulo": "Railyard [Free] [Puzzle]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzAyNTcyLnBuZw==/315x250%23c/q2Lnnd.png",
+      "link": "https://jrexpr.itch.io/railyard",
+      "publicado": "2026-12-04T05:45:20+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://jrexpr.itch.io"
+    },
+    {
       "id": "itch.io-dc17922b0910003c",
       "titulo": "Heat//Trail [Free] [Platformer]",
       "valor": "",
@@ -1204,6 +1596,20 @@
       "fonte": "itch.io",
       "gratuito_permanente": true,
       "fonte_url": "https://angry-turttle.itch.io"
+    },
+    {
+      "id": "itch.io-87884678bb8a2c98",
+      "titulo": "Trippin' Timmy [Free] [Adventure]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMjU3MjA5LmpwZw==/315x250%23c/UzAg4W.jpg",
+      "link": "https://timothyproductions.itch.io/trippin-timmy",
+      "publicado": "2026-12-03T23:23:57+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://timothyproductions.itch.io"
     },
     {
       "id": "itch.io-2c06715ff7079aac",
@@ -1246,6 +1652,20 @@
       "fonte": "Epic Games",
       "gratuito_permanente": false,
       "fonte_url": "https://store.epicgames.com"
+    },
+    {
+      "id": "itch.io-e1fad41c46a71ae7",
+      "titulo": "Superintendent Simulator — Demo [Free] [Simulation] [Windows]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMjI1MTA3LnBuZw==/315x250%23c/Lahe%2Fk.png",
+      "link": "https://iarvin0.itch.io/superintendent-simulator",
+      "publicado": "2026-12-03T11:17:47+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://iarvin0.itch.io"
     },
     {
       "id": "3872",
@@ -1352,6 +1772,20 @@
       "fonte_url": "https://www.gamerpower.com"
     },
     {
+      "id": "itch.io-fc5761bce46bf43d",
+      "titulo": "Wormery (Demo) [Free] [Simulation] [Windows] [Linux]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzAyOTE1LnBuZw==/315x250%23c/GmFYfS.png",
+      "link": "https://wormerygame.itch.io/wormery",
+      "publicado": "2026-12-02T21:24:28+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://wormerygame.itch.io"
+    },
+    {
       "id": "itch.io-7355f21690147360",
       "titulo": "Tower Run [Free] [Shooter]",
       "valor": "",
@@ -1364,6 +1798,20 @@
       "fonte": "itch.io",
       "gratuito_permanente": true,
       "fonte_url": "https://jenovi.itch.io"
+    },
+    {
+      "id": "itch.io-d36290a8767acb8a",
+      "titulo": "Brick Yard [Free] [Simulation] [Windows]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMTk0MjkwLnBuZw==/315x250%23c/9IOIcc.png",
+      "link": "https://nchaos-games.itch.io/brick-yard",
+      "publicado": "2026-12-02T19:04:17+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://nchaos-games.itch.io"
     },
     {
       "id": "itch.io-435ac2b30f47c383",
@@ -1488,6 +1936,20 @@
       "fonte": "itch.io",
       "gratuito_permanente": true,
       "fonte_url": "https://lilgoodwin06.itch.io"
+    },
+    {
+      "id": "itch.io-b958a2cae58f290a",
+      "titulo": "PictoCode [Free] [Puzzle]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMyOTE0NzM1LnBuZw==/315x250%23c/6ttATS.png",
+      "link": "https://cptbacon.itch.io/pictocode",
+      "publicado": "2026-11-27T17:17:56+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://cptbacon.itch.io"
     },
     {
       "id": "free-games-finders-92d99ee79035c2fe",
@@ -1737,6 +2199,20 @@
       "fonte_url": "https://www.gamerpower.com"
     },
     {
+      "id": "itch.io-5490e9c86fa89689",
+      "titulo": "Thalya Batalha Naval [Free]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMyMDM1MjAwLnBuZw==/315x250%23c/TZn4XP.png",
+      "link": "https://projetosnpaba.itch.io/thalya-batalha-naval",
+      "publicado": "2026-11-09T19:43:26+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://projetosnpaba.itch.io"
+    },
+    {
       "id": "free-games-finders-a842f2ef1a334ec5",
       "titulo": "Flotsam free from Epic Games store",
       "valor": "",
@@ -1919,6 +2395,20 @@
       "tipo": "Game",
       "fonte": "GamerPower",
       "fonte_url": "https://www.gamerpower.com"
+    },
+    {
+      "id": "itch.io-4eac617a3f324c38",
+      "titulo": "Concrete Hymn [Free] [Action] [Windows] [Linux]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzAwMzk3LnBuZw==/315x250%23c/wkIHp7.png",
+      "link": "https://raccoonwithinternetaccess.itch.io/concrete-hymn",
+      "publicado": "2026-08-25T15:14:02+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://raccoonwithinternetaccess.itch.io"
     },
     {
       "id": "3728",
@@ -2323,6 +2813,20 @@
       "tipo": "DLC",
       "fonte": "GamerPower",
       "fonte_url": "https://www.gamerpower.com"
+    },
+    {
+      "id": "itch.io-935f32b90fbfbdeb",
+      "titulo": "Flappy Gary [Free]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "",
+      "link": "https://gfrnks.itch.io/flappy-gary",
+      "publicado": "2025-04-07T20:51:51+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://gfrnks.itch.io"
     },
     {
       "id": "3112",
