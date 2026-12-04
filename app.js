@@ -2,7 +2,7 @@
   "use strict";
   const DATA_URL = "data.json";
   const $ = (id) => document.getElementById(id);
-  const state = { offers: [], type: "all", offerKind: "all", platforms: readPlatformSelection(), query: "", saved: new Set(readSaved()) };
+  const state = { offers: [], type: "all", genre: "all", offerKind: "all", platforms: readPlatformSelection(), query: "", saved: new Set(readSaved()) };
   function readSaved(){ try { return JSON.parse(localStorage.getItem("notgames-kiko-saved") || "[]"); } catch (_) { return []; } }
   function persistSaved(){ try { localStorage.setItem("notgames-kiko-saved", JSON.stringify([...state.saved])); } catch (_) {} }
   function readPlatformSelection(){ try { const raw=localStorage.getItem("notgames-kiko-platforms"); return raw===null ? null : new Set(JSON.parse(raw)); } catch (_) { return null; } }
@@ -11,6 +11,40 @@
   function platformList(offer){ return clean(offer.plataformas || offer.platforms).split(",").map(x=>x.trim()).filter(Boolean); }
   function normalizedType(offer){ const t=clean(offer.tipo || offer.type).toLowerCase(); if(t.includes("loot")||t.includes("dlc")||t.includes("item")) return "loot"; if(t.includes("beta") || t.includes("early access")) return "beta"; return "game"; }
   function offerId(offer){ return clean(offer.id || offer.link || offer.titulo || offer.title); }
+  function offerGenres(offer){
+    const raw=[offer.genero,offer.genre,offer.categoria,offer.titulo,offer.title,offer.descricao,offer.description].map(clean).join(" ").toLocaleLowerCase("pt-BR");
+    const tags=[...raw.matchAll(/\[([^\]]+)\]/g)].map(match=>match[1]);
+    const text=(tags.length?tags.join(" "):raw).normalize("NFD").replace(/[\u0300-\u036f]/g," ");
+    const rules=[
+      ["RPG",/\brpg\b|role.?playing|j.?rpg|crpg|mmorpg|arpg/],
+      ["MMO",/\bmmo\b|massively multiplayer|mmorpg/],
+      ["Luta",/\bfighting\b|\bfighter\b|\bversus\b|\bvs\b|\bluta\b/],
+      ["FPS",/\bfps\b|first.?person shooter|\bshooter\b|\btps\b|third.?person shooter/],
+      ["Ação",/\baction\b|\bacao\b|hack.?and.?slash|beat.?em.?up/],
+      ["Aventura",/\badventure\b|\baventura\b|exploration/],
+      ["Estratégia",/\bstrategy\b|\bstrategic\b|\bestrategia\b|\brts\b|\b4x\b|tower.?defen[cs]e/],
+      ["Corrida",/\bracing\b|\brace\b|\bcorrida\b|\bkart\b|\bdriving\b/],
+      ["Esportes",/\bsports?\b|\besportes?\b|\bsoccer\b|\bfootball\b|\bbasketball\b|\btennis\b/],
+      ["Simulação",/\bsimulation\b|\bsimulator\b|\bsim\b|\bsimulacao\b|\btycoon\b|\bmanagement\b/],
+      ["Terror",/\bhorror\b|\bterror\b|survival horror|\bscary\b/],
+      ["Puzzle",/\bpuzzle\b|word game|match.?3|\blogic\b/],
+      ["Plataforma",/\bplatformer\b|platform game|metroidvania/],
+      ["Cartas",/card game|\bcards\b|deck.?builder|trading card/],
+      ["Música",/\brhythm\b|\bmusic\b/],
+      ["Casual",/\bcasual\b|\bclicker\b|\bidle\b|hyper.?casual/],
+      ["Indie",/\bindie\b/]
+    ];
+    return rules.filter(([,pattern])=>pattern.test(text)).map(([name])=>name);
+  }
+  function populateGenres(){
+    const catalog=[...new Set(state.offers.filter(o=>!isExpired(o)).flatMap(offerGenres))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+    const container=$("genreFilters"); container.replaceChildren();
+    ["all",...catalog].forEach(genre=>{
+      const button=document.createElement("button"); button.type="button"; button.className="filter-chip"+(state.genre===genre?" active":""); button.dataset.genre=genre; button.textContent=genre==="all"?"Tudo":genre; button.setAttribute("aria-pressed",String(state.genre===genre)); container.appendChild(button);
+    });
+    if(state.genre!=="all" && !catalog.includes(state.genre)) state.genre="all";
+  }
+
   function expiry(offer){ const raw=clean(offer.fim || offer.end_date); if(!raw || raw.toLowerCase()==="n/a") return null; const d=new Date(raw.replace(" ","T")); return Number.isNaN(d.getTime()) ? null : d; }
   function isExpired(offer){ const d=expiry(offer); return d ? d.getTime() < Date.now() : false; }
   function isPermanentFree(offer){ return offer.gratuito_permanente === true || clean(offer.fonte).toLowerCase() === "itch.io"; }
@@ -87,6 +121,7 @@
     return state.offers.filter(o=>{
       if(isExpired(o)) return false;
       if(state.type==="saved" && !state.saved.has(offerId(o))) return false;
+      if(state.genre!=="all" && !offerGenres(o).includes(state.genre)) return false;
       if(["game","loot","beta"].includes(state.type) && normalizedType(o)!==state.type) return false;
       if(state.offerKind==="permanent" && !isPermanentFree(o)) return false;
       if(state.offerKind==="temporary" && isPermanentFree(o)) return false;
@@ -112,7 +147,7 @@
       const payload=await response.json(); const rows=Array.isArray(payload)?payload:(payload.jogos || payload.offers || []);
       if(!Array.isArray(rows)) throw new Error("Formato de dados inesperado");
       state.offers=rows.filter(o=>o && typeof o==="object");
-      populatePlatforms(); render();
+      populatePlatforms(); populateGenres(); render();
       const updated=payload.atualizado || payload.updated_at;
       const when=updated?new Date(updated):null;
       const whenText=when && !Number.isNaN(when.getTime()) ? when.toLocaleString("pt-BR") : "horário não informado";
@@ -144,13 +179,14 @@
     if(event.key==="Escape"){ $("platformPanel").hidden=true; $("platformTrigger").setAttribute("aria-expanded","false"); }
   });
   $("typeFilters").addEventListener("click",e=>{const button=e.target.closest("button[data-type]");if(!button)return;state.type=button.dataset.type;document.querySelectorAll("#typeFilters .filter-chip").forEach(b=>b.classList.toggle("active",b===button));render();});
+  $("genreFilters").addEventListener("click",e=>{const button=e.target.closest("button[data-genre]");if(!button)return;state.genre=button.dataset.genre;document.querySelectorAll("#genreFilters .filter-chip").forEach(b=>{const active=b.dataset.genre===state.genre;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});render();});
   $("offerKindFilters").addEventListener("click",e=>{const button=e.target.closest("button[data-kind]");if(!button)return;state.offerKind=button.dataset.kind;document.querySelectorAll("#offerKindFilters .filter-chip").forEach(b=>b.classList.toggle("active",b===button));render();});
   $("refreshButton").addEventListener("click",loadOffers); $("retryButton").addEventListener("click",loadOffers);
   $("clearFilters").addEventListener("click",()=>{
-    state.type="all"; state.offerKind="all"; state.platforms=new Set(platformCatalog); state.query=""; $("searchInput").value="";
+    state.type="all"; state.genre="all"; state.offerKind="all"; state.platforms=new Set(platformCatalog); state.query=""; $("searchInput").value="";
     $("platformOptions").querySelectorAll('input[type="checkbox"]').forEach(input=>input.checked=true);
     persistPlatforms(); updatePlatformSummary();
-    document.querySelectorAll("#typeFilters .filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.type==="all")); document.querySelectorAll("#offerKindFilters .filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.kind==="all")); render();
+    document.querySelectorAll("#typeFilters .filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.type==="all")); document.querySelectorAll("#genreFilters .filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.genre==="all")); document.querySelectorAll("#offerKindFilters .filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.kind==="all")); render();
   });
   document.addEventListener("keydown",e=>{if(e.key==="/" && !["INPUT","TEXTAREA"].includes(document.activeElement.tagName)){e.preventDefault();$("searchInput").focus();}});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadOffers();});
