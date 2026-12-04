@@ -1,10 +1,13 @@
 import unittest
 from datetime import datetime, timezone
 
-from fontes_extras import parse_feed, _extract_meta_image
+from fontes_extras import FEEDS, parse_feed, _extract_meta_image
 
 
 class ExtraFeedTests(unittest.TestCase):
+    def test_permanently_free_itch_catalog_is_not_imported(self):
+        self.assertNotIn("itch.io", [source for source, *_ in FEEDS])
+
     def test_rss_item_is_normalized_with_image_and_source(self):
         feed = """<?xml version="1.0"?>
         <rss version="2.0"><channel><item>
