@@ -4,7 +4,7 @@ from unittest.mock import patch
 import urllib.parse
 from datetime import datetime, timezone
 
-from notificar_jogos import extract_rows, normalize_offer, parse_datetime, valid_https_url, fetch_offers, guard_empty_catalog, FeedError
+from notificar_jogos import extract_rows, normalize_offer, parse_datetime, valid_https_url, fetch_offers, guard_empty_catalog, FeedError, _populate_missing_images
 
 
 NOW = datetime(2026, 12, 2, 12, 0, tzinfo=timezone.utc)
@@ -24,6 +24,13 @@ class OfferValidationTests(unittest.TestCase):
         }
         item.update(changes)
         return item
+
+    @patch("notificar_jogos._populate_missing_images")
+    def test_image_enrichment_helper_is_available_for_all_catalog_sources(self, enrich):
+        offers = [{"id": "1", "titulo": "Jogo", "imagem": "", "link": "https://www.gamerpower.com/game"}]
+        enrich.return_value = [{**offers[0], "imagem": "https://cdn.example/game.jpg"}]
+        result = _populate_missing_images(offers)
+        self.assertEqual(result[0]["imagem"], "https://cdn.example/game.jpg")
 
     def test_valid_offer_is_normalized(self):
         result = normalize_offer(self.sample(), NOW)
