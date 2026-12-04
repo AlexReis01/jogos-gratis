@@ -20,8 +20,8 @@ HEADERS = {
     "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml, */*",
 }
 FEEDS = (
-    # Não importar o RSS de jogos gratuitos do itch.io: ele lista jogos
-    # permanentemente grátis, não promoções temporárias.
+    # Jogos permanentemente grátis ficam identificados e separados no site.
+    ("itch.io", "PC, itch.io", "https://itch.io/games/newest/free.xml", True),
     ("Epic Games", "PC, Epic Games Store", "https://feed.eikowagenknecht.com/lootscraper_epic_game.xml", False),
     ("Free Games Finders", "PC, Free Games Finders", "https://steamcommunity.com/groups/freegamesfinders/rss/", False),
     ("GOG", "PC, GOG", "https://freegogpcgames.com/feed/", False),
