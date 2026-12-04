@@ -53,41 +53,41 @@ jobs:
             git show origin/notgames-kiko:vistos.json > /tmp/vistos-remotos.json
             git show origin/notgames-kiko:data.json > /tmp/data-remoto.json
 
-            python - <<'PY'
-            import json
-            from pathlib import Path
+          python - <<'PY'
+          import json
+          from pathlib import Path
 
-            data_path = Path("data.json")
-            remote_data = json.loads(Path("/tmp/data-remoto.json").read_text(encoding="utf-8"))
-            local_data = json.loads(data_path.read_text(encoding="utf-8"))
-            if not isinstance(remote_data, dict) or not isinstance(remote_data.get("jogos"), list):
-                raise SystemExit("Catálogo remoto inválido; publicação cancelada para preservar os dados.")
-            if not isinstance(local_data, dict) or not isinstance(local_data.get("jogos"), list):
-                raise SystemExit("Catálogo local inválido; publicação cancelada para preservar os dados.")
+          data_path = Path("data.json")
+          remote_data = json.loads(Path("/tmp/data-remoto.json").read_text(encoding="utf-8"))
+          local_data = json.loads(data_path.read_text(encoding="utf-8"))
+          if not isinstance(remote_data, dict) or not isinstance(remote_data.get("jogos"), list):
+              raise SystemExit("Catálogo remoto inválido; publicação cancelada para preservar os dados.")
+          if not isinstance(local_data, dict) or not isinstance(local_data.get("jogos"), list):
+              raise SystemExit("Catálogo local inválido; publicação cancelada para preservar os dados.")
 
-            local_games = local_data["jogos"]
-            local_ids = {str(game.get("id")) for game in local_games if isinstance(game, dict) and game.get("id") is not None}
-            preserved = 0
-            for game in remote_data["jogos"]:
-                if not isinstance(game, dict) or game.get("gratuito_permanente") is not True:
-                    continue
-                game_id = game.get("id")
-                if game_id is not None and str(game_id) not in local_ids:
-                    local_games.append(game)
-                    local_ids.add(str(game_id))
-                    preserved += 1
-            if preserved:
-                print(f"Preservados {preserved} jogo(s) permanente(s) do catálogo remoto.")
+          local_games = local_data["jogos"]
+          local_ids = {str(game.get("id")) for game in local_games if isinstance(game, dict) and game.get("id") is not None}
+          preserved = 0
+          for game in remote_data["jogos"]:
+              if not isinstance(game, dict) or game.get("gratuito_permanente") is not True:
+                  continue
+              game_id = game.get("id")
+              if game_id is not None and str(game_id) not in local_ids:
+                  local_games.append(game)
+                  local_ids.add(str(game_id))
+                  preserved += 1
+          if preserved:
+              print(f"Preservados {preserved} jogo(s) permanente(s) do catálogo remoto.")
 
-            local_path = Path("vistos.json")
-            remote_path = Path("/tmp/vistos-remotos.json")
-            local = json.loads(local_path.read_text(encoding="utf-8")) if local_path.exists() else []
-            remote = json.loads(remote_path.read_text(encoding="utf-8")) if remote_path.exists() else []
-            if not isinstance(local, list) or not isinstance(remote, list):
-                raise SystemExit("Formato inválido em vistos.json; publicação cancelada para preservar os dados.")
-            merged = list(dict.fromkeys([*remote, *local]))[-1500:]
-            local_path.write_text(json.dumps(merged, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-            PY
+          local_path = Path("vistos.json")
+          remote_path = Path("/tmp/vistos-remotos.json")
+          local = json.loads(local_path.read_text(encoding="utf-8")) if local_path.exists() else []
+          remote = json.loads(remote_path.read_text(encoding="utf-8")) if remote_path.exists() else []
+          if not isinstance(local, list) or not isinstance(remote, list):
+              raise SystemExit("Formato inválido em vistos.json; publicação cancelada para preservar os dados.")
+          merged = list(dict.fromkeys([*remote, *local]))[-1500:]
+          local_path.write_text(json.dumps(merged, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          PY
 
             git add data.json vistos.json noticias.json
             if git diff --cached --quiet; then
