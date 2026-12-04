@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-04T16:08:11+00:00",
+  "atualizado": "2026-12-04T16:11:01+00:00",
   "jogos": [
     {
       "id": "gog-a3fa71cbfc8c694b",
@@ -63,7 +63,7 @@
       "valor": "",
       "plataformas": "PC, Epic Games Store",
       "fim": "",
-      "imagem": "https://avatars.fastly.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
+      "imagem": "https://avatars.akamai.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
       "link": "https://steamcommunity.com/groups/freegamesfinders/announcements/detail/701034937717883680",
       "publicado": "2026-12-03T21:12:34+00:00",
       "tipo": "Game",
@@ -195,7 +195,7 @@
       "valor": "",
       "plataformas": "PC, GOG",
       "fim": "",
-      "imagem": "https://avatars.fastly.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
+      "imagem": "https://avatars.akamai.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
       "link": "https://steamcommunity.com/groups/freegamesfinders/announcements/detail/701034937717883216",
       "publicado": "2026-12-02T17:05:24+00:00",
       "tipo": "Game",
@@ -235,7 +235,7 @@
       "valor": "",
       "plataformas": "PC, Steam",
       "fim": "",
-      "imagem": "https://avatars.fastly.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
+      "imagem": "https://avatars.akamai.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
       "link": "https://steamcommunity.com/groups/freegamesfinders/announcements/detail/701034303005394617",
       "publicado": "2026-11-27T18:40:23+00:00",
       "tipo": "Game",
@@ -249,7 +249,7 @@
       "valor": "",
       "plataformas": "PC, GOG",
       "fim": "",
-      "imagem": "https://avatars.fastly.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
+      "imagem": "https://avatars.akamai.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
       "link": "https://steamcommunity.com/groups/freegamesfinders/announcements/detail/701034303005394585",
       "publicado": "2026-11-27T14:50:00+00:00",
       "tipo": "Game",
@@ -302,7 +302,7 @@
       "valor": "",
       "plataformas": "PC, Epic Games Store",
       "fim": "",
-      "imagem": "https://avatars.fastly.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
+      "imagem": "https://avatars.akamai.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
       "link": "https://steamcommunity.com/groups/freegamesfinders/announcements/detail/701034303005394289",
       "publicado": "2026-11-26T18:05:39+00:00",
       "tipo": "Game",
@@ -386,7 +386,7 @@
       "valor": "",
       "plataformas": "PC, Epic Games Store",
       "fim": "",
-      "imagem": "https://avatars.fastly.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
+      "imagem": "https://avatars.akamai.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
       "link": "https://steamcommunity.com/groups/freegamesfinders/announcements/detail/701033669261787709",
       "publicado": "2026-11-19T16:02:17+00:00",
       "tipo": "Game",
@@ -427,7 +427,7 @@
       "valor": "",
       "plataformas": "PC, Epic Games Store",
       "fim": "",
-      "imagem": "https://avatars.fastly.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
+      "imagem": "https://avatars.akamai.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
       "link": "https://steamcommunity.com/groups/freegamesfinders/announcements/detail/747195021920305449",
       "publicado": "2026-11-12T19:27:01+00:00",
       "tipo": "Game",
@@ -454,7 +454,7 @@
       "valor": "",
       "plataformas": "PC, Epic Games Store",
       "fim": "",
-      "imagem": "https://avatars.fastly.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
+      "imagem": "https://avatars.akamai.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
       "link": "https://steamcommunity.com/groups/freegamesfinders/announcements/detail/701032506792607913",
       "publicado": "2026-11-05T16:04:22+00:00",
       "tipo": "Game",
@@ -1621,4 +1621,3 @@
     }
   ]
 }
-
