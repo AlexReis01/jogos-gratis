@@ -78,8 +78,17 @@
             <p class="platform-hint">As ofertas serão exibidas somente para as plataformas marcadas.</p>
           </div>
         </div>
+        <div class="genre-picker" id="genrePicker">
+          <button class="genre-trigger" id="genreTrigger" type="button" aria-expanded="false" aria-controls="genrePanel">
+            <span class="platform-trigger-copy"><small>GÊNEROS</small><strong id="genreSummary">Todos os gêneros</strong></span>
+            <span class="platform-chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="genre-panel" id="genrePanel" hidden>
+            <div class="platform-panel-head"><strong>Escolha um gênero</strong></div>
+            <div class="genre-options" id="genreFilters" aria-label="Gêneros disponíveis"></div>
+          </div>
+        </div>
       </div>
-      <div class="filter-group genre-filters" id="genreFilters" aria-label="Filtrar por gênero"><button class="filter-chip active" data-genre="all" type="button" aria-pressed="true">Tudo</button></div>
       <div class="filter-group offer-kind-filters" id="offerKindFilters" aria-label="Filtrar por duração da gratuidade">
         <button class="filter-chip active" data-kind="all" type="button">Todas as ofertas</button>
         <button class="filter-chip" data-kind="temporary" type="button">Promoções temporárias</button>
