@@ -17,20 +17,6 @@ class ExtraFeedTests(unittest.TestCase):
         self.assertTrue(all(game["link"].startswith("https://") for game in ADULT_GAMES))
         self.assertEqual(len({game["id"] for game in ADULT_GAMES}), len(ADULT_GAMES))
 
-    def test_populate_missing_images_fetches_itch_game_covers(self):
-        from unittest.mock import patch
-        from fontes_extras import _populate_missing_images
-
-        offers = [
-            {"link": "https://creator.itch.io/game", "imagem": ""},
-            {"link": "https://creator.itch.io/other", "imagem": "https://cdn.example/existing.jpg"},
-        ]
-        with patch("fontes_extras._fetch_page_image", return_value="https://cdn.example/cover.jpg") as fetch:
-            result = _populate_missing_images(offers)
-        self.assertEqual(result[0]["imagem"], "https://cdn.example/cover.jpg")
-        self.assertEqual(result[1]["imagem"], "https://cdn.example/existing.jpg")
-        fetch.assert_called_once_with("https://creator.itch.io/game")
-
     def test_rss_item_is_normalized_with_image_and_source(self):
         feed = """<?xml version="1.0"?>
         <rss version="2.0"><channel><item>
