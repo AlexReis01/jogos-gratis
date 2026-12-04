@@ -277,7 +277,8 @@ def parse_itch_adult_listing(page_html: str) -> list[dict]:
             value = " ".join(data.split())
             if value:
                 self.card["text"].append(value)
-                if self.card["anchor"] and not self.card["title"] and value.casefold() not in {"gif", "video", "demo"}:
+                ignored_labels = {"gif", "video", "demo", "add to collection", "play in browser", "download now", "download", "more information", "view all", "follow"}
+                if self.card["anchor"] and not self.card["title"] and value.casefold() not in ignored_labels:
                     self.card["title"] = value
 
         def handle_endtag(self, tag):
