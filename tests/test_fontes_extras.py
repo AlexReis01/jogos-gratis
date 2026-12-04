@@ -1,6 +1,8 @@
 import unittest
 from datetime import datetime, timezone
 
+from fontes_extras import ADULT_GAMES, FEEDS, parse_feed, _extract_meta_image, parse_itch_adult_listing, parse_steam_search_results, parse_steam_adult_appdetails
+
 from fontes_extras import (ADULT_GAMES, FEEDS, parse_feed, _extract_meta_image,\n                           parse_itch_adult_listing, parse_steam_search_results,\n                           parse_steam_adult_appdetails)
 
 
