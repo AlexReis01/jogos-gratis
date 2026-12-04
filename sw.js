@@ -1,5 +1,5 @@
 /* NotGames Kiko — cache da interface; ofertas sempre tentam vir da rede. */
-const CACHE_NAME = "notgames-kiko-shell-v9";
+const CACHE_NAME = "notgames-kiko-shell-v10";
 const APP_FILES = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.webmanifest", "./icone.png"];
 
 self.addEventListener("install", event => {
