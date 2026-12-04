@@ -1,7 +1,7 @@
 import unittest
 from datetime import datetime, timezone
 
-from fontes_extras import ADULT_GAMES, FEEDS, parse_feed, _extract_meta_image, parse_itch_adult_listing
+from fontes_extras import (ADULT_GAMES, FEEDS, parse_feed, _extract_meta_image,\n                           parse_itch_adult_listing, parse_steam_search_results,\n                           parse_steam_adult_appdetails)
 
 
 class ExtraFeedTests(unittest.TestCase):
@@ -63,6 +63,40 @@ class ExtraFeedTests(unittest.TestCase):
         self.assertEqual(rows[0]["genero"], "Adultos")
         self.assertTrue(rows[0]["gratuito_permanente"])
         self.assertEqual(rows[1]["link"], "https://another.itch.io/second")
+
+    def test_extracts_steam_app_ids_from_store_search_html(self):
+        payload = {"results_html": """
+          <a class="search_result_row" data-ds-appid="12345"></a>
+          <a class="search_result_row" data-ds-appid="67890"></a>
+          <a class="search_result_row" data-ds-appid="12345"></a>
+        """}
+        self.assertEqual(parse_steam_search_results(payload), ["12345", "67890"])
+
+    def test_only_steam_games_with_adult_sexual_descriptors_are_included(self):
+        valid = {"123": {"success": True, "data": {
+            "type": "game", "is_free": True, "name": "Adult Steam Game",
+            "header_image": "https://cdn.example/header.jpg",
+            "content_descriptors": {"ids": [3]},
+            "short_description": "Adult content."
+        }}}
+        result = parse_steam_adult_appdetails("123", valid)
+        self.assertEqual(result["titulo"], "Adult Steam Game")
+        self.assertEqual(result["genero"], "Adultos")
+        self.assertTrue(result["gratuito_permanente"])
+        self.assertEqual(result["plataformas"], "PC, Steam")
+        self.assertEqual(result["imagem"], "https://cdn.example/header.jpg")
+        self.assertIsNone(parse_steam_adult_appdetails("123", {
+            "123": {"success": True, "data": {
+                "type": "game", "is_free": True, "name": "Violent Game",
+                "content_descriptors": {"ids": [2, 5]}
+            }}
+        }))
+        self.assertIsNone(parse_steam_adult_appdetails("123", {
+            "123": {"success": True, "data": {
+                "type": "game", "is_free": False, "name": "Paid Adult Game",
+                "content_descriptors": {"ids": [3]}
+            }}
+        }))
 
     def test_extracts_open_graph_cover_from_offer_page(self):
         page = '<html><head><meta property="og:image" content="/covers/game.jpg"></head></html>'
