@@ -14,7 +14,7 @@
 .source-name{font:9px 'DM Mono',monospace;color:#8b879f;margin:-3px 0 7px}.cover.image-unavailable:before{content:"CAPA INDISPONÍVEL";position:absolute;inset:0;display:grid;place-items:center;color:#c4b5fd;font:10px 'DM Mono',monospace;letter-spacing:1px;background:radial-gradient(circle at 50% 40%,#3b2b59,#171725 70%)}
 
 /* Filtro complementar por duração da gratuidade */
-.offer-kind-filters{margin:-8px 0 18px;gap:7px;align-items:center}
+.offer-kind-filters{margin:-8px 0 18px;gap:7px;align-items:center}.offer-kind-filters .platform-picker{margin-left:auto}
 .offer-kind-filters .filter-chip{font-size:10px}
 @media(max-width:620px){.offer-kind-filters{margin:-5px 0 15px}}
 
