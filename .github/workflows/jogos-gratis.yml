@@ -46,51 +46,64 @@ jobs:
             exit 0
           fi
 
-          # Atualizações simultâneas do catálogo não devem gerar conflito em data.json.
-          # Mantém o catálogo recém-gerado e une os IDs já vistos das duas versões.
-          git fetch origin notgames-kiko
-          git show origin/notgames-kiko:vistos.json > /tmp/vistos-remotos.json
-          git show origin/notgames-kiko:data.json > /tmp/data-remoto.json
-          python - <<'PY'
-          import json
-          from pathlib import Path
+          # Repete a sincronização caso outra execução publique enquanto este job roda.
+          for attempt in 1 2 3; do
+            echo "Tentativa de publicação $attempt/3"
+            git fetch origin notgames-kiko
+            git show origin/notgames-kiko:vistos.json > /tmp/vistos-remotos.json
+            git show origin/notgames-kiko:data.json > /tmp/data-remoto.json
 
-          # Uma execução pode ter começado em um commit anterior ao catálogo remoto.
-          # Antes de publicar, incorpora todos os jogos permanentes que já estão no remoto.
-          data_path = Path("data.json")
-          remote_data = json.loads(Path("/tmp/data-remoto.json").read_text(encoding="utf-8"))
-          local_data = json.loads(data_path.read_text(encoding="utf-8"))
-          if not isinstance(remote_data, dict) or not isinstance(remote_data.get("jogos"), list):
-              raise SystemExit("Catálogo remoto inválido; publicação cancelada para preservar os dados.")
-          if not isinstance(local_data, dict) or not isinstance(local_data.get("jogos"), list):
-              raise SystemExit("Catálogo local inválido; publicação cancelada para preservar os dados.")
-          local_games = local_data["jogos"]
-          local_ids = {str(game.get("id")) for game in local_games if isinstance(game, dict) and game.get("id") is not None}
-          preserved = 0
-          for game in remote_data["jogos"]:
-              if not isinstance(game, dict) or game.get("gratuito_permanente") is not True:
-                  continue
-              game_id = game.get("id")
-              if game_id is not None and str(game_id) not in local_ids:
-                  local_games.append(game)
-                  local_ids.add(str(game_id))
-                  preserved += 1
-          if preserved:
-              print(f"Preservados {preserved} jogo(s) permanente(s) do catálogo remoto.")
+            python - <<'PY'
+            import json
+            from pathlib import Path
 
-          local_path = Path("vistos.json")
-          remote_path = Path("/tmp/vistos-remotos.json")
-          local = json.loads(local_path.read_text(encoding="utf-8")) if local_path.exists() else []
-          remote = json.loads(remote_path.read_text(encoding="utf-8")) if remote_path.exists() else []
-          if not isinstance(local, list) or not isinstance(remote, list):
-              raise SystemExit("Formato inválido em vistos.json; publicação cancelada para preservar os dados.")
-          merged = list(dict.fromkeys([*remote, *local]))[-1500:]
-          local_path.write_text(json.dumps(merged, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-          PY
-          git add data.json vistos.json
-          if git diff --cached --quiet; then
-            echo "Nenhuma mudança após sincronizar o estado remoto."
-            exit 0
-          fi
-          git commit -m "Atualiza catálogo de ofertas"
-          git push origin HEAD:notgames-kiko
+            data_path = Path("data.json")
+            remote_data = json.loads(Path("/tmp/data-remoto.json").read_text(encoding="utf-8"))
+            local_data = json.loads(data_path.read_text(encoding="utf-8"))
+            if not isinstance(remote_data, dict) or not isinstance(remote_data.get("jogos"), list):
+                raise SystemExit("Catálogo remoto inválido; publicação cancelada para preservar os dados.")
+            if not isinstance(local_data, dict) or not isinstance(local_data.get("jogos"), list):
+                raise SystemExit("Catálogo local inválido; publicação cancelada para preservar os dados.")
+
+            local_games = local_data["jogos"]
+            local_ids = {str(game.get("id")) for game in local_games if isinstance(game, dict) and game.get("id") is not None}
+            preserved = 0
+            for game in remote_data["jogos"]:
+                if not isinstance(game, dict) or game.get("gratuito_permanente") is not True:
+                    continue
+                game_id = game.get("id")
+                if game_id is not None and str(game_id) not in local_ids:
+                    local_games.append(game)
+                    local_ids.add(str(game_id))
+                    preserved += 1
+            if preserved:
+                print(f"Preservados {preserved} jogo(s) permanente(s) do catálogo remoto.")
+
+            local_path = Path("vistos.json")
+            remote_path = Path("/tmp/vistos-remotos.json")
+            local = json.loads(local_path.read_text(encoding="utf-8")) if local_path.exists() else []
+            remote = json.loads(remote_path.read_text(encoding="utf-8")) if remote_path.exists() else []
+            if not isinstance(local, list) or not isinstance(remote, list):
+                raise SystemExit("Formato inválido em vistos.json; publicação cancelada para preservar os dados.")
+            merged = list(dict.fromkeys([*remote, *local]))[-1500:]
+            local_path.write_text(json.dumps(merged, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+            PY
+
+            git add data.json vistos.json noticias.json
+            if git diff --cached --quiet; then
+              echo "Nenhuma mudança após sincronizar o estado remoto."
+              exit 0
+            fi
+            git commit -m "Atualiza catálogo de ofertas"
+            if git push origin HEAD:notgames-kiko; then
+              echo "Catálogo publicado com sucesso."
+              exit 0
+            fi
+
+            echo "A branch avançou durante a publicação; sincronizando e tentando novamente."
+            git fetch origin notgames-kiko
+            git reset --soft origin/notgames-kiko
+          done
+
+          echo "Não foi possível publicar após três tentativas."
+          exit 1
