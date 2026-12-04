@@ -192,6 +192,43 @@
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     });
   }
+  let mobileRewardsAll=[];
+  let mobileCategory="Tudo";
+  function renderMobileRewards(){
+    const grid=$("mobileRewardGrid"), status=$("mobileRewardStatus"), filters=$("mobileRewardFilters");
+    if(!grid || !status || !filters) return;
+    const categories=["Tudo",...new Set(mobileRewardsAll.map(item=>clean(item.categoria)||"Outros").sort((a,b)=>a.localeCompare(b,"pt-BR")))];
+    filters.replaceChildren();
+    categories.forEach(category=>{
+      const button=document.createElement("button");
+      button.type="button";
+      button.className="filter-chip"+(mobileCategory===category?" active":"");
+      button.dataset.mobileCategory=category;
+      button.textContent=category;
+      button.setAttribute("aria-pressed",String(mobileCategory===category));
+      filters.appendChild(button);
+    });
+    const shown=mobileCategory==="Tudo"?mobileRewardsAll:mobileRewardsAll.filter(item=>(clean(item.categoria)||"Outros")===mobileCategory);
+    grid.replaceChildren();
+    shown.forEach(item=>{
+      const card=document.createElement("article"); card.className="offer-card mobile-reward-card";
+      const cover=document.createElement("div"); cover.className="mobile-reward-cover";
+      const icon=document.createElement("span"); icon.textContent=item.categoria==="Gemas"?"💎":item.categoria==="Caixa"?"🎁":item.categoria==="Drop"?"✨":"🎮"; cover.appendChild(icon);
+      const tag=document.createElement("span"); tag.className="type-label"; tag.textContent=item.categoria || "RESGATE"; cover.appendChild(tag);
+      const content=document.createElement("div"); content.className="offer-content";
+      const game=document.createElement("div"); game.className="platform-name"; game.textContent=item.jogo+" · MOBILE";
+      const title=document.createElement("h3"); title.textContent=item.item || "Recompensa grátis";
+      const detail=document.createElement("p"); detail.className="mobile-reward-detail"; detail.textContent=item.detalhe || "Confira as condições no resgate oficial.";
+      const meta=document.createElement("div"); meta.className="offer-meta";
+      const validity=document.createElement("span"); validity.textContent=item.validade?"Até "+new Date(item.validade+"T12:00:00").toLocaleDateString("pt-BR"):"Sem prazo informado";
+      const statusLabel=document.createElement("span"); statusLabel.className="price-line"; statusLabel.textContent=item.status==="Diário"?"MUDA TODO DIA":"GRÁTIS";
+      meta.append(validity,statusLabel);
+      const link=document.createElement("a"); link.className="claim-button"; link.textContent="RESGATAR ↗"; link.href=item.link; link.target="_blank"; link.rel="noopener noreferrer";
+      content.append(game,title,detail,meta,link); card.append(cover,content); grid.appendChild(card);
+    });
+    status.textContent=shown.length+" de "+mobileRewardsAll.length+" recompensa(s) · confira a disponibilidade no jogo";
+    if(!shown.length) grid.innerHTML='<div class="loading-card"><p>Nenhum resgate nesta categoria no momento.</p></div>';
+  }
   async function loadMobileRewards(){
     const grid=$("mobileRewardGrid"), status=$("mobileRewardStatus");
     if(!grid || !status) return;
@@ -201,36 +238,25 @@
       const payload=await response.json();
       if(!Array.isArray(payload.recompensas)) throw new Error("Catálogo mobile inválido");
       const now=Date.now();
-      const active=payload.recompensas.filter(item=>{
+      mobileRewardsAll=payload.recompensas.filter(item=>{
         if(!item || typeof item!=="object" || !item.link) return false;
         if(!/^https:\/\/(store\.supercell\.com|link\.brawlstars\.com)\//i.test(item.link)) return false;
         if(!item.validade) return true;
         const expiryDate=new Date(item.validade+"T23:59:59");
         return !Number.isNaN(expiryDate.getTime()) && expiryDate.getTime()>=now;
       });
-      grid.replaceChildren();
-      active.forEach(item=>{
-        const card=document.createElement("article"); card.className="offer-card mobile-reward-card";
-        const cover=document.createElement("div"); cover.className="mobile-reward-cover";
-        const icon=document.createElement("span"); icon.textContent=item.categoria==="Gemas"?"💎":item.categoria==="Caixa"?"🎁":item.categoria==="Drop"?"✨":"🎮"; cover.appendChild(icon);
-        const tag=document.createElement("span"); tag.className="type-label"; tag.textContent=item.categoria || "RESGATE"; cover.appendChild(tag);
-        const content=document.createElement("div"); content.className="offer-content";
-        const game=document.createElement("div"); game.className="platform-name"; game.textContent=item.jogo+" · MOBILE";
-        const title=document.createElement("h3"); title.textContent=item.item || "Recompensa grátis";
-        const detail=document.createElement("p"); detail.className="mobile-reward-detail"; detail.textContent=item.detalhe || "Confira as condições no resgate oficial.";
-        const meta=document.createElement("div"); meta.className="offer-meta";
-        const validity=document.createElement("span"); validity.textContent=item.validade?"Até "+new Date(item.validade+"T12:00:00").toLocaleDateString("pt-BR"):"Sem prazo informado";
-        const statusLabel=document.createElement("span"); statusLabel.className="price-line"; statusLabel.textContent=item.status==="Diário"?"MUDA TODO DIA":"GRÁTIS";
-        meta.append(validity,statusLabel);
-        const link=document.createElement("a"); link.className="claim-button"; link.textContent="RESGATAR ↗"; link.href=item.link; link.target="_blank"; link.rel="noopener noreferrer";
-        content.append(game,title,detail,meta,link); card.append(cover,content); grid.appendChild(card);
-      });
-      status.textContent=active.length+" recompensa(s) listada(s) · confira a disponibilidade no jogo";
-      if(!active.length){grid.innerHTML='<div class="loading-card"><p>Nenhum resgate ativo encontrado no momento.</p></div>';}
+      if(mobileCategory!=="Tudo" && !mobileRewardsAll.some(item=>(clean(item.categoria)||"Outros")===mobileCategory)) mobileCategory="Tudo";
+      renderMobileRewards();
     }catch(error){
       grid.innerHTML='<div class="loading-card"><p>Não foi possível carregar os resgates mobile.</p></div>';
       status.textContent="Falha ao atualizar resgates mobile";
     }
   }
+  $("mobileRewardFilters").addEventListener("click",event=>{
+    const button=event.target.closest("button[data-mobile-category]");
+    if(!button) return;
+    mobileCategory=button.dataset.mobileCategory;
+    renderMobileRewards();
+  });
   loadOffers(); loadMobileRewards(); window.setInterval(loadOffers,5*60*1000); window.setInterval(loadMobileRewards,5*60*1000);
 })();
