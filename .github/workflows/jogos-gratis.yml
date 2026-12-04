@@ -30,6 +30,8 @@ jobs:
           python-version: "3.12"
       - name: Testar validação das ofertas
         run: python -m unittest discover -s tests -v
+      - name: Atualizar notícias gamer
+        run: python atualizar_noticias.py
       - name: Atualizar catálogo e alertas
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
@@ -38,7 +40,7 @@ jobs:
         run: |
           git config user.name "notgames-kiko-bot"
           git config user.email "notgames-kiko-bot@users.noreply.github.com"
-          git add data.json vistos.json
+          git add data.json vistos.json noticias.json
           if git diff --cached --quiet; then
             echo "Nenhuma mudança no catálogo."
             exit 0
