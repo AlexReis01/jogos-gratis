@@ -40,3 +40,13 @@
 /* Filtros de gênero dos jogos */
 .genre-filters{margin:0 0 16px;gap:7px}
 .genre-filters .filter-chip{font-size:10px}
+
+/* Seletor de gênero ao lado do seletor de plataformas */
+.genre-picker{position:relative;width:245px;flex-shrink:0;z-index:5}
+.genre-trigger{width:100%;min-height:43px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:#11111b;color:var(--text);text-align:left;cursor:pointer}
+.genre-trigger:hover,.genre-trigger.has-selection{border-color:#a78bfa80}
+.genre-panel{position:absolute;top:calc(100% + 8px);right:0;width:min(330px,calc(100vw - 32px));max-height:min(440px,70vh);overflow:auto;padding:14px;border:1px solid #a78bfa55;border-radius:14px;background:#14131f;box-shadow:0 18px 50px #0009;z-index:20}
+.genre-panel[hidden]{display:none}
+.genre-options{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.genre-options .filter-chip{font-size:10px}
+@media(max-width:620px){.genre-picker{width:100%}.genre-panel{left:0;right:0;width:100%}}
