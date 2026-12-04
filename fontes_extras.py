@@ -6,11 +6,13 @@ para Epic Games, Steam e GOG. Falhas isoladas não interrompem o GamerPower.
 from __future__ import annotations
 
 import hashlib
+import json
 import html
 import re
 import urllib.error
 import urllib.parse
 import urllib.request
+import time
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from xml.etree import ElementTree as ET
@@ -343,6 +345,121 @@ def fetch_itch_adult_games(max_pages: int = 4) -> list[dict]:
     return list(discovered.values())
 
 
+
+def parse_steam_search_results(payload: dict) -> list[str]:
+    """Extrai IDs de jogos da resposta JSON da busca da loja Steam."""
+    if not isinstance(payload, dict):
+        return []
+    fragment = payload.get("results_html") or payload.get("results") or ""
+    if isinstance(fragment, list):
+        return list(dict.fromkeys(str(item.get("id")) for item in fragment
+                                  if isinstance(item, dict) and str(item.get("id", "")).isdigit()))
+    if not isinstance(fragment, str):
+        return []
+    ids = re.findall(r'data-ds-appid=["\\'](\\d+)["\\']', fragment)
+    if not ids:
+        ids = re.findall(r'data-ds-itemkey=["\\']App_(\\d+)["\\']', fragment)
+    return list(dict.fromkeys(ids))
+
+
+def parse_steam_adult_appdetails(appid: str, payload: dict) -> dict | None:
+    """Aceita apenas jogos grátis com descritores sexuais adultos oficiais da Steam."""
+    if not isinstance(payload, dict):
+        return None
+    result = payload.get(str(appid), {})
+    if not isinstance(result, dict) or not result.get("success"):
+        return None
+    data = result.get("data") or {}
+    if data.get("type") != "game" or data.get("is_free") is not True:
+        return None
+    descriptors = (data.get("content_descriptors") or {}).get("ids") or []
+    if not any(int(value) in {3, 4} for value in descriptors if str(value).isdigit()):
+        return None
+    title = (data.get("name") or "").strip()
+    if not title:
+        return None
+    identifier = hashlib.sha256(f"steam:{appid}".encode("utf-8")).hexdigest()[:16]
+    return {
+        "id": f"steam-adult-{identifier}",
+        "titulo": title,
+        "valor": "",
+        "plataformas": "PC, Steam",
+        "fim": "",
+        "imagem": data.get("header_image") or "",
+        "link": f"https://store.steampowered.com/app/{appid}/",
+        "publicado": "",
+        "tipo": "Game",
+        "fonte": "Steam",
+        "gratuito_permanente": True,
+        "genero": "Adultos",
+        "descricao": (data.get("short_description") or
+                      "Jogo gratuito com classificação sexual para adultos confirmada pela Steam.")[:500],
+        "tags": ["Adultos", "18+", "Steam"],
+        "fonte_url": f"https://store.steampowered.com/app/{appid}/",
+    }
+
+
+def fetch_steam_adult_games(max_pages_per_descriptor: int = 2, max_games: int = 30) -> list[dict]:
+    """Descobre jogos Steam grátis com descritores 18+ (3/4), confirmando cada app."""
+    found = {}
+    checked = set()
+    for descriptor in (3, 4):
+        for page in range(max(1, min(int(max_pages_per_descriptor), 3))):
+            params = urllib.parse.urlencode({
+                "query": "",
+                "start": page * 50,
+                "count": 50,
+                "dynamic_data": "",
+                "sort_by": "_ASC",
+                "filter": "free",
+                "category1": 998,
+                "descids[]": descriptor,
+                "infinite": 1,
+                "cc": "br",
+                "l": "brazilian",
+                "json": 1,
+            })
+            url = "https://store.steampowered.com/search/results/?" + params
+            request = urllib.request.Request(url, headers=HEADERS)
+            try:
+                with urllib.request.urlopen(request, timeout=20) as response:
+                    payload = json.loads(response.read(2_500_000).decode("utf-8", errors="replace"))
+                appids = parse_steam_search_results(payload)
+                if not appids:
+                    break
+                for appid in appids:
+                    if appid in checked:
+                        continue
+                    checked.add(appid)
+                    details_url = (
+                        "https://store.steampowered.com/api/appdetails?"
+                        + urllib.parse.urlencode({"appids": appid, "cc": "br", "l": "brazilian"})
+                    )
+                    details_request = urllib.request.Request(details_url, headers=HEADERS)
+                    try:
+                        with urllib.request.urlopen(details_request, timeout=15) as response:
+                            details = json.loads(response.read(1_500_000).decode("utf-8", errors="replace"))
+                        offer = parse_steam_adult_appdetails(appid, details)
+                        if offer:
+                            found[offer["link"]] = offer
+                    except (urllib.error.URLError, TimeoutError, OSError, ValueError, json.JSONDecodeError) as error:
+                        print(f"AVISO: detalhes Steam indisponíveis para app {appid} ({error}).")
+                    if len(found) >= max(1, min(int(max_games), 60)):
+                        break
+                    time.sleep(0.15)
+                print(f"Steam Adultos: descritor {descriptor}, página {page + 1}, "
+                      f"{len(appids)} app(s) avaliados.")
+                if len(found) >= max(1, min(int(max_games), 60)):
+                    break
+            except (urllib.error.URLError, TimeoutError, OSError, ValueError, json.JSONDecodeError) as error:
+                print(f"AVISO: busca Steam Adultos indisponível (descritor {descriptor}, página {page + 1}): {error}.")
+                break
+        if len(found) >= max(1, min(int(max_games), 60)):
+            break
+    print(f"Steam Adultos: {len(found)} jogo(s) grátis confirmados pelos descritores 3/4.")
+    return list(found.values())
+
+
 def fetch_extra_offers() -> list[dict]:
     """Consulta feeds complementares; uma fonte fora do ar não derruba as demais."""
     all_offers: list[dict] = _populate_missing_images([dict(offer) for offer in ADULT_GAMES])
@@ -354,10 +471,17 @@ def fetch_extra_offers() -> list[dict]:
             all_offers.append(offer)
             known_adult_links.add(offer["link"].rstrip("/"))
             added_adults += 1
+    steam_adults = fetch_steam_adult_games()
+    added_steam_adults = 0
+    for offer in steam_adults:
+        if offer["link"].rstrip("/") not in known_adult_links:
+            all_offers.append(offer)
+            known_adult_links.add(offer["link"].rstrip("/"))
+            added_steam_adults += 1
     adult_with_images = sum(bool(offer["imagem"]) for offer in all_offers)
     print(
         f"Fonte itch.io Adultos: {len(all_offers)} jogo(s) no total "
-        f"({len(ADULT_GAMES)} curados + {added_adults} descobertos), "
+        f"({len(ADULT_GAMES)} curados + {added_adults} itch.io + {added_steam_adults} Steam), "
         f"{adult_with_images} com capa."
     )
     for source, platforms, url, permanent_free in FEEDS:
