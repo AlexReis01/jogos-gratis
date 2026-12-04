@@ -1,3 +1,15 @@
+          <div class="platform-picker" id="platformPicker">
+            <button class="platform-trigger" id="platformTrigger" type="button" aria-expanded="false" aria-controls="platformPanel">
+              <span class="platform-trigger-copy"><small>PLATAFORMAS</small><strong id="platformSummary">Todas as plataformas</strong></span>
+              <span class="platform-chevron" aria-hidden="true">⌄</span>
+            </button>
+            <div class="platform-panel" id="platformPanel" hidden>
+              <div class="platform-panel-head"><strong>Escolha as plataformas</strong><span id="platformSelectedCount">Todas</span></div>
+              <div class="platform-actions"><button id="selectAllPlatforms" type="button">Selecionar todas</button><button id="clearPlatforms" type="button">Limpar seleção</button></div>
+              <div class="platform-options" id="platformOptions" aria-label="Plataformas disponíveis"></div>
+              <p class="platform-hint">As ofertas serão exibidas somente para as plataformas marcadas.</p>
+            </div>
+          </di
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -67,18 +79,6 @@
           <button class="filter-chip" data-type="saved" type="button">♡ Salvos</button>
         </div>
         <div class="filter-selectors">
-          <div class="platform-picker" id="platformPicker">
-            <button class="platform-trigger" id="platformTrigger" type="button" aria-expanded="false" aria-controls="platformPanel">
-              <span class="platform-trigger-copy"><small>PLATAFORMAS</small><strong id="platformSummary">Todas as plataformas</strong></span>
-              <span class="platform-chevron" aria-hidden="true">⌄</span>
-            </button>
-            <div class="platform-panel" id="platformPanel" hidden>
-              <div class="platform-panel-head"><strong>Escolha as plataformas</strong><span id="platformSelectedCount">Todas</span></div>
-              <div class="platform-actions"><button id="selectAllPlatforms" type="button">Selecionar todas</button><button id="clearPlatforms" type="button">Limpar seleção</button></div>
-              <div class="platform-options" id="platformOptions" aria-label="Plataformas disponíveis"></div>
-              <p class="platform-hint">As ofertas serão exibidas somente para as plataformas marcadas.</p>
-            </div>
-          </div>
           <div class="genre-picker" id="genrePicker">
             <button class="genre-trigger" id="genreTrigger" type="button" aria-expanded="false" aria-controls="genrePanel">
               <span class="platform-trigger-copy"><small>GÊNEROS</small><strong id="genreSummary">Todos os gêneros</strong></span>
@@ -95,6 +95,7 @@
         <button class="filter-chip active" data-kind="all" type="button">Todas as ofertas</button>
         <button class="filter-chip" data-kind="permanent" type="button">Jogos grátis</button>
         <button class="filter-chip" data-kind="ending" type="button">Terminando em 7 dias</button>
+v>
       </div>
       <div id="offerGrid" class="offer-grid" aria-live="polite">
         <div class="loading-card"><span class="spinner"></span><p>Procurando oportunidades gratuitas…</p></div>
