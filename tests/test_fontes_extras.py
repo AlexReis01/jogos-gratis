@@ -5,8 +5,10 @@ from fontes_extras import FEEDS, parse_feed, _extract_meta_image
 
 
 class ExtraFeedTests(unittest.TestCase):
-    def test_permanently_free_itch_catalog_is_not_imported(self):
-        self.assertNotIn("itch.io", [source for source, *_ in FEEDS])
+    def test_itch_io_feed_is_imported_as_permanently_free(self):
+        itch = next(feed for feed in FEEDS if feed[0] == "itch.io")
+        self.assertEqual(itch[1], "PC, itch.io")
+        self.assertTrue(itch[3])
 
     def test_rss_item_is_normalized_with_image_and_source(self):
         feed = """<?xml version="1.0"?>
