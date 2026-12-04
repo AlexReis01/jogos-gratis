@@ -159,10 +159,15 @@
     $("emptyState").hidden=items.length!==0; grid.hidden=items.length===0; $("errorState").hidden=true;
   }
   function toggleSaved(offer){ const id=offerId(offer); if(state.saved.has(id)) state.saved.delete(id); else state.saved.add(id); persistSaved(); render(); }
+  let offersLoading=false;
   async function loadOffers(){
+    if(offersLoading) return;
+    offersLoading=true;
+    const controller=new AbortController();
+    const timeout=window.setTimeout(()=>controller.abort(),20000);
     const status=$("statusText"), grid=$("offerGrid"); $("errorState").hidden=true; $("emptyState").hidden=true; grid.hidden=false; grid.innerHTML='<div class="loading-card"><span class="spinner"></span><p>Procurando oportunidades gratuitas…</p></div>'; status.textContent="Atualizando ofertas…";
     try{
-      const response=await fetch(DATA_URL+"?v="+Date.now(),{cache:"no-store"});
+      const response=await fetch(DATA_URL+"?v="+Date.now(),{cache:"no-store",signal:controller.signal});
       if(!response.ok) throw new Error("Servidor respondeu "+response.status);
       const payload=await response.json(); const rows=Array.isArray(payload)?payload:(payload.jogos || payload.offers || []);
       if(!Array.isArray(rows)) throw new Error("Formato de dados inesperado");
@@ -175,7 +180,12 @@
       $("updatedAt").textContent="Última atualização: "+whenText;
     }catch(error){
       status.textContent="Não foi possível atualizar";
-      grid.hidden=true; $("errorState").hidden=false; $("errorMessage").textContent="Detalhe: "+error.message+". Verifique a conexão e tente novamente.";
+      grid.hidden=true; $("errorState").hidden=false;
+      const detail=controller.signal.aborted?"A resposta demorou mais de 20 segundos. Tente novamente.":error.message;
+      $("errorMessage").textContent="Detalhe: "+detail+" Verifique a conexão e tente novamente.";
+    }finally{
+      window.clearTimeout(timeout);
+      offersLoading=false;
     }
   }
   $("searchInput").addEventListener("input",e=>{state.query=e.target.value.trim().toLocaleLowerCase("pt-BR");render();});
@@ -296,11 +306,15 @@
     status.textContent=shown.length+" de "+mobileRewardsAll.length+" recompensa(s) · confira a disponibilidade no jogo";
     if(!shown.length) grid.innerHTML='<div class="loading-card"><p>Nenhum resgate nesta categoria no momento.</p></div>';
   }
+  let mobileRewardsLoading=false;
   async function loadMobileRewards(){
     const grid=$("mobileRewardGrid"), status=$("mobileRewardStatus");
-    if(!grid || !status) return;
+    if(!grid || !status || mobileRewardsLoading) return;
+    mobileRewardsLoading=true;
+    const controller=new AbortController();
+    const timeout=window.setTimeout(()=>controller.abort(),15000);
     try{
-      const response=await fetch("resgates_mobile.json?v="+Date.now(),{cache:"no-store"});
+      const response=await fetch("resgates_mobile.json?v="+Date.now(),{cache:"no-store",signal:controller.signal});
       if(!response.ok) throw new Error("Servidor respondeu "+response.status);
       const payload=await response.json();
       if(!Array.isArray(payload.recompensas)) throw new Error("Catálogo mobile inválido");
@@ -316,7 +330,10 @@
       renderMobileRewards();
     }catch(error){
       grid.innerHTML='<div class="loading-card"><p>Não foi possível carregar os resgates mobile.</p></div>';
-      status.textContent="Falha ao atualizar resgates mobile";
+      status.textContent=controller.signal.aborted?"Tempo limite ao atualizar resgates mobile":"Falha ao atualizar resgates mobile";
+    }finally{
+      window.clearTimeout(timeout);
+      mobileRewardsLoading=false;
     }
   }
   $("mobileRewardFilters").addEventListener("click",event=>{
