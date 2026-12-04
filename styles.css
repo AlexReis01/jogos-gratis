@@ -31,8 +31,3 @@
 .mobile-source a{color:#c4b5fd;text-decoration:none}
 .mobile-source a:hover{text-decoration:underline}
 @media(max-width:620px){.mobile-catalog{padding-top:26px}.mobile-reward-cover{height:110px}.mobile-reward-card .offer-content{min-height:218px}}
-
-/* Categorias dos resgates mobile */
-.mobile-reward-filters{margin:0 0 18px;gap:8px}
-.mobile-reward-filters .filter-chip{font-size:10px}
-.mobile-reward-filters .filter-chip.active{box-shadow:0 0 0 1px #a78bfa20 inset}
