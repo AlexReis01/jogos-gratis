@@ -1,6 +1,286 @@
 {
-  "atualizado": "2026-12-04T20:18:52+00:00",
+  "atualizado": "2026-12-04T20:56:34+00:00",
   "jogos": [
+    {
+      "id": "itch.io-3d1f60cd41801c4e",
+      "titulo": "Coastline Cleaner [Free] [Educational]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzA2MDM3LmpwZWc=/315x250%23c/ZDs3IF.jpeg",
+      "link": "https://the-mitt-effect.itch.io/coastline-cleaner",
+      "publicado": "2026-12-04T20:42:43+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://the-mitt-effect.itch.io"
+    },
+    {
+      "id": "itch.io-4c472e7bb59c2f12",
+      "titulo": "PoppyPlaytime.exe [Free]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzA2MDI0LnBuZw==/315x250%23c/YtkPNo.png",
+      "link": "https://digidigidigidijej.itch.io/poppyplaytimeexe",
+      "publicado": "2026-12-04T20:42:04+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://digidigidigidijej.itch.io"
+    },
+    {
+      "id": "itch.io-9c8fbf692c6acafe",
+      "titulo": "Second Hand [Free] [Action] [Windows]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzA2MjQxLnBuZw==/315x250%23c/Sl2JrA.png",
+      "link": "https://xenotype.itch.io/second-hand",
+      "publicado": "2026-12-04T20:41:54+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://xenotype.itch.io"
+    },
+    {
+      "id": "itch.io-bcef1044de81cb5f",
+      "titulo": "DeepCore [Free]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzA2MjU0LnBuZw==/315x250%23c/U5ZaU7.png",
+      "link": "https://mossbyte-studio.itch.io/deepcore",
+      "publicado": "2026-12-04T20:41:41+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://mossbyte-studio.itch.io"
+    },
+    {
+      "id": "itch.io-575eee5274e8d0ce",
+      "titulo": "M-Tex Diesel Tanks – JD EDIT | FS25 [Free]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzA2MjMzLnBuZw==/315x250%23c/WL6jTN.png",
+      "link": "https://heartland-mods.itch.io/m-tex-diesel-tanks-jd-edit-fs25",
+      "publicado": "2026-12-04T20:41:37+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://heartland-mods.itch.io"
+    },
+    {
+      "id": "itch.io-76a49fd9d41563dc",
+      "titulo": "The Seven Days [Free] [Other] [Android]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzA2MTU1LnBuZw==/315x250%23c/8XISQO.png",
+      "link": "https://alexanderpanes.itch.io/the-seven-days",
+      "publicado": "2026-12-04T20:40:53+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://alexanderpanes.itch.io"
+    },
+    {
+      "id": "itch.io-13d1b591af259e4a",
+      "titulo": "fnaf 1 para pobres [Free] [Windows] [macOS] [Linux] [Android]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzA2MTQ3LnBuZw==/315x250%23c/IAQx5V.png",
+      "link": "https://oppo2986.itch.io/fnaf-1-para-pobres",
+      "publicado": "2026-12-04T20:40:53+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://oppo2986.itch.io"
+    },
+    {
+      "id": "itch.io-a46ca44f11bf70c4",
+      "titulo": "Shuttle Simulator / Servis Simülatör [Free] [Simulation]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzA1NTc1LmpwZWc=/315x250%23c/KesuwW.jpeg",
+      "link": "https://nerdesinato.itch.io/servis-simulator",
+      "publicado": "2026-12-04T20:37:55+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://nerdesinato.itch.io"
+    },
+    {
+      "id": "itch.io-6b7357812943ab26",
+      "titulo": "Deck Of Fate [Free] [Card Game]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzA1NzIyLnBuZw==/315x250%23c/yT5acn.png",
+      "link": "https://kratain.itch.io/deck-of-fate",
+      "publicado": "2026-12-04T20:36:57+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://kratain.itch.io"
+    },
+    {
+      "id": "itch.io-da7971d05f8810a2",
+      "titulo": "OneSoldersday [Free] [Adventure]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzA1ODk3LmpwZw==/315x250%23c/BmvNbM.jpg",
+      "link": "https://temurmalik12.itch.io/onesoldersday",
+      "publicado": "2026-12-04T20:36:12+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://temurmalik12.itch.io"
+    },
+    {
+      "id": "itch.io-fff6d713fcf1c57d",
+      "titulo": "Santa Stronkie - Elf Rescue [Free]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzA1Njg2LnBuZw==/315x250%23c/OI3smQ.png",
+      "link": "https://stronkie.itch.io/santa-stronkie-elf-rescue",
+      "publicado": "2026-12-04T20:35:37+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://stronkie.itch.io"
+    },
+    {
+      "id": "itch.io-98e880c4c3a00697",
+      "titulo": "911 SIMULATOR [Free] [Simulation]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzA1NTcwLnBuZw==/315x250%23c/OI60OU.png",
+      "link": "https://vexora-studioss.itch.io/911-simulator",
+      "publicado": "2026-12-04T20:34:37+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://vexora-studioss.itch.io"
+    },
+    {
+      "id": "itch.io-ef94dbbb566928cd",
+      "titulo": "Дикий край [Free] [Adventure]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzA1OTM4LmpwZw==/315x250%23c/gCjyO8.jpg",
+      "link": "https://naza-lada.itch.io/dikiy-kray",
+      "publicado": "2026-12-04T20:32:33+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://naza-lada.itch.io"
+    },
+    {
+      "id": "itch.io-fb1d48964fbb884c",
+      "titulo": "railshift [Free]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzA1NjQ0LnBuZw==/315x250%23c/LJNcA7.png",
+      "link": "https://tada921.itch.io/railshift",
+      "publicado": "2026-12-04T20:31:15+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://tada921.itch.io"
+    },
+    {
+      "id": "itch.io-40b62c97935040c8",
+      "titulo": "Arena Warfare [Free] [Action]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzA1NjA2LnBuZw==/315x250%23c/cW9hfP.png",
+      "link": "https://luiscesjr.itch.io/arena-warfare",
+      "publicado": "2026-12-04T20:26:50+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://luiscesjr.itch.io"
+    },
+    {
+      "id": "itch.io-8d7bb7eb657ed309",
+      "titulo": "Cousins: The Sacred Seals [Free]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzA1MjQ4LmpwZw==/315x250%23c/XrYgjA.jpg",
+      "link": "https://elrinz.itch.io/cousins-the-sacred-seals",
+      "publicado": "2026-12-04T20:26:05+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://elrinz.itch.io"
+    },
+    {
+      "id": "itch.io-c8b6c78c5e0fe957",
+      "titulo": "Dulce Huida [Free] [Adventure]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzA1OTE3LnBuZw==/315x250%23c/doKJJs.png",
+      "link": "https://slaystudios.itch.io/dulce-huida",
+      "publicado": "2026-12-04T20:25:15+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://slaystudios.itch.io"
+    },
+    {
+      "id": "itch.io-fe554d9dcab14a9b",
+      "titulo": "Three Anniversary Party Godot Port Android [Free] [Action] [Android]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzA1MDkyLmpwZw==/315x250%23c/wTJPwy.jpg",
+      "link": "https://baldimaker0698.itch.io/three-anniversary-party-godot-port-android",
+      "publicado": "2026-12-04T20:21:21+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://baldimaker0698.itch.io"
+    },
+    {
+      "id": "itch.io-0edd94f29b282e5b",
+      "titulo": "until we meet again [Free]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzA0OTYzLmpwZw==/315x250%23c/VgSERo.jpg",
+      "link": "https://20alaa.itch.io/until-we-meet-again",
+      "publicado": "2026-12-04T20:19:18+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://20alaa.itch.io"
+    },
+    {
+      "id": "itch.io-7481b2ab9fdfc641",
+      "titulo": "ToxicAshFall v1.1.0(prototype) [Free] [Shooter]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzA1Mjg2LnBuZw==/315x250%23c/rp7Mhl.png",
+      "link": "https://8th-madk8ng.itch.io/toxicashfall-v110prototype",
+      "publicado": "2026-12-04T20:18:13+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://8th-madk8ng.itch.io"
+    },
     {
       "id": "itch.io-a42f9fa47f5fa0c3",
       "titulo": "Star cover [Free] [Action]",
@@ -86,6 +366,20 @@
       "fonte_url": "https://shahmeerhaider001.itch.io"
     },
     {
+      "id": "itch.io-30e2c4c0dee0ee78",
+      "titulo": "Scrapyard Rallycross [Free] [Racing]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzA0NjAyLnBuZw==/315x250%23c/cY%2FWQf.png",
+      "link": "https://mikitahancharou.itch.io/scrapyard-rallycross",
+      "publicado": "2026-12-04T20:07:49+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://mikitahancharou.itch.io"
+    },
+    {
       "id": "itch.io-1f7181805863a88e",
       "titulo": "Eat & Grow [Free] [Action]",
       "valor": "",
@@ -112,6 +406,20 @@
       "fonte": "itch.io",
       "gratuito_permanente": true,
       "fonte_url": "https://br033141.itch.io"
+    },
+    {
+      "id": "itch.io-1fa57b07247544b4",
+      "titulo": "A Witch's Errand [Free] [Platformer]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzA1NzAwLnBuZw==/315x250%23c/sSQvHm.png",
+      "link": "https://ldindoan.itch.io/a-witchs-errand",
+      "publicado": "2026-12-04T20:02:59+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://ldindoan.itch.io"
     },
     {
       "id": "itch.io-76e5b3c14bade9d3",
@@ -212,6 +520,20 @@
       "fonte_url": "https://estatik.itch.io"
     },
     {
+      "id": "itch.io-2bbc7d91dd807673",
+      "titulo": "UFO Apocalypse [Free] [Shooter] [Windows]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzA0Njk3LnBuZw==/315x250%23c/tNZu3r.png",
+      "link": "https://et0kk.itch.io/ufo-apocalypse",
+      "publicado": "2026-12-04T19:56:39+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://et0kk.itch.io"
+    },
+    {
       "id": "itch.io-cf810f6bde83f1e3",
       "titulo": "OSVITA_PROGRAM [Free] [Adventure] [Windows]",
       "valor": "",
@@ -296,6 +618,20 @@
       "fonte_url": "https://austin-384.itch.io"
     },
     {
+      "id": "itch.io-ae3a086c232a5b6d",
+      "titulo": "Pyrotechnics fireworks game [Free] [Action]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzA0MDMwLmpwZWc=/315x250%23c/Qj6qfd.jpeg",
+      "link": "https://twoxete.itch.io/pyrotechnics-fireworks-game",
+      "publicado": "2026-12-04T19:50:44+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://twoxete.itch.io"
+    },
+    {
       "id": "itch.io-0ba853f08389422c",
       "titulo": "Cybergia Challenge 0.93 DEMO [Free] [Strategy]",
       "valor": "",
@@ -350,6 +686,20 @@
       "fonte": "itch.io",
       "gratuito_permanente": true,
       "fonte_url": "https://arctic-hare-studio.itch.io"
+    },
+    {
+      "id": "itch.io-36bc0f413a019456",
+      "titulo": "One Last Christmas [Free] [Adventure] [Windows]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzA0NjU0LnBuZw==/315x250%23c/w45JNK.png",
+      "link": "https://neverfoundgames.itch.io/one-last-christmas",
+      "publicado": "2026-12-04T19:48:27+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://neverfoundgames.itch.io"
     },
     {
       "id": "itch.io-af8500a232328048",
@@ -672,6 +1022,20 @@
       "fonte": "itch.io",
       "gratuito_permanente": true,
       "fonte_url": "https://sr3design.itch.io"
+    },
+    {
+      "id": "itch.io-5cf676b387b4806a",
+      "titulo": "Marvel Surivors [Free] [Survival]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzAyMTM4LnBuZw==/315x250%23c/Wi%2FXgP.png",
+      "link": "https://aythor.itch.io/marvel-surivors",
+      "publicado": "2026-12-04T19:22:04+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://aythor.itch.io"
     },
     {
       "id": "itch.io-945b4447c91bea2d",
@@ -2158,6 +2522,20 @@
       "fonte_url": "https://hydroxyhu.itch.io"
     },
     {
+      "id": "itch.io-ab389360d8336795",
+      "titulo": "Welcome Back to Aeris DEMO [Free] [Adventure]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMjk5NjA4LmdpZg==/original/UCfouT.gif",
+      "link": "https://sunmintlab.itch.io/welcome-back-to-aeris-demo",
+      "publicado": "2026-12-04T17:03:33+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://sunmintlab.itch.io"
+    },
+    {
       "id": "itch.io-effc679d672ffb22",
       "titulo": "A little wild lady [Free] [Visual Novel]",
       "valor": "",
@@ -2200,6 +2578,20 @@
       "fonte_url": "https://kozboy444.itch.io"
     },
     {
+      "id": "itch.io-4a4350fc37cf6410",
+      "titulo": "The Night Post: Browser Demo [Free] [Puzzle]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzA2Mjk5LnBuZw==/315x250%23c/lQBSqk.png",
+      "link": "https://ironspartan09.itch.io/the-night-post-browser-demo",
+      "publicado": "2026-12-04T16:43:24+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://ironspartan09.itch.io"
+    },
+    {
       "id": "itch.io-bb89e4ab58353f9f",
       "titulo": "Drunk Lanes Bowling [Free] [Sports]",
       "valor": "",
@@ -2212,6 +2604,20 @@
       "fonte": "itch.io",
       "gratuito_permanente": true,
       "fonte_url": "https://dmar3000.itch.io"
+    },
+    {
+      "id": "itch.io-6f392cf236a8a290",
+      "titulo": "My Make a Christmas Tree — 1-Click Instant Wish Tree [Free]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzA1NjQ4LmpwZw==/315x250%23c/vMW8nF.jpg",
+      "link": "https://ripsilk.itch.io/my-make-a-christmas-tree",
+      "publicado": "2026-12-04T16:04:59+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://ripsilk.itch.io"
     },
     {
       "id": "itch.io-e972a205779f32a7",
@@ -2382,6 +2788,20 @@
       "fonte_url": "https://langventuregames.itch.io"
     },
     {
+      "id": "itch.io-d65ba02def6f6777",
+      "titulo": "Eyes The Horror Game VR (Unofficial) [Free] [Windows] [Android]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMjg2OTYzLnBuZw==/315x250%23c/dEuRQe.png",
+      "link": "https://alidevgames.itch.io/eyes-the-horror-game-vr",
+      "publicado": "2026-12-04T11:01:07+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://alidevgames.itch.io"
+    },
+    {
       "id": "itch.io-21b8a16fd9e8345e",
       "titulo": "ERRD(Eternal Return Random Defense) [Free] [Strategy]",
       "valor": "",
@@ -2436,6 +2856,20 @@
       "fonte": "itch.io",
       "gratuito_permanente": true,
       "fonte_url": "https://qtheguy.itch.io"
+    },
+    {
+      "id": "itch.io-cb70f8604550b3b7",
+      "titulo": "Ciudad Abierta [Free]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzA1MzQ4LnBuZw==/315x250%23c/Dagzra.png",
+      "link": "https://restargames.itch.io/ciudad-abierta",
+      "publicado": "2026-12-04T06:56:34+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://restargames.itch.io"
     },
     {
       "id": "itch.io-4398da957afc2d8c",
@@ -2534,6 +2968,20 @@
       "fonte": "itch.io",
       "gratuito_permanente": true,
       "fonte_url": "https://reyune-dennou.itch.io"
+    },
+    {
+      "id": "itch.io-6afab018a4fc88df",
+      "titulo": "Golden Madness [Free] [Adventure] [Windows]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzAzMjU2LnBuZw==/315x250%23c/9CIzJB.png",
+      "link": "https://fgshtane.itch.io/goldenmadness",
+      "publicado": "2026-12-03T18:27:42+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://fgshtane.itch.io"
     },
     {
       "id": "epic-games-a8ba9f449d7e7619",
@@ -2696,6 +3144,20 @@
       "fonte_url": "https://wormerygame.itch.io"
     },
     {
+      "id": "itch.io-11c9dc233c4f6596",
+      "titulo": "SideRunner — Free Demo [Free] [Action] [Windows]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzA0NzQ5LnBuZw==/315x250%23c/4xvpwW.png",
+      "link": "https://abstactum.itch.io/siderunner-bridge-demo",
+      "publicado": "2026-12-02T21:13:37+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://abstactum.itch.io"
+    },
+    {
       "id": "itch.io-785b1622ed1d1bb3",
       "titulo": "Convenience Store in Another World [Free] [Simulation]",
       "valor": "",
@@ -2794,6 +3256,20 @@
       "fonte_url": "https://studio-amira.itch.io"
     },
     {
+      "id": "itch.io-5e7cb2033cd3c7a7",
+      "titulo": "Outlaw Football  (Web Demo) [Free] [Sports]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMTcyNzcyLnBuZw==/315x250%23c/%2FAYiHl.png",
+      "link": "https://irmos.itch.io/outlaw-football",
+      "publicado": "2026-12-02T11:41:40+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://irmos.itch.io"
+    },
+    {
       "id": "3866",
       "titulo": "Overclocked: A History of Violence (GOG) Giveaway",
       "valor": "$14.99",
@@ -2805,6 +3281,20 @@
       "tipo": "Game",
       "fonte": "GamerPower",
       "fonte_url": "https://www.gamerpower.com"
+    },
+    {
+      "id": "itch.io-5b4a17cb822f6a33",
+      "titulo": "Pong [Free]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMjQyMzk4LmpwZw==/315x250%23c/ZFPLG5.jpg",
+      "link": "https://williamcrafter.itch.io/pong",
+      "publicado": "2026-12-01T18:50:52+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://williamcrafter.itch.io"
     },
     {
       "id": "itch.io-7c38b28f637d73e7",
@@ -2875,6 +3365,20 @@
       "fonte": "itch.io",
       "gratuito_permanente": true,
       "fonte_url": "https://combatfreaks.itch.io"
+    },
+    {
+      "id": "itch.io-792c90916b82b424",
+      "titulo": "Unicentaur: Fate Of The Gods [Free] [Fighting] [Windows] [Linux]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMjUxMjU2LnBuZw==/315x250%23c/lELfi0.png",
+      "link": "https://mattwoelk.itch.io/unicentaur",
+      "publicado": "2026-11-29T03:00:19+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://mattwoelk.itch.io"
     },
     {
       "id": "itch.io-f57729c764bd16b9",
@@ -4504,6 +5008,26 @@
       "fonte_url": "https://www.gamerpower.com"
     },
     {
+      "id": "itch-adult-279e3cc95fdddac8",
+      "titulo": "🔞Five Nights at FuzzBoob's: Definitive Edition Remixed",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzE3MjExMDY0LmdpZg==/315x250%23c/stDZy8.gif",
+      "link": "https://twistcumet.itch.io/five-nights-at-fuzzboobs",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "GIF Add to collection Five Nights at Freddy's, but with boobs improved. Pud's Café Survival Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
       "id": "steam-adult-38789aa78b829e0f",
       "titulo": "巫兎 - KANNAGI USAGI -",
       "valor": "",
@@ -4525,6 +5049,206 @@
       "fonte_url": "https://store.steampowered.com/app/2551500/"
     },
     {
+      "id": "itch-adult-145319a30161913b",
+      "titulo": "Zelda BubbleBurst - Christmas",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMTkwMjQ1LmpwZw==/315x250%23c/bHK%2Fbq.jpg",
+      "link": "https://lioliakarami.itch.io/zelda-bubbleburst-christmas",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Pop bubbles, unlock lewd CGs and discover Hyrule's naughty Christmas secrets! (18+) lioliakarami Puzzle",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-bb6a0eeba2814d7c",
+      "titulo": "World Tamer",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMwMjUxMjY3LmdpZg==/315x250%23c/WsBgyG.gif",
+      "link": "https://deniam.itch.io/worldtamer",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "GIF Add to collection Animated Lewd VN Harem|Sandbox Deniam Visual Novel Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-96538c3388d1aeea",
+      "titulo": "Witch Potions - Craft of Lust",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMwOTIxNTc1LmdpZg==/315x250%23c/8bKHNO.gif",
+      "link": "https://witchpotion.itch.io/witch-potions-craft-of-lust",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "GIF Add to collection Potions simulator with role-playing game elements. WitchPotion Role Playing Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-1b99d3abc79d19b8",
+      "titulo": "Witch Hunter",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzE2MDMyMTQ0LmpwZw==/315x250%23c/fY4h2i.jpg",
+      "link": "https://somka08.itch.io/witch-hunter",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection NSFW VN/RPG Somka08 Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-a990725f7b39ee9f",
+      "titulo": "Wild Cats",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzE2ODEyMTc3LnBuZw==/315x250%23c/T9d6RF.png",
+      "link": "https://lopaphi.itch.io/wild-cats",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection LopaPhi Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-a0729fe77426f589",
+      "titulo": "What a Legend! (0.7.05)",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzM0MTU1MTYucG5n/315x250%23c/5ReYei.png",
+      "link": "https://magicnuts.itch.io/what-a-legend",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection An NSFW point-and-click visual novel adventure set in a medieval fantasy world. MagicNuts Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-c5756917bd34b912",
+      "titulo": "Welcome to Erosland 1.0 [Completed]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzI4MDY3NzQzLmpwZw==/315x250%23c/HjmUQI.jpg",
+      "link": "https://pixelgamesx.itch.io/welcome-to-erosland",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection WTE PixelGames Adventure",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-848e4105ea996ae4",
+      "titulo": "Wasteland Lewdness",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzYwNDY3MjYucG5n/315x250%23c/%2FRFsJa.png",
+      "link": "https://icy-viridian.itch.io/wasteland-lewdness",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Adult(18+) post-apocalyptic RPG Icy Viridian Role Playing Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-1c057ced59fbe55d",
+      "titulo": "Twists of Fate: Multilingual Free version",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMTYzMzk0LmpwZw==/315x250%23c/GnZV5c.jpg",
+      "link": "https://tremmigames.itch.io/twists-of-fate-multilingual-free-version",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Fate is a strange thing Tremmi Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-558cb8524425243a",
+      "titulo": "Town's charm",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzI3NjI3MDk3LmdpZg==/315x250%23c/4PX%2Fbd.gif",
+      "link": "https://jwaff.itch.io/towns-charm",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "GIF Add to collection JWAFF Adventure",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
       "id": "itch-adult-tickling-iris",
       "titulo": "Tickling Iris",
       "valor": "",
@@ -4539,6 +5263,106 @@
       "genero": "Adultos",
       "descricao": "Jogo de animação gratuito marcado pelo criador como NSFW.",
       "fonte_url": "https://itch.io"
+    },
+    {
+      "id": "itch-adult-a2fd815f0a58dee5",
+      "titulo": "Third Crisis (Free Version)",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzE1MTE5MjQ5LnBuZw==/315x250%23c/F25ebU.png",
+      "link": "https://anduogames.itch.io/third-crisis-free",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Embark on an expansive adventure to save your girlfriend in this NSFW tactics RPG. Anduo Games Role Playing",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-1763fba16f6c24da",
+      "titulo": "The Wild Within",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMjMyMDY0LmdpZg==/315x250%23c/aMyPf6.gif",
+      "link": "https://ksenik.itch.io/the-wild-within",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "GIF Add to collection A lewd adventure with the power of a werewolf! ksenik Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-42263188291c2861",
+      "titulo": "The Tribe",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMyOTY3MjMzLmpwZw==/315x250%23c/AZFsXP.jpg",
+      "link": "https://foxyghost-art.itch.io/the-tribe",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection The last man in a world of women. Choose wisely and enjoy. Foxyghost Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-aa6e5e961da52a72",
+      "titulo": "The Mountain Oni [NSFW] [FREE]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMTk2NTUxLnBuZw==/315x250%23c/GGM7g1.png",
+      "link": "https://pervylabs.itch.io/the-mountain-oni-free",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection PervyLabs Visual Novel Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-71534fd94043ca22",
+      "titulo": "The Headmaster",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzI4NTY3MDEucG5n/315x250%23c/QpBx9X.png",
+      "link": "https://altosandherdone.itch.io/the-headmaster",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection The headmaster is a dark comedy combining a nonlinear story, stats management and a unique punishment system. altosandherdone Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
     },
     {
       "id": "itch-adult-forgotten-realm",
@@ -4557,6 +5381,646 @@
       "fonte_url": "https://itch.io"
     },
     {
+      "id": "itch-adult-77bc7581d71bae12",
+      "titulo": "The Forest of Love",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzI0MjAzMTUxLmpwZw==/315x250%23c/FnKCPG.jpg",
+      "link": "https://carrotscritters.itch.io/the-forest-of-love",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Carrot Adventure Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-699342c246cebaa5",
+      "titulo": "The Ares Fall v0.14a [18+]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMTgyODYzLmpwZw==/315x250%23c/PbBuX1.jpg",
+      "link": "https://pantsudelver.itch.io/the-ares-fall-01",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection PantsuDelver Visual Novel Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-e2559c67b716e902",
+      "titulo": "The Adventures of Kincaid (18+)",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzE5NjQ5MDIucG5n/315x250%23c/2wUq%2FT.png",
+      "link": "https://cookiedraggy.itch.io/kincaid",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Kincaid is a cute & lewd 2D Action Platforming Adventure! cookiedraggy Platformer",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-c5674401215b7323",
+      "titulo": "That New Teacher",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMxNzgxNDY1LnBuZw==/315x250%23c/IS1ogM.png",
+      "link": "https://theerogueone.itch.io/that-new-teacher",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection A Story-Rich Yet Kinky Harem Adult Visual Novel. RogueOne Visual Novel Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-96fe72646e68975b",
+      "titulo": "Tentacle Locker",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1hZ2UvMjg1Njg3LzEzOTAzOTQucG5n/315x250%23c/pWJvit.png",
+      "link": "https://team-annue-and-friends.itch.io/tentacle-locker",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Grab girls and pull them in to a locker filled with tentacles! Fun! Team Annue and Friends",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-a6f1dbf7867daf3f",
+      "titulo": "Tales of the Moon",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzIyNDgwNTU0LnBuZw==/315x250%23c/vH7BDq.png",
+      "link": "https://cella34.itch.io/tales-of-the-moon",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection You play as a purple elf in a magical forest, have fun! Cella34 Adventure Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-a48fc15cb2a536d2",
+      "titulo": "Stuck In My Game",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMxODY0OTQxLmpwZw==/315x250%23c/pLvq%2BM.jpg",
+      "link": "https://niinko.itch.io/stuck-in-my-game",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Niinko Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-c0cb772b28713706",
+      "titulo": "Stellar Overdrive",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMjI3MzM4LnBuZw==/315x250%23c/h3sPHO.png",
+      "link": "https://meteor9000.itch.io/stellar-overdrive",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection An adult urban fantasy harem graphic novel. meteor9000 Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-74be4c3d93c445fd",
+      "titulo": "Spooky Milk Life",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzY3MDQzMzkucG5n/315x250%23c/kgY28t.png",
+      "link": "https://ginkgost.itch.io/spooky",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Studio Ginkgo Adventure Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-5cd2ef5d79b5a7f2",
+      "titulo": "Special Harem Class (NSFW 18+)",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzE0OTI3MzE1LmdpZg==/315x250%23c/TRuS%2By.gif",
+      "link": "https://kagetodev.itch.io/special-harem-class",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "GIF Add to collection A sandbox/dating sim/simulation hentai visual novel! kagetodev Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-10f9eb8c7d216c0b",
+      "titulo": "Snapshot! (NSFW edition)",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzI3NjI4NjM3LmdpZg==/315x250%23c/QfDzte.gif",
+      "link": "https://tinysecretgames.itch.io/snapshot",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "GIF Add to collection Take secret upskirt pictures and more in open world Tokyo! Tiny Secret Games Simulation",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-46a014e705295e9a",
+      "titulo": "Shuffle Waifu Cafe 🍰 — Draw a card. Pick a girl!",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMyMzczMzM0LmdpZg==/315x250%23c/T7NEBK.gif",
+      "link": "https://cuteanimegirls.itch.io/shuffle-waifu-cafe",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "GIF Add to collection Build decks of monster-girl cards, create your harem, go on dates, and unlock fully animated 18+ scenes 🔥 Cute Anime Girls Card Game Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-0f76486dc016e2d7",
+      "titulo": "Shadow Island",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMxNzEyNjk3LnBuZw==/315x250%23c/4jDMSg.png",
+      "link": "https://redikal.itch.io/shadowisland",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Erotic temptations on a mysterious island. Redikal Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-3c2598cc47772b56",
+      "titulo": "Seeds of Chaos",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzIwODg1MDIwLmdpZg==/315x250%23c/If%2B0wD.gif",
+      "link": "https://venusnoiregames.itch.io/seeds-of-chaos",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "GIF Add to collection You killed the demon king, but his offspring want revenge and make you an offer you cant refuse Venus Noire Role Playing",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-7800426e234b2e82",
+      "titulo": "Seductive Shadows",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMjQ0NTUzLnBuZw==/315x250%23c/I3ggA9.png",
+      "link": "https://chysagames.itch.io/seductive-shadows",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection An Erotic Visual Novel with elements of mystery, supernatural and romance. CHYSA - SEDUCTIVE SHADOWS Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-d926288b00d6b37e",
+      "titulo": "Secret Flasher Manaka",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzI0OTMwNzgxLnBuZw==/315x250%23c/2uDUnS.png",
+      "link": "https://sheable-soft.itch.io/secret-flasher-manaka-demo",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection NSFW : 3D Stealth Flasher Action Game Sheable Soft Action",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-7a0bf1431c8fdfa5",
+      "titulo": "School Of Love: Clubs!",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzI4MzQ5ODE3LnBuZw==/315x250%23c/aMV8kV.png",
+      "link": "https://nijukozo.itch.io/school-of-love-clubs",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Make new friends and improve your relationships! NijuKozo Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-cf6649fcbaf9d7df",
+      "titulo": "School Game / Sandbox, Simulator, RPG",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMxNTIwMDYxLnBuZw==/315x250%23c/tsYccs.png",
+      "link": "https://kaitosi11.itch.io/schoolgame",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection School Game Kaito Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-5bd5f88d07b0c32d",
+      "titulo": "Sarah's House",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzI2NzU4NTE0LmpwZw==/315x250%23c/PyeMJX.jpg",
+      "link": "https://ace-stud.itch.io/sarahs-house",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection An 18+ 3D game featuring immersive freeroam gameplay, interactive environments, and engaging mechanics AceStudio",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-f84e0afa4c7a42e0",
+      "titulo": "Ripples",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzI2OTE1MDk4LnBuZw==/315x250%23c/t3HcYi.png",
+      "link": "https://jestur.itch.io/ripples",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Story-focused sci-fi adult game Jestur Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-94a764b40613cbd6",
+      "titulo": "Repeat (Visual Novel)",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzE3MTg4MDUyLnBuZw==/315x250%23c/WsLCnx.png",
+      "link": "https://shirokoi.itch.io/repeat-visual-novel",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection What do you wish? shirokoi Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-53ca3cb6d68a6c9b",
+      "titulo": "Realm Invader",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzE1MzUyNDAzLmpwZw==/315x250%23c/81P1Zf.jpg",
+      "link": "https://realminvader.itch.io/realm-invader",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection InvaderGary Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-570606ea9188729f",
+      "titulo": "Raven's quest",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzg1MjYzMzQucG5n/315x250%23c/BnQ0eW.png",
+      "link": "https://pixelgamesx.itch.io/ravens-quest",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection RQ PixelGames Adventure",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-9d91308a8a27c859",
+      "titulo": "Randel Tales: Act 1",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMxNTU2ODYzLnBuZw==/315x250%23c/k5DwQh.png",
+      "link": "https://erosandwich.itch.io/randel-tales",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection An adult story-driven adventure awaits! EroSandwich Studio Visual Novel Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-f905b6d78f892561",
+      "titulo": "Proxy Doll",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMDAzNDIwLmdpZg==/315x250%23c/rOqaV2.gif",
+      "link": "https://myjuovertime.itch.io/proxy-doll",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "GIF Add to collection Copy and Insert MYJU Simulation Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-caabc34eaffcdc4f",
+      "titulo": "Problematic Subjects",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMjI1MzE3LnBuZw==/315x250%23c/ex3hlX.png",
+      "link": "https://babus-games.itch.io/problematic-subjects",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Time to discipline the most troublesome people at college! Babusgames Simulation Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-954dfeeb00297a1f",
+      "titulo": "Prison Heaven",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMwNDQ1MTc5LmpwZw==/315x250%23c/ncuXLu.jpg",
+      "link": "https://orevyngames.itch.io/prison-heaven",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection You're the only inmate in a prison staffed entirely by women Orevyn Visual Novel Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-25a18ce9a59d5da8",
+      "titulo": "Princess Reconquista / 王女のレコンキスタ",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzE2NjUwMzg2LnBuZw==/315x250%23c/5zVI0K.png",
+      "link": "https://sorry-carl.itch.io/princess-reconquista",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Defeat the conquerors with your sword and sexual skills! sorry_carl Adventure",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-e9bed4beea9a9cee",
+      "titulo": "Price for Freedom: Avarice",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzgzMDE0NjYucG5n/315x250%23c/mK2Bk3.png",
+      "link": "https://teamdeaddeer.itch.io/priceforfreedom",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection An erotic cRPG set in the shared Price for Freedom universe. TeamDeadDeer Adventure Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-d3f09d03e1e2f3c6",
+      "titulo": "Pocket Campfire",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzE1NjUyNDk2LnBuZw==/315x250%23c/zHqGSd.png",
+      "link": "https://pawpunch.itch.io/pocket-campfire",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection An adult Tamagotchi-style fan game PawPunch Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-7564419210261980",
+      "titulo": "Path of Desire: Cursed Chakra",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzI5NjE3MTAyLnBuZw==/315x250%23c/fKDc%2BD.png",
+      "link": "https://anbuafterdark.itch.io/path-of-desire-cursed-chakra",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Path of Desire AnbuAfterDark Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-54408c5913d54aa2",
+      "titulo": "Pale Carnations",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzEyNTEyMTc2LnBuZw==/315x250%23c/1S%2B7nu.png",
+      "link": "https://muttandjeff.itch.io/palecarnations",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection A tale of decadence, depravity, and motherly love. Mutt & Jeff Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
       "id": "itch-adult-overwhored",
       "titulo": "Overwhored",
       "valor": "",
@@ -4571,6 +6035,26 @@
       "genero": "Adultos",
       "descricao": "RPG adulto gratuito para Windows.",
       "fonte_url": "https://itch.io"
+    },
+    {
+      "id": "itch-adult-bb6551e9a39ddd05",
+      "titulo": "Overfed Labs",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMTMwODA2LnBuZw==/315x250%23c/CuVmwA.png",
+      "link": "https://overfedarcade.itch.io/overfed-labs",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Pushing the limits of human mass, softness, and appetite in orbital microgravity. OverfedArcade Simulation",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
     },
     {
       "id": "steam-adult-91756e2f95648b38",
@@ -4594,6 +6078,406 @@
       "fonte_url": "https://store.steampowered.com/app/4247320/"
     },
     {
+      "id": "itch-adult-9b267ad222650034",
+      "titulo": "Out of Touch!",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzEyMDA2NzAzLmdpZg==/315x250%23c/ptgBUb.gif",
+      "link": "https://story-anon.itch.io/out-of-touch",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "GIF Add to collection A Psychedelic Melodrama-edy. Story Anon Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-9c5ff179a4bb3400",
+      "titulo": "Once in a Lifetime",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzUzNjg4ODEucG5n/315x250%23c/6fDWcD.png",
+      "link": "https://caribdis.itch.io/once-in-a-lifetime",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Story-focused mystery harem game Caribdis Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-2ab85a0a5b644844",
+      "titulo": "NSFW Murim ⚔️🥰",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMjYwNTUwLmdpZg==/315x250%23c/It%2Bo%2BL.gif",
+      "link": "https://bosomstudio.itch.io/nsfw-murim",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "GIF Add to collection From a weak unknown peasant to a legendary martial artist! Bosom Strategy Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-5ea4401eb0e2a018",
+      "titulo": "Norikas's case",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzIzMTM5NTg5LnBuZw==/315x250%23c/3vIYAP.png",
+      "link": "https://staxxik.itch.io/norikas-case",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Animated Lewd VN Harem | Sandbox Staxxik Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-3f245b131152fcbb",
+      "titulo": "New World Paradise",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMyOTczOTU3LnBuZw==/315x250%23c/nCEs9%2B.png",
+      "link": "https://dingodeer.itch.io/new-world-paradise",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection One Piece themed adult game. DingoDeer Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-cb83fd3bf8271e9a",
+      "titulo": "NeToRi Phone",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMjkzOTkxLmdpZg==/315x250%23c/aSctig.gif",
+      "link": "https://smgamesworkshop.itch.io/netori-phone",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "GIF Add to collection Netori NSFW phone simulator SM Games Visual Novel Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-4b53281ef72d19ae",
+      "titulo": "My Toes Story",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzIwNDg4MDY0LmpwZw==/315x250%23c/CRu4BD.jpg",
+      "link": "https://osjey.itch.io/my-toes-story",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection A feet visual novel game. Osjey Visual Novel Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-e4f993bbd4389cc6",
+      "titulo": "My Time With You",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzg4MDUzNTAucG5n/315x250%23c/OQcJNf.png",
+      "link": "https://eolostudios.itch.io/my-time-with-you",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection EOLOstudios Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-4b25b5077c84d03a",
+      "titulo": "My Roommate is a What ?!!",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMyNjc3NDY3LmdpZg==/315x250%23c/K2zALV.gif",
+      "link": "https://verybadfruit.itch.io/my-roommate-is-a-what",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "GIF Add to collection Discover your new special Roommate and her kinky life VeryBadFruit Visual Novel Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-18e833f0c579dd82",
+      "titulo": "My New Paranormal Life",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzI0OTU0OTg3LmpwZw==/315x250%23c/pDZXFd.jpg",
+      "link": "https://impassi-productions.itch.io/my-new-paranormal-life-01",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection An immersive, story-rich erotic visual novel set in a world of secrets and desire Impassi Productions Visual Novel Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-762ad6a20abd2228",
+      "titulo": "My New Memories",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzk4MTMyMjAucG5n/315x250%23c/tdOgkE.png",
+      "link": "https://killahseven.itch.io/my-new-memories",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Memories...One of the most important things in our lives. But what happens if you forget who you are? Killer7 Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-97bfc96ea44bbb1e",
+      "titulo": "My Jazzy Lolly Crush (MyJLC) [v1.9]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMxMzEyMDM4LmdpZg==/315x250%23c/m%2FWlPH.gif",
+      "link": "https://kitolmek.itch.io/my-jazzy-lolly-crush",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "GIF Add to collection a mix of dress-up and sex sim KitOlmek Simulation Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-195b6920393b9d95",
+      "titulo": "My Hentai Fantasy",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzI1NDM3OTU5LmdpZg==/315x250%23c/NAbiMk.gif",
+      "link": "https://naughty-capy.itch.io/my-hentai-fantasy",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "GIF Add to collection Free NSFW-Parody Visual novel Naughty Capy Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-d996cb10ce6bcc86",
+      "titulo": "My Fluffy Neighbor",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzI5MzIyMjM1LnBuZw==/315x250%23c/w0RCMq.png",
+      "link": "https://invisiblecactus.itch.io/my-fluffy-neighbor",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection My neighbor is a... Puppy Girl? InvisibleCactus Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-4ed67ab3dd85b982",
+      "titulo": "My Femboy Roommate",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMxMTYxMTc2LmdpZg==/315x250%23c/KAXkUA.gif",
+      "link": "https://nuteku.itch.io/my-femboy-roommate",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "GIF Add to collection My new roommate is a... Femboy? Nuteku | Softboi Games Visual Novel Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-f792f2d667e5b869",
+      "titulo": "MurMur 0.7 (18+)",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzIxMTU3OTkzLmpwZw==/315x250%23c/%2FSQXR2.jpg",
+      "link": "https://devilsdad.itch.io/murmur",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Story-rich adult visual novel with lots of animations and choices~ Devil's Dad Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-add6172b897a8494",
+      "titulo": "Mousetrap - WISHLIST ON STEAM!",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzI4NDI1NzQ1LnBuZw==/315x250%23c/CyTafw.png",
+      "link": "https://milkshakeplusplus.itch.io/mousetraptab",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection NSFW Stealth Game Milkshake++ Action Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-68ea0c80f82ec161",
+      "titulo": "Monster XXXperiment",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzE3OTA0ODE5LmdpZg==/315x250%23c/YTKPRT.gif",
+      "link": "https://astrokaen.itch.io/monster-xxxperiment",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "GIF Add to collection Research monster girls and boys to further develop your career! AstroKaen Visual Novel Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-2b62f47ffa05057e",
+      "titulo": "MonCurse",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzI5MjQyOTc4LnBuZw==/315x250%23c/0%2FylC1.png",
+      "link": "https://kamoo.itch.io/monmusu-curse",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Monster-girl Transformation/Status Effect RPG Kamoo Role Playing",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-583cd5c263ab7a5f",
+      "titulo": "MODIFICATION APP",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzIxMDcwOTE1LnBuZw==/315x250%23c/AMg%2FM7.png",
+      "link": "https://tightly.itch.io/modification-app",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Transform your roommate and have sexy fun (+18) tightly Visual Novel Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
       "id": "itch-adult-milk-homestead",
       "titulo": "Milk Homestead — Demo",
       "valor": "",
@@ -4610,6 +6494,206 @@
       "fonte_url": "https://itch.io"
     },
     {
+      "id": "itch-adult-1bf7a5730f1dd227",
+      "titulo": "Mansion Days: Roommates",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzI0NTIyMTIzLnBuZw==/315x250%23c/LE%2FhxE.png",
+      "link": "https://brimddy.itch.io/mansion-days",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection One mansion. Four girls. Endless chaos. Brim Visual Novel Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-43e21b00b79471aa",
+      "titulo": "Magical Girl Azalea",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMyNDYyMjI5LmdpZg==/315x250%23c/99GGfE.gif",
+      "link": "https://azaleadev.itch.io/magical-girl-azalea",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "GIF Add to collection A fully animated pixel art eroge metroidvania, where you play as a magical battling lewd demons Azaleadev Action Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-e1f82679eb74f6fe",
+      "titulo": "Magic Academy",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMyOTE1MzI3LmdpZg==/315x250%23c/%2FB47%2FA.gif",
+      "link": "https://wild-pear-games.itch.io/magic-academy",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "GIF Add to collection Build your own Academy with blackjack and hookers. Wild Pear Games Visual Novel Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-837420cdc5e645b2",
+      "titulo": "Lustful Sin (NSFW 18+)",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzIyMzA5MjEyLnBuZw==/315x250%23c/lbbuH0.png",
+      "link": "https://unusualfish.itch.io/lustfulsin",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection UnusualFish Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-f0f459798c64b790",
+      "titulo": "Lust Hunter: GAY edition v0.136 [FREE]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzE5NzAxNTEyLmpwZw==/315x250%23c/UDqXDD.jpg",
+      "link": "https://lustmadness.itch.io/lust-hunter-gay-edition",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection fantasy adult rpg game with card battle battles LustMadness Role Playing",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-9f67a69e45380781",
+      "titulo": "Lussuria Academy",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMxNzQ4NjE3LnBuZw==/315x250%23c/Ne1v%2Bm.png",
+      "link": "https://lustyfrog.itch.io/lussuria-academy",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection An 18+ Visual Novel taking place in a school, with different Anthro creatures! Check out our Patreon too LustyFrog Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-5e7c41cfb01fc2e1",
+      "titulo": "Lucky Paradox (NSFW 18+)",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMxMTQxNzU1LnBuZw==/315x250%23c/ODhapw.png",
+      "link": "https://stawer.itch.io/lucky-paradox",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection A Harem Game with a Mysterious Story and a bit of Horror Stawer Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-ca0cef566a4cffae",
+      "titulo": "Lovedoll Toy Factory",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzI3ODc3MTgyLmdpZg==/315x250%23c/NK9Njh.gif",
+      "link": "https://meltedglacier.itch.io/lovedoll-toy-factory",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "GIF Add to collection Horny plushies harass an underpaid nightguard! Pastelle Strategy",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-708e0b033f792518",
+      "titulo": "Love by the Water",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzI5ODQ3NTU3LnBuZw==/315x250%23c/b5cxH5.png",
+      "link": "https://curebtw.itch.io/lbtw",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection A slice-of-life fantasy romance cure Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-9a37030f7127c0f1",
+      "titulo": "Lilith's Heart",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMyODU4MDExLmdpZg==/315x250%23c/VgVz2O.gif",
+      "link": "https://blackheartcomics.itch.io/lilith",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "GIF Add to collection blackheartcomics Visual Novel Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
       "id": "itch-adult-kum3d",
       "titulo": "KUM3D",
       "valor": "",
@@ -4624,6 +6708,146 @@
       "genero": "Adultos",
       "descricao": "Mundo social 3D gratuito para adultos (18+), jogável no navegador.",
       "fonte_url": "https://itch.io"
+    },
+    {
+      "id": "itch-adult-d8daefb36a15db7a",
+      "titulo": "Klee Prank Adventure [FINAL] v1.16.1",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzEwMDM0ODc0LmpwZw==/315x250%23c/BZcoEu.jpg",
+      "link": "https://pinkmochidango.itch.io/klee-prank-adventure",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Pinkmochidango Studios Adventure",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-fa62b78d07d090db",
+      "titulo": "Kamogawa Island (NSFW 18+)",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzI5MjAxODI1LmdpZg==/315x250%23c/Sh2t2k.gif",
+      "link": "https://fragolina-studio.itch.io/kamogawa-island",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "GIF Add to collection My New Life at a Sex Resort Fragolina Studio Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-e8b1c1c9ea6a23ce",
+      "titulo": "Isekai Paradise",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzI5ODA1NjMxLnBuZw==/315x250%23c/7iZELE.png",
+      "link": "https://soultice.itch.io/isekaiparadise",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Adult Isekai Harem Game Soultice Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-47f285cd398bf3c8",
+      "titulo": "Indecent Wife Hana (NTR)",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzI2NDk5NTExLnBuZw==/315x250%23c/PEBGlu.png",
+      "link": "https://raspberrysoft.itch.io/indecent-wife-hana",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection A nsfw netorase / cuckolding game Fallen Eros Visual Novel Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-e8d437ecd8b6ae50",
+      "titulo": "House of Shinobi",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMyNjYwNTYxLmpwZw==/315x250%23c/ZNZ0XH.jpg",
+      "link": "https://cutepercentage.itch.io/house-of-shinobi",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection A familiar universe - With a morbid twist CutePercentage Visual Novel Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-ed8e1d166c165922",
+      "titulo": "Horny Union",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMTM3MzE0LnBuZw==/315x250%23c/mazq%2B%2B.png",
+      "link": "https://hornyunion.itch.io/horny-union",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Join the Horny Union, make all the worlds hornier! hornyunion Visual Novel Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-a878d8926780632e",
+      "titulo": "Horny Nights - A Ton Pixels",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMwNDM2MjUwLnBuZw==/315x250%23c/xnbbuZ.png",
+      "link": "https://a-ton-pixels.itch.io/horny-nights",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection A girl finds new ways to fullfill her needs... A Ton Pixels Adventure Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
     },
     {
       "id": "steam-adult-3c05b47a28e5d1cf",
@@ -4647,6 +6871,126 @@
       "fonte_url": "https://store.steampowered.com/app/3279780/"
     },
     {
+      "id": "itch-adult-baa5620276be2dfb",
+      "titulo": "Hex: Becoming a Succubus",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMyOTMwNzk1LnBuZw==/315x250%23c/jgVKMp.png",
+      "link": "https://outsiderartisan.itch.io/hex-free",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Hex is an erotic visual novel RPG. Outsider Artisan Role Playing Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-07ece6e83041ddfc",
+      "titulo": "Hero's Harem Guild (NSFW +18)",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzExOTU3NjE2LmdpZg==/315x250%23c/AN93fF.gif",
+      "link": "https://komisari.itch.io/heros-harem-guild",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "GIF Add to collection A lewd sandbox game in a RPG-themed world. Komisari Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-a430d9a14d60d50f",
+      "titulo": "Help! I Need to Stretch Out For Valentines Day!",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzUzMjM2ODAucG5n/315x250%23c/V%2BJ2iD.png",
+      "link": "https://pastrygames.itch.io/help-i-need-to-stretch-out-for-valentines-day",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection AAAH! My boyfriend and his enormous junk are coming over for Valentine's day! pastrygames Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-b63c84e0e2c4f64b",
+      "titulo": "Harem of Ankhutep",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMyMDY0OTU3LnBuZw==/315x250%23c/KrQuhW.png",
+      "link": "https://ahanubis.itch.io/harem-of-ankhutep",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection An adult Monster Girl Visual Novel inspired by Egyptian Mythology. AhaNubis Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-6876b3a3bb3cf20d",
+      "titulo": "Harem in Another World 2",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMTczMzQ3LnBuZw==/315x250%23c/zpyNhj.png",
+      "link": "https://jonggames.itch.io/harem-in-another-world-2",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Time to come again JongGames Adventure",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-b95303bde9eb89ca",
+      "titulo": "Harem Hotel",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzcyMjgxODIucG5n/315x250%23c/u0YteR.png",
+      "link": "https://runeygames.itch.io/harem-hotel",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection A narrative driven sandbox AVN RuneyGames Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
       "id": "itch-adult-h-goddess-anomaly",
       "titulo": "H-Goddess Anomaly — Demo",
       "valor": "",
@@ -4663,6 +7007,226 @@
       "fonte_url": "https://itch.io"
     },
     {
+      "id": "itch-adult-5accc6bf6fb5f2be",
+      "titulo": "Guild of spicy adventures",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzIyNTg5NTE2LnBuZw==/315x250%23c/jy%2BF3r.png",
+      "link": "https://hikkeiru.itch.io/gosa",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection GOSA, The lewd sandbox RPG with humor! Hikkeiru Visual Novel Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-418e8f045b7a7f49",
+      "titulo": "Goddesses' Whim",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzIxODg3NTUzLnBuZw==/315x250%23c/x%2F1bKk.png",
+      "link": "https://ncrow.itch.io/goddessess-whim",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Hentai harem visual novel, sandbox with custom animations! Ncrow Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-9c82058a61a15241",
+      "titulo": "Gamer Struggles (NSFW)",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzIyMjg4NTE5LnBuZw==/315x250%23c/03oRmZ.png",
+      "link": "https://cumbusters.itch.io/gamerstruggles",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Very stinky Cumbusters Adventure",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-6a177f58dbea91b6",
+      "titulo": "From the Sin",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzI5MTM5ODM2LnBuZw==/315x250%23c/0%2ByQvD.png",
+      "link": "https://vorpalic.itch.io/from-the-sin",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection A +18 Fantasy Visual Novel. Vorpal Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-f04e98ed02e763b6",
+      "titulo": "Food&Fuck Truck!",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMwMzQzODQzLnBuZw==/315x250%23c/w3m6OL.png",
+      "link": "https://noones-games.itch.io/foodandfuck-truck",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection (18+) In this truck, you're not only serving food... Noone's Games Simulation Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-49c831eceb3d88b9",
+      "titulo": "Five Nights at Lust",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzI5NjE0ODY4LnBuZw==/315x250%23c/DmlmBW.png",
+      "link": "https://warui-programmer.itch.io/five-nights-at-lust",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection FNaF parody adult game Warui Programmer Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-cbf4a7ee9c3eb5c3",
+      "titulo": "Femdom Wife",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMxNzgxNTA2LnBuZw==/315x250%23c/nfHTII.png",
+      "link": "https://pethusband.itch.io/femdom-wife",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection He begged for her dominance... and she gave it. pethusband Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-89b847e47af6311e",
+      "titulo": "Femboy Honkers",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMTg0OTU0LmpwZw==/315x250%23c/shqz7m.jpg",
+      "link": "https://strange-girl-studios.itch.io/femboy-honkers",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Femboy diner with Extra Service Strange Girl Studios Simulation",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-52e1f33420159fa1",
+      "titulo": "Evermore",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzE0MzIxMTA2LmpwZw==/315x250%23c/YpT8hm.jpg",
+      "link": "https://prometheusevn.itch.io/evermore",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Choose your fate in Evermore PrometheusEVN Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-cced6ba37cc7909c",
+      "titulo": "Eternum",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzE5ODE1MzAwLnBuZw==/315x250%23c/qeq0xa.png",
+      "link": "https://caribdis.itch.io/eternum",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Story-focused mystery harem game Caribdis Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-dcb1b58ba6148506",
+      "titulo": "Echoes of Allure",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMTg0MjUwLmdpZg==/315x250%23c/wmSCC1.gif",
+      "link": "https://allurediffusion.itch.io/echoes-of-allure",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "GIF Add to collection She says it's just a game. You're not so sure. Allure Diffusion Visual Novel Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
       "id": "itch-adult-dont-fear-jester",
       "titulo": "Don't Fear the Jester",
       "valor": "",
@@ -4677,6 +7241,426 @@
       "genero": "Adultos",
       "descricao": "Jogo de cartas gratuito com conteúdo fetichista/NSFW.",
       "fonte_url": "https://itch.io"
+    },
+    {
+      "id": "itch-adult-fbadcd7cc6ec17d9",
+      "titulo": "Dimension 69",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMxNzIwMDUzLnBuZw==/315x250%23c/VHVy%2BM.png",
+      "link": "https://dussop.itch.io/dimension-69",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection NSFW // Adventure Sandbox VN Dussop Adventure",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-94baefb6c2eb722a",
+      "titulo": "Devil's Academy DxD",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzI4NzQwMjM1LnBuZw==/315x250%23c/VN%2Bkj2.png",
+      "link": "https://naitoh.itch.io/devils-academy-dxd",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Become a harem king! Naitoh Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-627dec02b0af4953",
+      "titulo": "DESIRIUM",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMwMjEyNjg2LnBuZw==/315x250%23c/%2BjpL7Y.png",
+      "link": "https://elcharlo.itch.io/desirium",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Romance & harem story with a twist! ElCharlo Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-b6f6bcdf4c4c7a9e",
+      "titulo": "Demon Deals",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzE4NjM2MjU0LnBuZw==/315x250%23c/QaRpJB.png",
+      "link": "https://demondeals.itch.io/demon-deals",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Demon Deals is a high-quality adult 2D visual novel/rpg currently in development! Breadman Role Playing",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-e59c541fdc533555",
+      "titulo": "DEEP VAULT 69",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMyMTk1MzM3LmpwZw==/315x250%23c/eAc7YV.jpg",
+      "link": "https://bohohon.itch.io/deep-vault-69",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection A great human adventure in the adult world. Adult Hentai Eroge Porn bohohon Adventure",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-16370351cf2bc756",
+      "titulo": "Darling Touch",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMyMzQ3ODk2LmdpZg==/315x250%23c/C2YAhO.gif",
+      "link": "https://bisuketdream.itch.io/darling-touch",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "GIF Add to collection Waifus touch sim ♥ BisuketDream Simulation Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-5c3f57693680d84f",
+      "titulo": "Dairy Bar",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMDI5NjQ5LmdpZg==/315x250%23c/Ca1592.gif",
+      "link": "https://wigloo.itch.io/dairy-bar",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "GIF Add to collection Selling \"home-made\" drinks! <3 Wigloo Simulation Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-5f1ac6e4f81cdc66",
+      "titulo": "Cross Realms",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzE3NzU5NjgzLnBuZw==/315x250%23c/hY5%2Fhn.png",
+      "link": "https://duskduck.itch.io/cross-realms",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Story-focused fantasy harem visual novel DuskDuck Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-8d4a59887f4d7d20",
+      "titulo": "Cosy Cafe",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzE3OTQ2OTk0LmpwZw==/315x250%23c/cng%2Fr4.jpg",
+      "link": "https://cosy-creator.itch.io/cosy-cafe",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection A fun & sexy harem story Cosy Creator Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-c8c4fdb282ea626c",
+      "titulo": "Conway",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMTQ0NjU2LmpwZw==/315x250%23c/56mv8y.jpg",
+      "link": "https://nomaxart.itch.io/conway",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Adult VN on an 18th century sailing ship Nomax Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-bb95309f1cce94a7",
+      "titulo": "Confined and Horny",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMTI5ODkxLmdpZg==/315x250%23c/jskW3F.gif",
+      "link": "https://tukann.itch.io/confined-and-horny",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "GIF Add to collection A sandbox quarantine adventure Tukann Visual Novel Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-3fcd4ca0af3dc3a0",
+      "titulo": "Con-Quest!",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzI3MDQ1OTU3LnBuZw==/315x250%23c/35788S.png",
+      "link": "https://cuddlepitgames.itch.io/con-quest",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Fight cursed cosplayers and free the Cosplay Convention! Cuddle Pit Games Role Playing",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-f7c8c8a531a2655c",
+      "titulo": "Companion of darkness",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzI3NDg5NzA3LmdpZg==/315x250%23c/mz7g0%2F.gif",
+      "link": "https://berkili4.itch.io/companion-of-darkness",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "GIF Add to collection Adult Story-focused Harem Thriller Game Berkili4 Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-13c807cb2cd3efcf",
+      "titulo": "City of Secrets",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzI2MzU4NDM0LnBuZw==/315x250%23c/YLVXaE.png",
+      "link": "https://thedarkl1ght.itch.io/city-of-secrets",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection RPG with Erotic Pixel Animations and CGs TheDarkLight Role Playing",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-ba99437847dc4381",
+      "titulo": "City Devil: Restart",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzI0MDgwMDk1LnBuZw==/315x250%23c/lrBhqO.png",
+      "link": "https://sabirow.itch.io/cdr",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Story-focused adult mystery game. Sabirow Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-25496ce42911725c",
+      "titulo": "Champion of Realms (18+)",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMDI5MDUzLnBuZw==/315x250%23c/FD%2F3Fh.png",
+      "link": "https://projectwill.itch.io/champion-of-realms",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection ProjectWill Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-25469d3a50350257",
+      "titulo": "Camgirl Battle",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMTE0NDQ5LnBuZw==/315x250%23c/C2FIVq.png",
+      "link": "https://lushbyte.itch.io/camgirl-battle",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Lushbyte Studio Card Game Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-ef9bcbdb60782d7b",
+      "titulo": "Cafe Seduction",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMyODU5Mjc4LmdpZg==/315x250%23c/HnGqn3.gif",
+      "link": "https://baldeaglepixel.itch.io/cafe-seduction",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "GIF Add to collection NSFW 2D pixel game that blends a cozy café atmosphere with mystery, character-driven storytelling, and adult themes BaldEaglePixel Simulation Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-3bdb79714ab72ee3",
+      "titulo": "Bubbles and Babes",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzI3MjIxODQ3LnBuZw==/315x250%23c/VOopKN.png",
+      "link": "https://bubblesandbabes.itch.io/bubblesandbabes",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection 18 + Adult Visual Novel. Explore freely. BubblesandBabes Visual Novel Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-e79c73e7b9c80805",
+      "titulo": "Broken Dreams Correctional Center",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzkxNDM0NDcucG5n/315x250%23c/WZjfk9.png",
+      "link": "https://rahimew.itch.io/bdcc",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Text based game about being a prisoner in a space prison with a lot of adult themes RahiMew Role Playing Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-b64b7b51f911ce27",
+      "titulo": "BOOTY HUNTER",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMyMjEwMzIxLmdpZg==/315x250%23c/a44HJN.gif",
+      "link": "https://the-alley-guy.itch.io/booty-hunter",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "GIF Add to collection +18 ONE PIECE RPG/H-GAME The Alley Guy Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
     },
     {
       "id": "steam-adult-086927d74b011318",
@@ -4721,6 +7705,146 @@
       "fonte_url": "https://store.steampowered.com/app/3442220/"
     },
     {
+      "id": "itch-adult-6666736859b2db0e",
+      "titulo": "Bloody Anomaly",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzI5OTM5Mzc1LnBuZw==/315x250%23c/SaOIUs.png",
+      "link": "https://bloodydejavu.itch.io/bloody-anomaly",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Dejavu Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-fe158bde467b6181",
+      "titulo": "Barely Working",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzE5MTAzNjYxLnBuZw==/315x250%23c/Tg5xpG.png",
+      "link": "https://dpmaker.itch.io/barely-working",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection The office slut has to finish a report by the end of the day. DPMaker Simulation Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-9ec297b3db4a43ee",
+      "titulo": "Appraise Me",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMDgyODI1LmdpZg==/315x250%23c/RAYpkC.gif",
+      "link": "https://darkforgestudios.itch.io/appraise-me",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "GIF Add to collection darkforgestudios Role Playing Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-6aff6e4fb1688739",
+      "titulo": "Another Chance",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMxODUyMzI4LnBuZw==/315x250%23c/2pjKTq.png",
+      "link": "https://timewizardstudios.itch.io/anotherchance",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection An adult game about choices and redemption, about love and lust, and about living out your fantasies! TimeWizardStudios Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-dfbac4959b683da9",
+      "titulo": "Anomalous Coffee Machine",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzE5NTEyODkxLmpwZw==/315x250%23c/50yeKQ.jpg",
+      "link": "https://horubrain.itch.io/anomalous-coffee-machine",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Her coffee machine is weird and NSFW. HoruBrain Interactive Fiction Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-bc02270b276687e0",
+      "titulo": "Angel's love [Erotic, NSFW, 3D Futa Fantasy, Adult, AVN 18+, futanari, femboy, hentai, porn game, sex, visual novel]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMwMTE2NzY1LmdpZg==/315x250%23c/P3oz8F.gif",
+      "link": "https://visualgpoint.itch.io/angels-love-demo",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "GIF Add to collection adult, NSFW, erotic, AVN, harem, xxx, porno game, 18+, sex, futa, futanari, femboy, porn, hentai, gay, transgender Gpoint Visual Novel Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-04088da674ae41b6",
+      "titulo": "Angel Under",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzIwNDczMzA5LmdpZg==/315x250%23c/gOHJ5j.gif",
+      "link": "https://babus-games.itch.io/angel-under",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "GIF Add to collection (18+) High-quality story/action game Babusgames Adventure Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
       "id": "steam-adult-2b8f0d06e0b07f4f",
       "titulo": "Amarillo's Butt Slapper",
       "valor": "",
@@ -4742,19 +7866,259 @@
       "fonte_url": "https://store.steampowered.com/app/3231090/"
     },
     {
-      "id": "itch-adult-bb95309f1cce94a7",
-      "titulo": "Add to collection",
+      "id": "itch-adult-11087e4d92e14218",
+      "titulo": "AIRevolution",
       "valor": "",
       "plataformas": "PC, itch.io",
       "fim": "",
-      "imagem": "https://img.itch.zone/aW1nLzMzMTI5ODkxLmdpZg==/315x250%23c/jskW3F.gif",
-      "link": "https://tukann.itch.io/confined-and-horny",
+      "imagem": "https://img.itch.zone/aW1nLzI2MTgzMzg1LnBuZw==/315x250%23c/LIzzju.png",
+      "link": "https://akaimedev.itch.io/airevolution",
       "publicado": "",
       "tipo": "Game",
       "fonte": "itch.io",
       "gratuito_permanente": true,
       "genero": "Adultos",
-      "descricao": "GIF Confined and Horny A sandbox quarantine adventure Tukann Visual Novel Play in browser",
+      "descricao": "Add to collection An adult sci-fi game supported by a promising story. Akaime Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-fb6738640ef8ed8d",
+      "titulo": "Agent17 (18+ Adult Game)",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzEyNjUxODUyLnBuZw==/315x250%23c/qNbRR%2F.png",
+      "link": "https://hexatail.itch.io/agent17",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection NSFW Adventure, Visual Novel HEXATAIL Adventure",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-84b99f1e5554e239",
+      "titulo": "Afterlife Harem",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzEyNjk4MDk2LnBuZw==/315x250%23c/4%2Fo1XA.png",
+      "link": "https://aph-v.itch.io/afterlife-harem",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Afterlife Harem is an interactive NSFW Visual Novel with lost of h-content! Aph Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-79a800fa90ee8d35",
+      "titulo": "Afterhours (Full Release)",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMwMDQ0NzAyLnBuZw==/315x250%23c/CP%2Fxsw.png",
+      "link": "https://sunr4y.itch.io/afterhours",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection We need someone to watch the girls at night. You up? SUNR4Y",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-5394d8cf9338fb8f",
+      "titulo": "After Class",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzIxNDYyNzQzLnBuZw==/315x250%23c/Z5gfPd.png",
+      "link": "https://andehp.itch.io/afterclass",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Welcome back to Highwell. Andy Peng Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-4cc57c52c1dec9b2",
+      "titulo": "ADULTTALE",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMDc1NTczLmdpZg==/315x250%23c/R0Jd%2FL.gif",
+      "link": "https://adulttale.itch.io/adulttale",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "GIF Add to collection 18+ game with Chara Role Playing",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-3dab0442c18c1e6b",
+      "titulo": "ACADEMY34",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzEyNjE4OTYyLnBuZw==/315x250%23c/vm3d5J.png",
+      "link": "https://young-and-naughty.itch.io/academy34",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Heavily story-driven erotic visual novel Young & Naughty Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-1dfeef1a67ac1cca",
+      "titulo": "A Simple Life with My Unobtrusive Girl (DEMO)",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzIyNjk0NzUzLmpwZw==/315x250%23c/4%2FfIrm.jpg",
+      "link": "https://nlch.itch.io/demo",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection As an adventurer, make sure to protect your precious girl from now on. NLCH Simulation",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-ec15ab6e360fcda8",
+      "titulo": "A Moms Life",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzIyODg0NzcxLnBuZw==/315x250%23c/Hmklfg.png",
+      "link": "https://cherry-cream-games.itch.io/a-moms-life",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection NTR game about helping a stepmother through her daily life. Cherry Cream Simulation Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-329d31c915f734c2",
+      "titulo": "A House in the Rift",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMyODk3NzQwLmdpZg==/315x250%23c/qsYU%2Bt.gif",
+      "link": "https://zanithone.itch.io/a-house-in-the-rift",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "GIF Add to collection Animated adult visual novel with unique characters - they won’t leave anyone indifferent. ZanithOne Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-f2390560992472c8",
+      "titulo": "[NSFW] Bunny Hero Works Part-Time (18+ Adult Game)",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMwNDg0NDgwLmdpZg==/315x250%23c/AxvZ%2B6.gif",
+      "link": "https://bunify.itch.io/bunny-hero-works-part-time",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "GIF Add to collection An animated erotic Visual Novel full of comedy, in this Hentai Isekai you'll reincarnate and conquer the world via sex! Bunify Studio Visual Novel",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-f7b166c2d5be0211",
+      "titulo": "[NSFW] [Free] Time freeze?!! Stop-and-tease adventure",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzE0NDA4NjczLnBuZw==/315x250%23c/i2JT4h.png",
+      "link": "https://garage-dungeon.itch.io/timefreezestopandtease",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "Add to collection Time stopping fantasy porn game Garage_Dungeon Role Playing Play in browser",
+      "tags": [
+        "NSFW",
+        "Adultos"
+      ],
+      "fonte_url": "https://itch.io/games/free/tag-nsfw"
+    },
+    {
+      "id": "itch-adult-070dc15b80e5cc91",
+      "titulo": "!Ω Factorial Omega: My Dystopian Robot Girlfriend",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzI5Mzk5MTIwLmdpZg==/315x250%23c/zJZgaF.gif",
+      "link": "https://incontinentcell.itch.io/factorial-omega",
+      "publicado": "",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "genero": "Adultos",
+      "descricao": "GIF Add to collection Headpat a sexbot in a dystopian world Incontinent Cell Simulation Play in browser",
       "tags": [
         "NSFW",
         "Adultos"
