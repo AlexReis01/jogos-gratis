@@ -43,7 +43,29 @@ jobs:
             echo "Nenhuma mudança no catálogo."
             exit 0
           fi
+
+          # Atualizações simultâneas do catálogo não devem gerar conflito em data.json.
+          # Mantém o catálogo recém-gerado e une os IDs já vistos das duas versões.
+          git fetch origin notgames-kiko
+          git show origin/notgames-kiko:vistos.json > /tmp/vistos-remotos.json
+          git reset --soft origin/notgames-kiko
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          local_path = Path("vistos.json")
+          remote_path = Path("/tmp/vistos-remotos.json")
+          local = json.loads(local_path.read_text(encoding="utf-8")) if local_path.exists() else []
+          remote = json.loads(remote_path.read_text(encoding="utf-8")) if remote_path.exists() else []
+          if not isinstance(local, list) or not isinstance(remote, list):
+              raise SystemExit("Formato inválido em vistos.json; publicação cancelada para preservar os dados.")
+          merged = list(dict.fromkeys([*remote, *local]))[-1500:]
+          local_path.write_text(json.dumps(merged, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          PY
+          git add data.json vistos.json
+          if git diff --cached --quiet; then
+            echo "Nenhuma mudança após sincronizar o estado remoto."
+            exit 0
+          fi
           git commit -m "Atualiza catálogo de ofertas"
-          # Incorpora commits feitos enquanto a atualização automática rodava.
-          git pull --rebase origin notgames-kiko
           git push origin HEAD:notgames-kiko
