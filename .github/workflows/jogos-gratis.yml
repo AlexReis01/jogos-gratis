@@ -48,10 +48,33 @@ jobs:
           # Mantém o catálogo recém-gerado e une os IDs já vistos das duas versões.
           git fetch origin notgames-kiko
           git show origin/notgames-kiko:vistos.json > /tmp/vistos-remotos.json
-          git reset --soft origin/notgames-kiko
+          git show origin/notgames-kiko:data.json > /tmp/data-remoto.json
           python - <<'PY'
           import json
           from pathlib import Path
+
+          # Uma execução pode ter começado em um commit anterior ao catálogo remoto.
+          # Antes de publicar, incorpora todos os jogos permanentes que já estão no remoto.
+          data_path = Path("data.json")
+          remote_data = json.loads(Path("/tmp/data-remoto.json").read_text(encoding="utf-8"))
+          local_data = json.loads(data_path.read_text(encoding="utf-8"))
+          if not isinstance(remote_data, dict) or not isinstance(remote_data.get("jogos"), list):
+              raise SystemExit("Catálogo remoto inválido; publicação cancelada para preservar os dados.")
+          if not isinstance(local_data, dict) or not isinstance(local_data.get("jogos"), list):
+              raise SystemExit("Catálogo local inválido; publicação cancelada para preservar os dados.")
+          local_games = local_data["jogos"]
+          local_ids = {str(game.get("id")) for game in local_games if isinstance(game, dict) and game.get("id") is not None}
+          preserved = 0
+          for game in remote_data["jogos"]:
+              if not isinstance(game, dict) or game.get("gratuito_permanente") is not True:
+                  continue
+              game_id = game.get("id")
+              if game_id is not None and str(game_id) not in local_ids:
+                  local_games.append(game)
+                  local_ids.add(str(game_id))
+                  preserved += 1
+          if preserved:
+              print(f"Preservados {preserved} jogo(s) permanente(s) do catálogo remoto.")
 
           local_path = Path("vistos.json")
           remote_path = Path("/tmp/vistos-remotos.json")
