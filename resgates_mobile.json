@@ -1,0 +1,59 @@
+{
+  "atualizado": "2026-12-04T12:00:00-03:00",
+  "fonte": "https://brawlnetwork.com/rewards/",
+  "jogos": [
+    "Brawl Stars"
+  ],
+  "recompensas": [
+    {
+      "id": "bs-10-gemas",
+      "jogo": "Brawl Stars",
+      "item": "10 Gemas",
+      "categoria": "Gemas",
+      "detalhe": "Presente da temporada na Supercell Store. Entre com sua Supercell ID.",
+      "validade": "2027-01-07",
+      "link": "https://store.supercell.com/brawlstars/product/gems/ec399af6",
+      "status": "Ativo"
+    },
+    {
+      "id": "bs-20-gemas",
+      "jogo": "Brawl Stars",
+      "item": "20 Gemas",
+      "categoria": "Gemas",
+      "detalhe": "Adicione a loja à tela inicial do celular, abra pelo novo ícone e resgate.",
+      "validade": "",
+      "link": "https://store.supercell.com/brawlstars",
+      "status": "Ativo"
+    },
+    {
+      "id": "bs-thunder-frogs",
+      "jogo": "Brawl Stars",
+      "item": "1 Thunder Frogs Box",
+      "categoria": "Caixa",
+      "detalhe": "Abra o link no celular com Brawl Stars instalado. A recompensa pode ter limite por conta.",
+      "validade": "",
+      "link": "https://link.brawlstars.com/en/voucher/cbacb9ac-8530-4506-917d-cc57da9cd453/",
+      "status": "Ativo"
+    },
+    {
+      "id": "bs-chaos-drop",
+      "jogo": "Brawl Stars",
+      "item": "1 Chaos Drop (Brawl Vice)",
+      "categoria": "Drop",
+      "detalhe": "Recompensa por link oficial. Abra no dispositivo em que joga.",
+      "validade": "",
+      "link": "https://link.brawlstars.com/en/voucher/5af639e8-0d57-4c8e-bb19-d9595ac9ffbb/",
+      "status": "Ativo"
+    },
+    {
+      "id": "bs-daily-store",
+      "jogo": "Brawl Stars",
+      "item": "Presente diário da loja",
+      "categoria": "Presente diário",
+      "detalhe": "A recompensa muda diariamente. Entre na Supercell Store e confira o presente disponível.",
+      "validade": "",
+      "link": "https://store.supercell.com/brawlstars",
+      "status": "Diário"
+    }
+  ]
+}
