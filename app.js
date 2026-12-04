@@ -101,7 +101,7 @@
     const patterns={multiplayer:/\b(multiplayer|multijogador|pvp|mmo|mmorpg)\b/,coop:/\b(co-?op|cooperativo|cooperative|local co-op)\b/,online:/\b(online|mmo|mmorpg|multiplayer|pvp)\b/};
     return patterns[name].test(offerText(o));
   }
-  function ageRating(o){const raw=clean(o.classificacao||o.classificacao_etaria||o.age_rating||o.idade);const match=raw.match(/(18|16|14|12|10|7|6|3)\s*\+?/);if(match)return Number(match[1]);return offerGenres(o).includes("Adultos")||/\b(nsfw|adults only|18\s*\+)\b/i.test(offerText(o))?18:0;}
+  function ageRating(o){const raw=clean(o.classificacao||o.classificacao_etaria||o.age_rating||o.idade);const match=raw.match(/(18|16|14|12|10|7|6|3)\s*\+?/);if(match)return Number(match[1]);return offerGenres(o).includes("Adultos")||/\b(nsfw|adults only|18\s*\+)\b/i.test(offerText(o))?18:null;}
   function openGameDetail(o,changeUrl=true){
     const page=$("gameDetailPage"),root=$("gameDetailContent"),title=clean(o.titulo||o.title||"Jogo");
     const image=document.createElement("img");image.className="detail-cover";image.alt="Capa de "+title;image.src=safeUrl(o.imagem||o.image);if(!image.src)image.hidden=true;
@@ -115,10 +115,12 @@
     const actions=document.createElement("div");actions.className="detail-actions";const link=document.createElement("a");link.className="claim-button";link.href=safeUrl(o.link)||"#";link.target="_blank";link.rel="noopener noreferrer";link.textContent="ABRIR OFERTA OFICIAL ↗";
     const save=document.createElement("button");save.type="button";save.className="text-button";save.textContent=state.saved.has(offerId(o))?"♥ Salvo":"♡ Salvar";save.addEventListener("click",()=>{toggleSaved(o);save.textContent=state.saved.has(offerId(o))?"♥ Salvo":"♡ Salvar";});
     actions.append(link,save);body.append(eyebrow,heading,desc,facts,actions);root.replaceChildren(image,body);
-    document.querySelectorAll(".catalog").forEach(section=>section.hidden=true);page.hidden=false;
+    document.querySelector(".catalog:not(.mobile-catalog):not(#offerCalendar):not(#gamingNews)").hidden=true;
+    $("mobileRewardGrid").closest(".catalog").hidden=true;
+    $("offerCalendar").hidden=true;$("gamingNews").hidden=true;page.hidden=false;
     if(changeUrl){const url=new URL(location.href);url.searchParams.set("jogo",offerId(o));history.pushState({game:offerId(o)},"",url);}window.scrollTo({top:0,behavior:"smooth"});
   }
-  function closeGameDetail(changeUrl=true){$("gameDetailPage").hidden=true;document.querySelectorAll(".catalog").forEach(section=>section.hidden=false);if(changeUrl){const url=new URL(location.href);url.searchParams.delete("jogo");history.pushState({},"",url);}}
+  function closeGameDetail(changeUrl=true){$("gameDetailPage").hidden=true;document.querySelector(".catalog:not(.mobile-catalog):not(#offerCalendar):not(#gamingNews)").hidden=false;$("mobileRewardGrid").closest(".catalog").hidden=false;$("offerCalendar").hidden=false;$("gamingNews").hidden=false;if(changeUrl){const url=new URL(location.href);url.searchParams.delete("jogo");history.pushState({},"",url);}}
   function renderCalendar(){
     const grid=$("calendarGrid"),count=$("calendarCount");if(!grid||!count)return;
     const rows=state.offers.filter(o=>!isExpired(o)&&expiry(o)).sort((a,b)=>expiry(a)-expiry(b));grid.replaceChildren();
@@ -127,7 +129,7 @@
   }
   function renderNews(rows){
     const grid=$("newsGrid"),status=$("newsStatus");if(!grid||!status)return;grid.replaceChildren();const valid=(Array.isArray(rows)?rows:[]).filter(n=>n&&safeUrl(n.link)&&clean(n.titulo||n.title));
-    valid.slice(0,24).forEach(n=>{const card=document.createElement("article");card.className="news-card";const source=document.createElement("span");source.className="news-source";source.textContent=n.fonte||"Notícias gamer";const title=document.createElement("h3");title.textContent=n.titulo||n.title;const summary=document.createElement("p");summary.textContent=n.resumo||n.summary||"Leia a notícia completa na fonte.";const link=document.createElement("a");link.href=safeUrl(n.link);link.target="_blank";link.rel="noopener noreferrer";link.className="claim-button";link.textContent="LER NOTÍCIA ↗";card.append(source,title,summary,link);grid.append(card);});
+    valid.slice(0,24).forEach(n=>{const card=document.createElement("article");card.className="news-card";const imageUrl=safeUrl(n.imagem||n.image);if(imageUrl){const image=document.createElement("img");image.className="news-cover";image.src=imageUrl;image.alt="";image.loading="lazy";image.decoding="async";image.addEventListener("error",()=>image.remove());card.append(image);}const source=document.createElement("span");source.className="news-source";source.textContent=n.fonte||"Notícias gamer";const title=document.createElement("h3");title.textContent=n.titulo||n.title;const summary=document.createElement("p");summary.textContent=n.resumo||n.summary||"Leia a notícia completa na fonte.";const link=document.createElement("a");link.href=safeUrl(n.link);link.target="_blank";link.rel="noopener noreferrer";link.className="claim-button";link.textContent="LER NOTÍCIA ↗";card.append(source,title,summary,link);grid.append(card);});
     status.textContent=valid.length+" notícia(s)";if(!valid.length)grid.innerHTML="<div class=\"loading-card\"><p>As notícias ainda não foram carregadas. A atualização automática tentará novamente.</p></div>";
   }
   async function loadNews(){try{const response=await fetch("noticias.json?v="+Date.now(),{cache:"no-store"});if(!response.ok)throw new Error("HTTP "+response.status);const payload=await response.json();renderNews(payload.noticias||[]);}catch(_){$("newsStatus").textContent="Notícias indisponíveis";renderNews([]);}}
@@ -189,7 +191,7 @@
       if(state.extraFilters && state.extraFilters.coop && !hasFeature(o,"coop")) return false;
       if(state.extraFilters && state.extraFilters.online && !hasFeature(o,"online")) return false;
       if(state.extraFilters && state.extraFilters.age==="18" && ageRating(o)<18) return false;
-      if(state.extraFilters && state.extraFilters.age==="under18" && ageRating(o)>=18) return false;
+      if(state.extraFilters && state.extraFilters.age==="under18" && !(ageRating(o)>0 && ageRating(o)<18)) return false;
       const offerPlatforms=platformList(o);
       if(state.platforms.size < platformCatalog.length && !offerPlatforms.some(name=>state.platforms.has(name))) return false;
       const hay=[o.titulo,o.title,o.plataformas,o.platforms,o.tipo,o.type,o.fonte,o.descricao,o.description,o.genero,o.genre,o.categoria].join(" ").toLocaleLowerCase("pt-BR");
