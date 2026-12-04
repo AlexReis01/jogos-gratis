@@ -15,6 +15,7 @@
     const raw=[offer.genero,offer.genre,offer.categoria,offer.titulo,offer.title,offer.descricao,offer.description].map(clean).join(" ").toLocaleLowerCase("pt-BR");
     const text=raw.normalize("NFD").replace(/[\u0300-\u036f]/g," ");
     const rules=[
+      ["Adultos",/\badult(?:o|os|a|as)?\b|\badults? only\b|\b18\s*\+\b|\+\s*18\b|\bnsfw\b|\berotic[oa]s?\b|\bhentai\b|\bsexual content\b|\badult content\b|\bmature content\b|\bnudity\b|\bpeg[iy]\s*18\b|\besrb\s*ao\b/],
       ["RPG",/\brpg\b|role.?playing|j.?rpg|crpg|mmorpg|arpg/],
       ["MMO",/\bmmo\b|massively multiplayer|mmorpg/],
       ["Luta",/\bfighting\b|\bfighter\b|\bversus\b|\bvs\b|\bluta\b/],
@@ -40,7 +41,7 @@
     return rules.filter(([,pattern])=>pattern.test(text)).map(([name])=>name);
   }
   function populateGenres(){
-    const catalog=[...new Set(state.offers.filter(o=>!isExpired(o)).flatMap(offerGenres))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+    const catalog=[...new Set(["Adultos",...state.offers.filter(o=>!isExpired(o)).flatMap(offerGenres)])].sort((a,b)=>a.localeCompare(b,"pt-BR"));
     if(state.genre!=="all" && !catalog.includes(state.genre)) state.genre="all";
     const container=$("genreFilters"); container.replaceChildren();
     ["all",...catalog].forEach(genre=>{
