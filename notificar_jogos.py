@@ -191,6 +191,41 @@ def enrich_catalog_images(offers: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return enriched
 
 
+
+def merge_preserved_permanent_offers(offers: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Mantém jogos marcados como permanentemente grátis entre atualizações do feed."""
+    if not DATA_FILE.exists():
+        return offers
+    try:
+        previous = json.loads(DATA_FILE.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return offers
+    previous_offers = previous.get("jogos") if isinstance(previous, dict) else None
+    if not isinstance(previous_offers, list):
+        return offers
+
+    merged: dict[str, dict[str, Any]] = {}
+    for offer in offers:
+        if isinstance(offer, dict) and offer.get("id") is not None:
+            merged[str(offer["id"])] = offer
+
+    preserved = 0
+    for offer in previous_offers:
+        if not isinstance(offer, dict) or offer.get("gratuito_permanente") is not True:
+            continue
+        offer_id = offer.get("id")
+        if offer_id is None:
+            continue
+        key = str(offer_id)
+        if key not in merged:
+            merged[key] = offer
+            preserved += 1
+
+    if preserved:
+        print(f"Catálogo protegido: {preserved} jogo(s) permanentemente grátis preservado(s) fora do feed.")
+    return list(merged.values())
+
+
 def guard_empty_catalog(offers: list[dict[str, Any]]) -> None:
     """Preserva o último catálogo quando a fonte retorna zero ofertas inesperadamente."""
     if offers or not DATA_FILE.exists():
@@ -264,6 +299,9 @@ def run() -> None:
         if key not in known:
             offers.append(offer)
             known.add(key)
+    # Preserva jogos permanentemente grátis já publicados, mesmo quando o RSS
+    # do itch.io deixa de incluí-los temporariamente ou limita a quantidade de itens.
+    offers = merge_preserved_permanent_offers(offers)
     # Garante uma tentativa de capa para toda oferta que chegar ao catálogo,
     # inclusive as vindas da GamerPower, não apenas dos feeds complementares.
     offers = enrich_catalog_images(offers)
