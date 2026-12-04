@@ -1,7 +1,7 @@
 import unittest
 from datetime import datetime, timezone
 
-from fontes_extras import ADULT_GAMES, FEEDS, parse_feed, _extract_meta_image
+from fontes_extras import ADULT_GAMES, FEEDS, parse_feed, _extract_meta_image, parse_itch_adult_listing
 
 
 class ExtraFeedTests(unittest.TestCase):
@@ -46,6 +46,23 @@ class ExtraFeedTests(unittest.TestCase):
         self.assertEqual(result[0]["titulo"], "Jogo grátis de teste")
         self.assertEqual(result[0]["imagem"], "https://cdn.example/cover.jpg")
         self.assertEqual(result[0]["fonte"], "Teste")
+
+    def test_discovers_free_nsfw_itch_games_from_listing_cards(self):
+        page = """<html><div class="game_cell">
+          <a href="https://creator.itch.io/adult-game"><img data-lazy_src="//img.itch.zone/aW1nLzEyMy5qcGc=/cover.jpg"></a>
+          <a href="https://creator.itch.io/adult-game"><div class="title">Adult Game 18+</div></a>
+          <div class="game_text">A free adult visual novel.</div>
+        </div><div class="game_cell">
+          <a href="https://another.itch.io/second"><img src="https://img.example/second.jpg"></a>
+          <a href="https://another.itch.io/second">Second NSFW Game</a>
+        </div></html>"""
+        rows = parse_itch_adult_listing(page)
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0]["titulo"], "Adult Game 18+")
+        self.assertEqual(rows[0]["imagem"], "https://img.itch.zone/aW1nLzEyMy5qcGc=/cover.jpg")
+        self.assertEqual(rows[0]["genero"], "Adultos")
+        self.assertTrue(rows[0]["gratuito_permanente"])
+        self.assertEqual(rows[1]["link"], "https://another.itch.io/second")
 
     def test_extracts_open_graph_cover_from_offer_page(self):
         page = '<html><head><meta property="og:image" content="/covers/game.jpg"></head></html>'
