@@ -50,6 +50,3 @@
 .genre-options{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
 .genre-options .filter-chip{font-size:10px}
 @media(max-width:620px){.genre-picker{width:100%}.genre-panel{left:0;right:0;width:100%}}
-
-.filter-selectors{display:flex;align-items:center;gap:10px;flex-shrink:0}
-@media(max-width:620px){.filter-selectors{width:100%;flex-direction:column;align-items:stretch;gap:9px}}
