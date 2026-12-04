@@ -41,7 +41,9 @@
     return rules.filter(([,pattern])=>pattern.test(text)).map(([name])=>name);
   }
   function populateGenres(){
-    const catalog=[...new Set(["Adultos",...state.offers.filter(o=>!isExpired(o)).flatMap(offerGenres)])].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+    const detected=[...new Set(state.offers.filter(o=>!isExpired(o)).flatMap(offerGenres))].filter(genre=>genre!=="Adultos").sort((a,b)=>a.localeCompare(b,"pt-BR"));
+    // Adultos é uma categoria fixa: aparece mesmo quando ainda não há jogos 18+.
+    const catalog=["Adultos",...detected];
     if(state.genre!=="all" && !catalog.includes(state.genre)) state.genre="all";
     const container=$("genreFilters"); container.replaceChildren();
     ["all",...catalog].forEach(genre=>{
