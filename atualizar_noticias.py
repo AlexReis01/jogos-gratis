@@ -9,7 +9,7 @@ BASE = Path(__file__).parent
 OUTPUT = BASE / "noticias.json"
 FEEDS = (("IGN", "https://feeds.feedburner.com/ign/all"), ("PC Gamer", "https://www.pcgamer.com/rss/"), ("Eurogamer", "https://www.eurogamer.net/feed"), ("The Verge", "https://www.theverge.com/rss/index.xml"))
 HEADERS = {"User-Agent": "NotGamesKiko/1.0", "Accept": "application/rss+xml, application/atom+xml, application/xml"}
-GAMING_TERMS = re.compile(r"\\b(game|games|gaming|gamer|videogame|video game|playstation|xbox|nintendo|switch|steam|epic games|roblox|minecraft|fortnite|gta|rockstar|blizzard|valve|ubisoft|ea sports|rpg|dlc|esports|console|gameplay|pc gaming|metacritic)\\b", re.I)
+GAMING_TERMS = re.compile(r"\b(game|games|gaming|gamer|videogame|video game|playstation|xbox|nintendo|switch|steam|epic games|roblox|minecraft|fortnite|gta|rockstar|blizzard|valve|ubisoft|ea sports|rpg|dlc|esports|console|gameplay|pc gaming|metacritic)\b", re.I)
 def local(tag): return tag.rsplit("}", 1)[-1].lower()
 def text_for(node, names):
     for child in node.iter():
@@ -55,6 +55,6 @@ def main():
     if not payload["noticias"] and OUTPUT.exists():
         try: payload["noticias"] = json.loads(OUTPUT.read_text(encoding="utf-8")).get("noticias", [])
         except (OSError, json.JSONDecodeError, AttributeError): pass
-    OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Notícias gamer salvas: {len(payload['noticias'])}")
 if __name__ == "__main__": main()
