@@ -16,7 +16,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from fontes_extras import fetch_extra_offers
+from fontes_extras import fetch_extra_offers, _populate_missing_images
 
 BASE = Path(__file__).parent
 CONFIG_FILE = BASE / "config.json"
@@ -255,6 +255,12 @@ def run() -> None:
         if key not in known:
             offers.append(offer)
             known.add(key)
+    # Garante uma tentativa de capa para toda oferta que chegar ao catálogo,
+    # inclusive as vindas da GamerPower, não apenas dos feeds complementares.
+    missing_before = sum(not offer.get("imagem") for offer in offers)
+    offers = _populate_missing_images(offers)
+    recovered = missing_before - sum(not offer.get("imagem") for offer in offers)
+    print(f"Capas: {recovered}/{missing_before} imagens recuperadas; ofertas sem capa restantes: {missing_before - recovered}.")
     offers.sort(key=lambda offer: (offer.get("publicado") or "", offer.get("titulo", "").casefold()), reverse=True)
     guard_empty_catalog(offers)
     seen = load_seen()
