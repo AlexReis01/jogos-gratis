@@ -94,6 +94,44 @@
     $("platformCount").textContent=String(platformCatalog.length);
     updatePlatformSummary();
   }
+  function offerText(o){return [o.titulo,o.title,o.descricao,o.description,o.genero,o.genre,o.tags,o.plataformas,o.platforms].flat().map(clean).join(" ").toLocaleLowerCase("pt-BR");}
+  function hasFeature(o,name){
+    const explicit=o[name]??o[{multiplayer:"multijogador",coop:"cooperativo",online:"online"}[name]];
+    if(explicit===true||["sim","yes","true"].includes(clean(explicit).toLowerCase()))return true;
+    const patterns={multiplayer:/\b(multiplayer|multijogador|pvp|mmo|mmorpg)\b/,coop:/\b(co-?op|cooperativo|cooperative|local co-op)\b/,online:/\b(online|mmo|mmorpg|multiplayer|pvp)\b/};
+    return patterns[name].test(offerText(o));
+  }
+  function ageRating(o){const raw=clean(o.classificacao||o.classificacao_etaria||o.age_rating||o.idade);const match=raw.match(/(18|16|14|12|10|7|6|3)\s*\+?/);if(match)return Number(match[1]);return offerGenres(o).includes("Adultos")||/\b(nsfw|adults only|18\s*\+)\b/i.test(offerText(o))?18:0;}
+  function openGameDetail(o,changeUrl=true){
+    const page=$("gameDetailPage"),root=$("gameDetailContent"),title=clean(o.titulo||o.title||"Jogo");
+    const image=document.createElement("img");image.className="detail-cover";image.alt="Capa de "+title;image.src=safeUrl(o.imagem||o.image);if(!image.src)image.hidden=true;
+    const body=document.createElement("div");body.className="detail-body";
+    const eyebrow=document.createElement("p");eyebrow.className="eyebrow";eyebrow.textContent=(o.fonte||"Oferta")+" · "+(isPermanentFree(o)?"GRÁTIS PERMANENTEMENTE":"OFERTA GRÁTIS");
+    const heading=document.createElement("h1");heading.textContent=title;
+    const desc=document.createElement("p");desc.className="detail-description";desc.textContent=clean(o.descricao||o.description||"A fonte não forneceu uma descrição. Consulte a página oficial para mais informações.");
+    const facts=document.createElement("dl");facts.className="detail-facts";
+    const rows=[["Plataforma",platformList(o).join(", ")||"Não informada"],["Gênero",offerGenres(o).join(", ")||"Não informado"],["Classificação",ageRating(o)?ageRating(o)+"+":"Não informada"],["Preço original",clean(o.valor||o.original_price)||"Não informado"],["Encerra",expiry(o)?expiry(o).toLocaleString("pt-BR"):"Sem prazo informado"],["Fonte",clean(o.fonte)||"Não informada"],["Publicado",clean(o.publicado)||"Não informado"],["Modo",hasFeature(o,"multiplayer")?(hasFeature(o,"coop")?"Multiplayer / cooperativo":"Multiplayer"):"Não identificado"]];
+    rows.forEach(([label,value])=>{const box=document.createElement("div"),dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=label;dd.textContent=value;box.append(dt,dd);facts.append(box);});
+    const actions=document.createElement("div");actions.className="detail-actions";const link=document.createElement("a");link.className="claim-button";link.href=safeUrl(o.link)||"#";link.target="_blank";link.rel="noopener noreferrer";link.textContent="ABRIR OFERTA OFICIAL ↗";
+    const save=document.createElement("button");save.type="button";save.className="text-button";save.textContent=state.saved.has(offerId(o))?"♥ Salvo":"♡ Salvar";save.addEventListener("click",()=>{toggleSaved(o);save.textContent=state.saved.has(offerId(o))?"♥ Salvo":"♡ Salvar";});
+    actions.append(link,save);body.append(eyebrow,heading,desc,facts,actions);root.replaceChildren(image,body);
+    document.querySelectorAll(".catalog").forEach(section=>section.hidden=true);page.hidden=false;
+    if(changeUrl){const url=new URL(location.href);url.searchParams.set("jogo",offerId(o));history.pushState({game:offerId(o)},"",url);}window.scrollTo({top:0,behavior:"smooth"});
+  }
+  function closeGameDetail(changeUrl=true){$("gameDetailPage").hidden=true;document.querySelectorAll(".catalog").forEach(section=>section.hidden=false);if(changeUrl){const url=new URL(location.href);url.searchParams.delete("jogo");history.pushState({},"",url);}}
+  function renderCalendar(){
+    const grid=$("calendarGrid"),count=$("calendarCount");if(!grid||!count)return;
+    const rows=state.offers.filter(o=>!isExpired(o)&&expiry(o)).sort((a,b)=>expiry(a)-expiry(b));grid.replaceChildren();
+    rows.forEach(o=>{const item=document.createElement("article");item.className="calendar-item";const date=document.createElement("div");date.className="calendar-date";const d=expiry(o),day=document.createElement("strong"),month=document.createElement("span");day.textContent=d.toLocaleDateString("pt-BR",{day:"2-digit"});month.textContent=d.toLocaleDateString("pt-BR",{month:"short"}).replace(".","");date.append(day,month);const info=document.createElement("div");info.className="calendar-info";const title=document.createElement("strong"),meta=document.createElement("span");title.textContent=clean(o.titulo||o.title||"Oferta grátis");meta.textContent=platformList(o).join(" · ")+" · "+(o.fonte||"Fonte não informada");info.append(title,meta);const button=document.createElement("button");button.type="button";button.className="text-button";button.textContent="Ver jogo →";button.addEventListener("click",()=>openGameDetail(o));item.append(date,info,button);grid.append(item);});
+    count.textContent=rows.length+" oferta(s) com prazo";if(!rows.length)grid.innerHTML="<div class=\"loading-card\"><p>Nenhuma oferta com prazo informado no momento.</p></div>";
+  }
+  function renderNews(rows){
+    const grid=$("newsGrid"),status=$("newsStatus");if(!grid||!status)return;grid.replaceChildren();const valid=(Array.isArray(rows)?rows:[]).filter(n=>n&&safeUrl(n.link)&&clean(n.titulo||n.title));
+    valid.slice(0,24).forEach(n=>{const card=document.createElement("article");card.className="news-card";const source=document.createElement("span");source.className="news-source";source.textContent=n.fonte||"Notícias gamer";const title=document.createElement("h3");title.textContent=n.titulo||n.title;const summary=document.createElement("p");summary.textContent=n.resumo||n.summary||"Leia a notícia completa na fonte.";const link=document.createElement("a");link.href=safeUrl(n.link);link.target="_blank";link.rel="noopener noreferrer";link.className="claim-button";link.textContent="LER NOTÍCIA ↗";card.append(source,title,summary,link);grid.append(card);});
+    status.textContent=valid.length+" notícia(s)";if(!valid.length)grid.innerHTML="<div class=\"loading-card\"><p>As notícias ainda não foram carregadas. A atualização automática tentará novamente.</p></div>";
+  }
+  async function loadNews(){try{const response=await fetch("noticias.json?v="+Date.now(),{cache:"no-store"});if(!response.ok)throw new Error("HTTP "+response.status);const payload=await response.json();renderNews(payload.noticias||[]);}catch(_){$("newsStatus").textContent="Notícias indisponíveis";renderNews([]);}}
+  function restoreGameFromUrl(){const id=new URL(location.href).searchParams.get("jogo");if(id){const offer=state.offers.find(o=>offerId(o)===id);if(offer)openGameDetail(offer,false);}}
   function makeCard(offer){
     const card=document.createElement("article"); card.className="offer-card";
     const cover=document.createElement("div"); cover.className="cover";
@@ -129,7 +167,8 @@
     const price=document.createElement("span"); price.className="price-line"; const original=clean(offer.valor || offer.original_price); price.textContent=original && original!=="N/A" ? original+" → GRÁTIS" : "GRÁTIS";
     meta.append(end,price);
     const link=safeUrl(offer.link || offer.url); const action=document.createElement("a"); action.className="claim-button"; action.textContent="RESGATAR OFERTA ↗"; action.href=link || "#"; action.target="_blank"; action.rel="noopener noreferrer"; if(!link){action.setAttribute("aria-disabled","true");action.style.opacity=".5";action.addEventListener("click",e=>e.preventDefault());}
-    content.append(platform,source,title,meta,action); card.append(cover,content); return card;
+    const details=document.createElement("button"); details.type="button"; details.className="details-button"; details.textContent="VER DETALHES"; details.addEventListener("click",()=>openGameDetail(offer));
+    content.append(platform,source,title,meta,details,action); card.append(cover,content); return card;
   }
   function publishedTime(offer){
     const raw=clean(offer.publicado || offer.published_at || offer.created_at);
@@ -146,6 +185,11 @@
       if(state.offerKind==="permanent" && !isPermanentFree(o)) return false;
       if(state.offerKind!=="permanent" && state.type!=="saved" && state.genre!=="Adultos" && isPermanentFree(o)) return false;
       if(state.offerKind==="ending" && !isEndingSoon(o)) return false;
+      if(state.extraFilters && state.extraFilters.multiplayer && !hasFeature(o,"multiplayer")) return false;
+      if(state.extraFilters && state.extraFilters.coop && !hasFeature(o,"coop")) return false;
+      if(state.extraFilters && state.extraFilters.online && !hasFeature(o,"online")) return false;
+      if(state.extraFilters && state.extraFilters.age==="18" && ageRating(o)<18) return false;
+      if(state.extraFilters && state.extraFilters.age==="under18" && ageRating(o)>=18) return false;
       const offerPlatforms=platformList(o);
       if(state.platforms.size < platformCatalog.length && !offerPlatforms.some(name=>state.platforms.has(name))) return false;
       const hay=[o.titulo,o.title,o.plataformas,o.platforms,o.tipo,o.type,o.fonte,o.descricao,o.description,o.genero,o.genre,o.categoria].join(" ").toLocaleLowerCase("pt-BR");
@@ -156,6 +200,7 @@
     const grid=$("offerGrid"); grid.innerHTML="";
     const items=visibleOffers(); $("totalCount").textContent=String(state.offers.filter(o=>!isExpired(o)).length); $("savedCount").textContent=String(state.saved.size); $("resultCount").textContent=items.length+" resultado(s)";
     items.forEach(o=>grid.appendChild(makeCard(o)));
+    renderCalendar();
     $("emptyState").hidden=items.length!==0; grid.hidden=items.length===0; $("errorState").hidden=true;
   }
   function toggleSaved(offer){ const id=offerId(offer); if(state.saved.has(id)) state.saved.delete(id); else state.saved.add(id); persistSaved(); render(); }
@@ -172,7 +217,7 @@
       const payload=await response.json(); const rows=Array.isArray(payload)?payload:(payload.jogos || payload.offers || []);
       if(!Array.isArray(rows)) throw new Error("Formato de dados inesperado");
       state.offers=rows.filter(o=>o && typeof o==="object");
-      populatePlatforms(); populateGenres(); render();
+      populatePlatforms(); populateGenres(); render(); restoreGameFromUrl();
       const updated=payload.atualizado || payload.updated_at;
       const when=updated?new Date(updated):null;
       const whenText=when && !Number.isNaN(when.getTime()) ? when.toLocaleString("pt-BR") : "horário não informado";
@@ -189,6 +234,9 @@
     }
   }
   $("searchInput").addEventListener("input",e=>{state.query=e.target.value.trim().toLocaleLowerCase("pt-BR");render();});
+  $("extraFilters").addEventListener("change",event=>{const input=event.target;if(input.matches("[data-extra]"))state.extraFilters[input.dataset.extra]=input.checked;if(input.id==="ageFilter")state.extraFilters.age=input.value;render();});
+  $("detailBack").addEventListener("click",()=>closeGameDetail());
+  window.addEventListener("popstate",()=>{const id=new URL(location.href).searchParams.get("jogo");if(!id)closeGameDetail(false);else{const offer=state.offers.find(o=>offerId(o)===id);if(offer)openGameDetail(offer,false);}});
   $("platformTrigger").addEventListener("click",()=>{
     const panel=$("platformPanel"), opening=panel.hidden;
     panel.hidden=!opening; $("platformTrigger").setAttribute("aria-expanded",String(opening));
@@ -342,5 +390,5 @@
     mobileCategory=button.dataset.mobileCategory;
     renderMobileRewards();
   });
-  loadOffers(); loadMobileRewards(); window.setInterval(loadOffers,5*60*1000); window.setInterval(loadMobileRewards,5*60*1000);
+  loadOffers(); loadMobileRewards(); loadNews(); window.setInterval(loadOffers,5*60*1000); window.setInterval(loadMobileRewards,5*60*1000); window.setInterval(loadNews,30*60*1000);
 })();
