@@ -2,7 +2,7 @@
   "use strict";
   const DATA_URL = "data.json";
   const $ = (id) => document.getElementById(id);
-  const state = { offers: [], type: "all", genre: "all", offerKind: "all", platforms: readPlatformSelection(), query: "", saved: new Set(readSaved()) };
+  const state = { offers: [], type: "all", genre: "all", offerKind: "all", platforms: readPlatformSelection(), query: "", saved: new Set(readSaved()), extraFilters: { multiplayer: false, coop: false, online: false, age: "all" } };
   function readSaved(){ try { return JSON.parse(localStorage.getItem("notgames-kiko-saved") || "[]"); } catch (_) { return []; } }
   function persistSaved(){ try { localStorage.setItem("notgames-kiko-saved", JSON.stringify([...state.saved])); } catch (_) {} }
   function readPlatformSelection(){ try { const raw=localStorage.getItem("notgames-kiko-platforms"); return raw===null ? null : new Set(JSON.parse(raw)); } catch (_) { return null; } }
