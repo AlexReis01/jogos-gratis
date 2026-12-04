@@ -4,7 +4,7 @@ from unittest.mock import patch
 import urllib.parse
 from datetime import datetime, timezone
 
-from notificar_jogos import extract_rows, normalize_offer, parse_datetime, valid_https_url, fetch_offers, guard_empty_catalog, FeedError, enrich_catalog_images
+from notificar_jogos import extract_rows, normalize_offer, parse_datetime, valid_https_url, fetch_offers, guard_empty_catalog, FeedError, enrich_catalog_images, merge_preserved_permanent_offers
 
 
 NOW = datetime(2026, 12, 2, 12, 0, tzinfo=timezone.utc)
@@ -87,6 +87,34 @@ class OfferValidationTests(unittest.TestCase):
         params = urllib.parse.parse_qs(urllib.parse.urlparse(called_url).query)
         self.assertEqual(params["platform"], ["steam.epic-games-store.gog.ubisoft"])
         self.assertEqual(params["type"], ["game.loot"])
+
+    @patch("notificar_jogos.DATA_FILE")
+    def test_permanent_free_games_are_preserved_when_missing_from_feed(self, data_file):
+        permanent = {
+            "id": "itch-old-game", "titulo": "Jogo permanente antigo",
+            "gratuito_permanente": True, "fim": "", "plataformas": "PC, itch.io",
+        }
+        temporary = {"id": "temporary-old", "titulo": "Oferta temporária", "fim": "2026-12-05"}
+        data_file.exists.return_value = True
+        data_file.read_text.return_value = json.dumps({"jogos": [permanent, temporary]})
+
+        incoming = [{"id": "new-game", "titulo": "Jogo novo"}]
+        result = merge_preserved_permanent_offers(incoming)
+
+        self.assertEqual({item["id"] for item in result}, {"itch-old-game", "new-game"})
+        self.assertNotIn("temporary-old", {item["id"] for item in result})
+
+    @patch("notificar_jogos.DATA_FILE")
+    def test_current_feed_version_wins_for_existing_permanent_game(self, data_file):
+        old = {"id": "itch-game", "titulo": "Nome antigo", "gratuito_permanente": True}
+        data_file.exists.return_value = True
+        data_file.read_text.return_value = json.dumps({"jogos": [old]})
+
+        incoming = [{"id": "itch-game", "titulo": "Nome atualizado", "gratuito_permanente": True}]
+        result = merge_preserved_permanent_offers(incoming)
+
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0]["titulo"], "Nome atualizado")
 
     @patch("notificar_jogos.DATA_FILE")
     def test_empty_feed_preserves_previous_catalog(self, data_file):
