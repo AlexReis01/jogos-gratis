@@ -14,7 +14,7 @@
   function offerGenres(offer){
     const raw=[offer.genero,offer.genre,offer.categoria,offer.titulo,offer.title,offer.descricao,offer.description].map(clean).join(" ").toLocaleLowerCase("pt-BR");
     const tags=[...raw.matchAll(/\[([^\]]+)\]/g)].map(match=>match[1]);
-    const text=(tags.length?tags.join(" "):raw).normalize("NFD").replace(/[\u0300-\u036f]/g," ");
+    const text=raw.normalize("NFD").replace(/[\u0300-\u036f]/g," ");
     const rules=[
       ["RPG",/\brpg\b|role.?playing|j.?rpg|crpg|mmorpg|arpg/],
       ["MMO",/\bmmo\b|massively multiplayer|mmorpg/],
