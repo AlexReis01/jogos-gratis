@@ -4,7 +4,7 @@ from unittest.mock import patch
 import urllib.parse
 from datetime import datetime, timezone
 
-from notificar_jogos import extract_rows, normalize_offer, parse_datetime, valid_https_url, fetch_offers, guard_empty_catalog, FeedError, enrich_catalog_images
+from notificar_jogos import extract_rows, normalize_offer, parse_datetime, valid_https_url, fetch_offers, guard_empty_catalog, FeedError, enrich_catalog_images, merge_preserved_permanent_offers
 
 
 NOW = datetime(2026, 12, 2, 12, 0, tzinfo=timezone.utc)
