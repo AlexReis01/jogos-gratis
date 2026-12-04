@@ -44,9 +44,10 @@
     if(state.genre!=="all" && !catalog.includes(state.genre)) state.genre="all";
     const container=$("genreFilters"); container.replaceChildren();
     ["all",...catalog].forEach(genre=>{
-      const button=document.createElement("button"); button.type="button"; button.className="filter-chip"+(state.genre===genre?" active":""); button.dataset.genre=genre; button.textContent=genre==="all"?"Tudo":genre; button.setAttribute("aria-pressed",String(state.genre===genre)); container.appendChild(button);
+      const button=document.createElement("button"); button.type="button"; button.className="filter-chip"+(state.genre===genre?" active":""); button.dataset.genre=genre; button.textContent=genre==="all"?"Todos":genre; button.setAttribute("aria-pressed",String(state.genre===genre)); container.appendChild(button);
     });
-    if(state.genre!=="all" && !catalog.includes(state.genre)) state.genre="all";
+    $("genreSummary").textContent=state.genre==="all"?"Todos os gêneros":state.genre;
+    $("genreTrigger").classList.toggle("has-selection",state.genre!=="all");
   }
 
   function expiry(offer){ const raw=clean(offer.fim || offer.end_date); if(!raw || raw.toLowerCase()==="n/a") return null; const d=new Date(raw.replace(" ","T")); return Number.isNaN(d.getTime()) ? null : d; }
@@ -176,14 +177,25 @@
     persistPlatforms(); updatePlatformSummary(); render();
   });
   document.addEventListener("click",event=>{
-    const picker=$("platformPicker");
+    const picker=$("platformPicker"), genrePicker=$("genrePicker");
     if(!picker.contains(event.target)){ $("platformPanel").hidden=true; $("platformTrigger").setAttribute("aria-expanded","false"); }
+    if(!genrePicker.contains(event.target)){ $("genrePanel").hidden=true; $("genreTrigger").setAttribute("aria-expanded","false"); }
   });
   document.addEventListener("keydown",event=>{
-    if(event.key==="Escape"){ $("platformPanel").hidden=true; $("platformTrigger").setAttribute("aria-expanded","false"); }
+    if(event.key==="Escape"){ $("platformPanel").hidden=true; $("platformTrigger").setAttribute("aria-expanded","false"); $("genrePanel").hidden=true; $("genreTrigger").setAttribute("aria-expanded","false"); }
   });
   $("typeFilters").addEventListener("click",e=>{const button=e.target.closest("button[data-type]");if(!button)return;state.type=button.dataset.type;document.querySelectorAll("#typeFilters .filter-chip").forEach(b=>b.classList.toggle("active",b===button));render();});
-  $("genreFilters").addEventListener("click",e=>{const button=e.target.closest("button[data-genre]");if(!button)return;state.genre=button.dataset.genre;document.querySelectorAll("#genreFilters .filter-chip").forEach(b=>{const active=b.dataset.genre===state.genre;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});render();});
+  $("genreTrigger").addEventListener("click",()=>{
+    const panel=$("genrePanel"), opening=panel.hidden;
+    panel.hidden=!opening; $("genreTrigger").setAttribute("aria-expanded",String(opening));
+    $("platformPanel").hidden=true; $("platformTrigger").setAttribute("aria-expanded","false");
+  });
+  $("genreFilters").addEventListener("click",e=>{
+    const button=e.target.closest("button[data-genre]"); if(!button)return;
+    state.genre=button.dataset.genre; populateGenres(); render();
+    $("genrePanel").hidden=true; $("genreTrigger").setAttribute("aria-expanded","false");
+  });
+  $("genrePicker").addEventListener("click",e=>e.stopPropagation());
   $("offerKindFilters").addEventListener("click",e=>{const button=e.target.closest("button[data-kind]");if(!button)return;state.offerKind=button.dataset.kind;document.querySelectorAll("#offerKindFilters .filter-chip").forEach(b=>b.classList.toggle("active",b===button));render();});
   $("refreshButton").addEventListener("click",loadOffers); $("retryButton").addEventListener("click",loadOffers);
   $("clearFilters").addEventListener("click",()=>{
