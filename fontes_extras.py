@@ -232,63 +232,6 @@ def _populate_missing_images(offers: list[dict]) -> list[dict]:
     return offers
 
 
-class _ItchGameCellParser(__import__("html.parser", fromlist=["HTMLParser"]).HTMLParser):
-    """Extrai cartões de jogos da listagem pública do itch.io."""
-    def __init__(self):
-        super().__init__(convert_charrefs=True)
-        self.depth = 0
-        self.current = None
-        self.anchor_depth = 0
-
-    def handle_starttag(self, tag, attrs):
-        attrs = dict(attrs)
-        classes = set((attrs.get("class") or "").split())
-        if self.current is None:
-            if tag == "div" and "game_cell" in classes:
-                self.current = {"depth": 1, "title": "", "link": "", "image": "", "text": []}
-                self.depth = 1
-            return
-        self.depth += 1
-        if tag == "a":
-            href = html.unescape(attrs.get("href") or "")
-            parsed = urllib.parse.urlparse(urllib.parse.urljoin("https://itch.io", href))
-            host = (parsed.hostname or "").lower()
-            if not self.current["link"] and host.endswith(".itch.io") and parsed.scheme == "https":
-                self.current["link"] = urllib.parse.urlunparse((parsed.scheme, parsed.netloc, parsed.path.rstrip("/"), "", "", ""))
-                self.anchor_depth = self.depth
-        elif tag == "img" and not self.current["image"]:
-            candidate = (attrs.get("data-lazy_src") or attrs.get("data-src") or attrs.get("src") or "").strip()
-            if candidate.startswith("//"):
-                candidate = "https:" + candidate
-            elif candidate.startswith("/"):
-                candidate = urllib.parse.urljoin("https://itch.io", candidate)
-            if candidate.startswith("https://"):
-                self.current["image"] = candidate
-
-    def handle_data(self, data):
-        if self.current is None:
-            return
-        value = " ".join(data.split())
-        if value:
-            self.current["text"].append(value)
-            if self.anchor_depth == self.depth and not self.current["title"]:
-                self.current["title"] = value
-
-    def handle_endtag(self, tag):
-        if self.current is None:
-            return
-        if self.anchor_depth == self.depth and tag == "a":
-            self.anchor_depth = 0
-        self.depth -= 1
-        if self.depth <= 0:
-            self.current = None
-            self.depth = 0
-
-    def offers(self):
-        # A segunda passagem mantém a extração isolada dos cartões.
-        return []
-
-
 def parse_itch_adult_listing(page_html: str) -> list[dict]:
     """Converte cartões do catálogo gratuito NSFW do itch.io em jogos adultos."""
     from html.parser import HTMLParser
@@ -308,7 +251,8 @@ def parse_itch_adult_listing(page_html: str) -> list[dict]:
                     self.card = {"depth": 1, "title": "", "link": "", "image": "", "text": [], "anchor": False}
                     self.depth = 1
                 return
-            self.depth += 1
+            if tag not in {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}:
+                self.depth += 1
             if tag == "a":
                 href = html.unescape(attrs.get("href") or "")
                 parsed = urllib.parse.urlparse(urllib.parse.urljoin("https://itch.io", href))
@@ -331,13 +275,14 @@ def parse_itch_adult_listing(page_html: str) -> list[dict]:
             value = " ".join(data.split())
             if value:
                 self.card["text"].append(value)
-                if self.card["anchor"] and not self.card["title"]:
+                if self.card["anchor"] and not self.card["title"] and value.casefold() not in {"gif", "video", "demo"}:
                     self.card["title"] = value
 
         def handle_endtag(self, tag):
             if self.card is None:
                 return
-            self.depth -= 1
+            if tag not in {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}:
+                self.depth -= 1
             if self.depth <= 0:
                 card = self.card
                 title = card["title"].strip()
