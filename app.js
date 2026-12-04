@@ -41,6 +41,7 @@
   }
   function populateGenres(){
     const catalog=[...new Set(state.offers.filter(o=>!isExpired(o)).flatMap(offerGenres))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+    if(state.genre!=="all" && !catalog.includes(state.genre)) state.genre="all";
     const container=$("genreFilters"); container.replaceChildren();
     ["all",...catalog].forEach(genre=>{
       const button=document.createElement("button"); button.type="button"; button.className="filter-chip"+(state.genre===genre?" active":""); button.dataset.genre=genre; button.textContent=genre==="all"?"Tudo":genre; button.setAttribute("aria-pressed",String(state.genre===genre)); container.appendChild(button);
