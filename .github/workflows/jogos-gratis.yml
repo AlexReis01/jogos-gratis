@@ -86,7 +86,7 @@ jobs:
             if not isinstance(local, list) or not isinstance(remote, list):
                 raise SystemExit("Formato inválido em vistos.json; publicação cancelada para preservar os dados.")
             merged = list(dict.fromkeys([*remote, *local]))[-1500:]
-            local_path.write_text(json.dumps(merged, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+            local_path.write_text(json.dumps(merged, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             PY
 
             git add data.json vistos.json noticias.json
