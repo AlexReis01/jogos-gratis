@@ -53,3 +53,9 @@
 
 .filter-selectors{display:flex;align-items:center;gap:10px;flex-shrink:0}
 @media(max-width:620px){.filter-selectors{width:100%;flex-direction:column;align-items:stretch;gap:9px}}
+
+/* Layout corrigido dos filtros de plataforma e gênero */
+.filter-row{flex-wrap:wrap;justify-content:flex-start}
+.filter-selectors{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+@media(max-width:850px){.filter-selectors{width:100%}.filter-row{align-items:flex-start}}
+@media(max-width:620px){.filter-selectors{width:100%;flex-direction:column;align-items:stretch}.filter-selectors .platform-picker,.filter-selectors .genre-picker{width:100%}}
