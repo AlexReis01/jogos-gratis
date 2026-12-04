@@ -36,3 +36,7 @@
 .mobile-reward-filters{margin:0 0 18px;gap:8px}
 .mobile-reward-filters .filter-chip{font-size:10px}
 .mobile-reward-filters .filter-chip.active{box-shadow:0 0 0 1px #a78bfa20 inset}
+
+/* Filtros de gênero dos jogos */
+.genre-filters{margin:0 0 16px;gap:7px}
+.genre-filters .filter-chip{font-size:10px}
