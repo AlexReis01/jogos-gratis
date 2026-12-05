@@ -198,3 +198,50 @@
 #offerGrid .offer-card{min-width:0}
 @media(max-width:620px){.grid-layout-row{justify-content:space-between;margin:12px 0}.grid-layout-label{font-size:8px}.grid-layout-controls{gap:3px}.grid-layout-controls button{width:39px;height:35px}#offerGrid{grid-template-columns:repeat(var(--offer-columns,1),minmax(0,1fr))}#offerGrid[style*="--offer-columns: 4"] .cover{height:82px}#offerGrid[style*="--offer-columns: 4"] .offer-content{padding:7px;min-height:130px}#offerGrid[style*="--offer-columns: 4"] .offer-content h3{font-size:9px;overflow-wrap:anywhere}#offerGrid[style*="--offer-columns: 4"] .platform-name,#offerGrid[style*="--offer-columns: 4"] .offer-meta{font-size:7px}#offerGrid[style*="--offer-columns: 4"] .claim-button{font-size:8px;min-height:31px;padding:0 3px}}
 @media(max-width:390px){#offerGrid[style*="--offer-columns: 3"] .cover{height:92px}#offerGrid[style*="--offer-columns: 3"] .offer-content{padding:8px;min-height:145px}#offerGrid[style*="--offer-columns: 3"] .offer-content h3{font-size:10px}#offerGrid[style*="--offer-columns: 3"] .platform-name,#offerGrid[style*="--offer-columns: 3"] .offer-meta{font-size:7px}#offerGrid[style*="--offer-columns: 3"] .claim-button{font-size:8px;min-height:32px;padding:0 3px}}
+
+
+/* Proporção consistente dos cards quando a grade tem várias colunas */
+#offerGrid .offer-card{display:flex;flex-direction:column;min-width:0;height:100%;align-self:stretch}
+#offerGrid .cover{height:auto;aspect-ratio:16/9;flex:0 0 auto}
+#offerGrid .cover img{width:100%;height:100%;object-fit:cover;object-position:center}
+#offerGrid .offer-content{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}
+#offerGrid .offer-content h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
+#offerGrid .offer-meta{flex-wrap:wrap;min-width:0}
+#offerGrid .offer-meta>*{min-width:0;overflow-wrap:anywhere}
+#offerGrid .claim-button,#offerGrid .details-button{max-width:100%;overflow-wrap:anywhere;text-align:center}
+@media(max-width:850px){
+  #offerGrid .cover{aspect-ratio:16/9}
+  #offerGrid .offer-content{padding:clamp(8px,1.5vw,13px)}
+}
+@media(max-width:620px){
+  #offerGrid .offer-card{height:100%;min-width:0}
+  #offerGrid .cover{height:auto;aspect-ratio:16/9}
+  #offerGrid .offer-content{padding:clamp(7px,2vw,12px);gap:5px}
+  #offerGrid .offer-content h3{font-size:clamp(9px,2.7vw,13px);line-height:1.35;-webkit-line-clamp:3;margin:0 0 4px}
+  #offerGrid .platform-name,#offerGrid .source-name{font-size:clamp(7px,1.8vw,9px);overflow-wrap:anywhere}
+  #offerGrid .offer-meta{font-size:clamp(7px,1.8vw,9px);gap:4px;margin-bottom:6px}
+  #offerGrid .claim-button{min-height:34px;padding:5px 4px;font-size:clamp(8px,2vw,10px);line-height:1.2;white-space:normal}
+  #offerGrid .details-button{min-height:30px;margin-bottom:4px;font-size:8px;padding:4px}
+  #offerGrid[style*="--offer-columns: 3"] .platform-name,
+  #offerGrid[style*="--offer-columns: 3"] .source-name,
+  #offerGrid[style*="--offer-columns: 3"] .offer-meta,
+  #offerGrid[style*="--offer-columns: 4"] .platform-name,
+  #offerGrid[style*="--offer-columns: 4"] .source-name,
+  #offerGrid[style*="--offer-columns: 4"] .offer-meta{display:none}
+  #offerGrid[style*="--offer-columns: 3"] .offer-content,
+  #offerGrid[style*="--offer-columns: 4"] .offer-content{gap:4px}
+  #offerGrid[style*="--offer-columns: 3"] .offer-content h3,
+  #offerGrid[style*="--offer-columns: 4"] .offer-content h3{font-size:clamp(8px,2.2vw,10px);-webkit-line-clamp:3;margin:0 0 3px}
+  #offerGrid[style*="--offer-columns: 3"] .claim-button,
+  #offerGrid[style*="--offer-columns: 4"] .claim-button{font-size:0;min-height:30px;padding:4px 2px}
+  #offerGrid[style*="--offer-columns: 3"] .claim-button::after,
+  #offerGrid[style*="--offer-columns: 4"] .claim-button::after{content:"ABRIR ↗";font:700 8px Manrope,sans-serif}
+  #offerGrid[style*="--offer-columns: 3"] .details-button,
+  #offerGrid[style*="--offer-columns: 4"] .details-button{font-size:7px;min-height:27px;padding:3px 1px}
+}
+@media(max-width:390px){
+  #offerGrid[style*="--offer-columns: 3"] .offer-content h3,
+  #offerGrid[style*="--offer-columns: 4"] .offer-content h3{font-size:8px}
+  #offerGrid[style*="--offer-columns: 3"] .claim-button::after,
+  #offerGrid[style*="--offer-columns: 4"] .claim-button::after{font-size:7px}
+}
