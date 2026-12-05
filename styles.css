@@ -245,3 +245,18 @@
   #offerGrid[style*="--offer-columns: 3"] .claim-button::after,
   #offerGrid[style*="--offer-columns: 4"] .claim-button::after{font-size:7px}
 }
+
+/* Correção: a grade não deve forçar todos os cards a ocupar a altura da linha */
+#offerGrid{
+  align-items:start;
+  grid-auto-rows:max-content;
+}
+#offerGrid .offer-card{
+  height:auto;
+  min-height:0;
+  align-self:start;
+}
+#offerGrid .offer-content{
+  flex:0 0 auto;
+  min-height:0;
+}
