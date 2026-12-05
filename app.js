@@ -2,7 +2,7 @@
   "use strict";
   const DATA_URL = "data.json";
   const $ = (id) => document.getElementById(id);
-  const state = { offers: [], type: "all", genre: "all", offerKind: "all", platforms: readPlatformSelection(), query: "", saved: new Set(readSaved()), extraFilters: { multiplayer: false, coop: false, online: false, age: "all" } };
+  const state = { offers: [], currentPage: 1, pageSize: 20, pageSignature: "", type: "all", genre: "all", offerKind: "all", platforms: readPlatformSelection(), query: "", saved: new Set(readSaved()), extraFilters: { multiplayer: false, coop: false, online: false, age: "all" } };
   function readSaved(){ try { return JSON.parse(localStorage.getItem("notgames-kiko-saved") || "[]"); } catch (_) { return []; } }
   function persistSaved(){ try { localStorage.setItem("notgames-kiko-saved", JSON.stringify([...state.saved])); } catch (_) {} }
   function readPlatformSelection(){ try { const raw=localStorage.getItem("notgames-kiko-platforms"); return raw===null ? null : new Set(JSON.parse(raw)); } catch (_) { return null; } }
@@ -200,10 +200,35 @@
       return !state.query || hay.includes(state.query);
     }).sort((a,b)=>publishedTime(b)-publishedTime(a));
   }
+  function renderPagination(totalItems){
+    const nav=$("offerPagination"); if(!nav) return;
+    const pages=Math.ceil(totalItems/state.pageSize);
+    nav.replaceChildren();
+    nav.hidden=pages<=1;
+    if(pages<=1) return;
+    const addButton=(label,page,disabled=false,active=false)=>{
+      const button=document.createElement("button"); button.type="button"; button.className="page-button"+(active?" active":""); button.textContent=label; button.disabled=disabled; button.setAttribute("aria-label",/^\\d+$/.test(label)?"Página "+label:label); if(active)button.setAttribute("aria-current","page"); button.dataset.page=String(page); nav.appendChild(button);
+    };
+    addButton("‹ Anterior",state.currentPage-1,state.currentPage===1);
+    const start=Math.max(1,Math.min(state.currentPage-2,pages-4));
+    const end=Math.min(pages,start+4);
+    if(start>1){addButton("1",1,false,state.currentPage===1);if(start>2){const dots=document.createElement("span");dots.className="page-ellipsis";dots.textContent="…";nav.appendChild(dots);}}
+    for(let page=start;page<=end;page++) addButton(String(page),page,false,page===state.currentPage);
+    if(end<pages){if(end<pages-1){const dots=document.createElement("span");dots.className="page-ellipsis";dots.textContent="…";nav.appendChild(dots);}addButton(String(pages),pages,false,state.currentPage===pages);}
+    addButton("Próxima ›",state.currentPage+1,state.currentPage===pages);
+  }
   function render(){
     const grid=$("offerGrid"); grid.innerHTML="";
-    const items=visibleOffers(); $("totalCount").textContent=String(state.offers.filter(o=>!isExpired(o)).length); $("savedCount").textContent=String(state.saved.size); $("resultCount").textContent=items.length+" resultado(s)";
-    items.forEach(o=>grid.appendChild(makeCard(o)));
+    const items=visibleOffers();
+    const signature=[state.type,state.genre,state.offerKind,state.query,[...state.platforms].sort().join(","),JSON.stringify(state.extraFilters),items.map(offerId).join("|")].join("::");
+    if(signature!==state.pageSignature){state.currentPage=1;state.pageSignature=signature;}
+    const totalPages=Math.max(1,Math.ceil(items.length/state.pageSize));
+    state.currentPage=Math.min(state.currentPage,totalPages);
+    const start=(state.currentPage-1)*state.pageSize;
+    const pageItems=items.slice(start,start+state.pageSize);
+    $("totalCount").textContent=String(state.offers.filter(o=>!isExpired(o)).length); $("savedCount").textContent=String(state.saved.size); $("resultCount").textContent=items.length+" resultado(s) · página "+state.currentPage+" de "+totalPages;
+    pageItems.forEach(o=>grid.appendChild(makeCard(o)));
+    renderPagination(items.length);
     renderCalendar();
     $("emptyState").hidden=items.length!==0; grid.hidden=items.length===0; $("errorState").hidden=true;
   }
@@ -238,6 +263,14 @@
     }
   }
   $("searchInput").addEventListener("input",e=>{state.query=e.target.value.trim().toLocaleLowerCase("pt-BR");render();});
+  $("offerPagination").addEventListener("click",event=>{
+    const button=event.target.closest("button[data-page]"); if(!button||button.disabled)return;
+    const page=Number(button.dataset.page); if(!Number.isInteger(page)||page<1)return;
+    state.currentPage=page;
+    state.pageSignature=[state.type,state.genre,state.offerKind,state.query,[...state.platforms].sort().join(","),JSON.stringify(state.extraFilters),visibleOffers().map(offerId).join("|")].join("::");
+    render();
+    $("offerGrid").scrollIntoView({behavior:"smooth",block:"start"});
+  });
   $("extraFilters").addEventListener("change",event=>{const input=event.target;if(input.matches("[data-extra]"))state.extraFilters[input.dataset.extra]=input.checked;if(input.id==="ageFilter")state.extraFilters.age=input.value;render();});
   $("detailBack").addEventListener("click",()=>closeGameDetail());
   window.addEventListener("popstate",()=>{const id=new URL(location.href).searchParams.get("jogo");if(!id)closeGameDetail(false);else{const offer=state.offers.find(o=>offerId(o)===id);if(offer)openGameDetail(offer,false);}});
