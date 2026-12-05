@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-05T03:51:13+00:00",
+  "atualizado": "2026-12-05T03:53:56+00:00",
   "jogos": [
     {
       "id": "itch.io-5ba35389340a2765",
@@ -14,6 +14,76 @@
       "fonte": "itch.io",
       "gratuito_permanente": true,
       "fonte_url": "https://dred-goat.itch.io"
+    },
+    {
+      "id": "itch.io-b897a75a5c4ed48c",
+      "titulo": "Static Halls VR ( Beta 0.3 ) [Free] [Adventure]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzIyNjk4LnBuZw==/315x250%23c/5%2BXZb2.png",
+      "link": "https://st4r-bl4ze.itch.io/static-halls-vr-beta-03",
+      "publicado": "2026-12-05T03:41:27+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://st4r-bl4ze.itch.io"
+    },
+    {
+      "id": "itch.io-24b9509f928efd8d",
+      "titulo": "Typing Passport: Learn to type in 8 languages [Free] [Educational]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzIzMDMxLnBuZw==/315x250%23c/qVt518.png",
+      "link": "https://tracegames.itch.io/typing-passport",
+      "publicado": "2026-12-05T03:39:30+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://tracegames.itch.io"
+    },
+    {
+      "id": "itch.io-dda689fa9e8cb3d1",
+      "titulo": "Alien Swarm [Free]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzIzMTM5LnBuZw==/315x250%23c/jTN5Bz.png",
+      "link": "https://stonehowlinteractive.itch.io/alienswarm",
+      "publicado": "2026-12-05T03:39:12+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://stonehowlinteractive.itch.io"
+    },
+    {
+      "id": "itch.io-4156b893496efde4",
+      "titulo": "Voltaic Pitch [Free] [Sports]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzIyNTEzLmpwZWc=/315x250%23c/xeM5gv.jpeg",
+      "link": "https://tayorm.itch.io/voltaic-pitch",
+      "publicado": "2026-12-05T03:38:17+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://tayorm.itch.io"
+    },
+    {
+      "id": "itch.io-eab2f371e2104891",
+      "titulo": "Goreworks [Free] [Simulation]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzIyNDc2LmpwZw==/315x250%23c/jiKoi7.jpg",
+      "link": "https://monekenkakaito.itch.io/goreworks",
+      "publicado": "2026-12-05T03:37:48+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://monekenkakaito.itch.io"
     },
     {
       "id": "itch.io-392e2a9b6114b79d",
@@ -42,6 +112,20 @@
       "fonte": "itch.io",
       "gratuito_permanente": true,
       "fonte_url": "https://im-chema.itch.io"
+    },
+    {
+      "id": "itch.io-0b821decc3ad51a9",
+      "titulo": "Mi Granjalitlle [Free] [Simulation]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzIyNzAzLnBuZw==/315x250%23c/3GUjRd.png",
+      "link": "https://vicentesksr.itch.io/mi-granjalitlly",
+      "publicado": "2026-12-05T03:35:15+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://vicentesksr.itch.io"
     },
     {
       "id": "itch.io-1c17472c643c4599",
@@ -126,6 +210,20 @@
       "fonte": "itch.io",
       "gratuito_permanente": true,
       "fonte_url": "https://chetankumarg.itch.io"
+    },
+    {
+      "id": "itch.io-2c39127497e6af7f",
+      "titulo": "Alamat Arena [Free] [Survival] [Android]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzIyMDA4LnBuZw==/315x250%23c/SHvrny.png",
+      "link": "https://jerfin1234.itch.io/alamat-arena",
+      "publicado": "2026-12-05T03:23:52+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://jerfin1234.itch.io"
     },
     {
       "id": "itch.io-8050504d825e0607",
@@ -283,7 +381,7 @@
     },
     {
       "id": "itch.io-c329cab093b3a1c8",
-      "titulo": "Bullet Time [Free] [Shooter] [Windows]",
+      "titulo": "Bullet Time [Free] [Shooter] [Windows] [macOS]",
       "valor": "",
       "plataformas": "PC, itch.io",
       "fim": "",
@@ -294,6 +392,20 @@
       "fonte": "itch.io",
       "gratuito_permanente": true,
       "fonte_url": "https://bechera.itch.io"
+    },
+    {
+      "id": "itch.io-cfbdee31d1d4f4b0",
+      "titulo": "Ted (can't) talk [Free] [Interactive Fiction]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzIxNjMzLnBuZw==/315x250%23c/r2cqxz.png",
+      "link": "https://gare-the-bear.itch.io/ted-cant-talk",
+      "publicado": "2026-12-05T03:18:03+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://gare-the-bear.itch.io"
     },
     {
       "id": "itch.io-78b319399e6614a5",
@@ -324,6 +436,20 @@
       "fonte_url": "https://vhcamposq.itch.io"
     },
     {
+      "id": "itch.io-e8353f8821e248b4",
+      "titulo": "Call Home [Free] [Adventure]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzIyMTM3LnBuZw==/315x250%23c/E1ubX%2B.png",
+      "link": "https://n1m1nx1.itch.io/call-home",
+      "publicado": "2026-12-05T03:14:09+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://n1m1nx1.itch.io"
+    },
+    {
       "id": "itch.io-a587ca0ea8692b4d",
       "titulo": "Fisher Of Eyes [Free] [Windows]",
       "valor": "",
@@ -350,6 +476,20 @@
       "fonte": "itch.io",
       "gratuito_permanente": true,
       "fonte_url": "https://xennie82.itch.io"
+    },
+    {
+      "id": "itch.io-ff8708a2ec703d06",
+      "titulo": "Garden Dominoes [Free] [Puzzle]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzIxOTc1LnBuZw==/315x250%23c/hThEaB.png",
+      "link": "https://arcanjo-digital-studios.itch.io/garden-dominoes",
+      "publicado": "2026-12-05T03:09:53+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://arcanjo-digital-studios.itch.io"
     },
     {
       "id": "itch.io-0d0fd0ca74ed2b67",
@@ -413,7 +553,7 @@
       "valor": "",
       "plataformas": "PC, itch.io",
       "fim": "",
-      "imagem": "https://img.itch.zone/aW1nLzMzMzIyMDE3LmpwZw==/315x250%23c/AC%2BUFf.jpg",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzIyOTYyLmpwZw==/315x250%23c/VPHVdT.jpg",
       "link": "https://sashimi-no-suke.itch.io/sakura-ken-entan",
       "publicado": "2026-12-05T03:02:42+00:00",
       "tipo": "Game",
@@ -434,6 +574,20 @@
       "fonte": "itch.io",
       "gratuito_permanente": true,
       "fonte_url": "https://jacksgamecave.itch.io"
+    },
+    {
+      "id": "itch.io-d6bc942b466c709b",
+      "titulo": "DUSK 4:45 [Free] [Action]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzIzMTE1LnBuZw==/315x250%23c/O3SU6P.png",
+      "link": "https://yogitb.itch.io/dusk445",
+      "publicado": "2026-12-05T02:48:39+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://yogitb.itch.io"
     },
     {
       "id": "itch.io-a30d0fb5611d9259",
@@ -3866,6 +4020,20 @@
       "fonte_url": "https://omar-hernandez.itch.io"
     },
     {
+      "id": "itch.io-f4d8df1b4740401e",
+      "titulo": "Catfighter: The Ultimate Female Fighting Game [Free] [Fighting] [Windows]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMjgyMDQ0LnBuZw==/315x250%23c/bO1tew.png",
+      "link": "https://elitemaster215.itch.io/catfighter-the-ultimate-female-fighting-game",
+      "publicado": "2026-12-04T10:26:47+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://elitemaster215.itch.io"
+    },
+    {
       "id": "itch.io-82a4fb48bf6db6e7",
       "titulo": "Super Sweetie Man [Free] [Platformer]",
       "valor": "",
@@ -4081,7 +4249,7 @@
       "valor": "",
       "plataformas": "PC, Epic Games Store",
       "fim": "",
-      "imagem": "https://avatars.akamai.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
+      "imagem": "https://avatars.fastly.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
       "link": "https://steamcommunity.com/groups/freegamesfinders/announcements/detail/701034937717883680",
       "publicado": "2026-12-03T21:12:34+00:00",
       "tipo": "Game",
@@ -4381,7 +4549,7 @@
       "valor": "",
       "plataformas": "PC, GOG",
       "fim": "",
-      "imagem": "https://avatars.akamai.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
+      "imagem": "https://avatars.fastly.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
       "link": "https://steamcommunity.com/groups/freegamesfinders/announcements/detail/701034937717883216",
       "publicado": "2026-12-02T17:05:24+00:00",
       "tipo": "Game",
@@ -4631,7 +4799,7 @@
       "valor": "",
       "plataformas": "PC, Steam",
       "fim": "",
-      "imagem": "https://avatars.akamai.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
+      "imagem": "https://avatars.fastly.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
       "link": "https://steamcommunity.com/groups/freegamesfinders/announcements/detail/701034303005394617",
       "publicado": "2026-11-27T18:40:23+00:00",
       "tipo": "Game",
@@ -4673,7 +4841,7 @@
       "valor": "",
       "plataformas": "PC, GOG",
       "fim": "",
-      "imagem": "https://avatars.akamai.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
+      "imagem": "https://avatars.fastly.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
       "link": "https://steamcommunity.com/groups/freegamesfinders/announcements/detail/701034303005394585",
       "publicado": "2026-11-27T14:50:00+00:00",
       "tipo": "Game",
@@ -4726,7 +4894,7 @@
       "valor": "",
       "plataformas": "PC, Epic Games Store",
       "fim": "",
-      "imagem": "https://avatars.akamai.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
+      "imagem": "https://avatars.fastly.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
       "link": "https://steamcommunity.com/groups/freegamesfinders/announcements/detail/701034303005394289",
       "publicado": "2026-11-26T18:05:39+00:00",
       "tipo": "Game",
@@ -4866,7 +5034,7 @@
       "valor": "",
       "plataformas": "PC, Epic Games Store",
       "fim": "",
-      "imagem": "https://avatars.akamai.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
+      "imagem": "https://avatars.fastly.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
       "link": "https://steamcommunity.com/groups/freegamesfinders/announcements/detail/701033669261787709",
       "publicado": "2026-11-19T16:02:17+00:00",
       "tipo": "Game",
@@ -4922,7 +5090,7 @@
       "valor": "",
       "plataformas": "PC, Epic Games Store",
       "fim": "",
-      "imagem": "https://avatars.akamai.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
+      "imagem": "https://avatars.fastly.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
       "link": "https://steamcommunity.com/groups/freegamesfinders/announcements/detail/747195021920305449",
       "publicado": "2026-11-12T19:27:01+00:00",
       "tipo": "Game",
@@ -4963,7 +5131,7 @@
       "valor": "",
       "plataformas": "PC, Epic Games Store",
       "fim": "",
-      "imagem": "https://avatars.akamai.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
+      "imagem": "https://avatars.fastly.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
       "link": "https://steamcommunity.com/groups/freegamesfinders/announcements/detail/701032506792607913",
       "publicado": "2026-11-05T16:04:22+00:00",
       "tipo": "Game",
@@ -5050,6 +5218,20 @@
       "tipo": "Game",
       "fonte": "GamerPower",
       "fonte_url": "https://www.gamerpower.com"
+    },
+    {
+      "id": "itch.io-ecff70ae42dc6765",
+      "titulo": "JUNKs [Free] [Shooter] [Windows]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMTE0MjA4LmpwZw==/315x250%23c/PjHHGd.jpg",
+      "link": "https://kokokori.itch.io/junks",
+      "publicado": "2026-10-08T10:14:53+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://kokokori.itch.io"
     },
     {
       "id": "3803",
