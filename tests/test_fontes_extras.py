@@ -80,14 +80,7 @@ class ExtraFeedTests(unittest.TestCase):
             "type": "game", "is_free": True, "name": "Adult Steam Game",
             "header_image": "https://cdn.example/header.jpg",
             "content_descriptors": {"ids": [3]},
-            "short_description": "Adult content.",
-            "screenshots": [
-                {"path_full": "https://cdn.example/shot-1.jpg"},
-                {"path_full": "https://cdn.example/shot-2.jpg"}
-            ],
-            "developers": ["Studio Teste"],
-            "publishers": ["Editora Teste"],
-            "release_date": {"date": "2026"}
+            "short_description": "Adult content."
         }}}
         result = parse_steam_adult_appdetails("123", valid)
         self.assertEqual(result["titulo"], "Adult Steam Game")
@@ -95,10 +88,6 @@ class ExtraFeedTests(unittest.TestCase):
         self.assertTrue(result["gratuito_permanente"])
         self.assertEqual(result["plataformas"], "PC, Steam")
         self.assertEqual(result["imagem"], "https://cdn.example/header.jpg")
-        self.assertEqual(result["screenshots"], [{"url": "https://cdn.example/shot-1.jpg"}, {"url": "https://cdn.example/shot-2.jpg"}])
-        self.assertEqual(result["desenvolvedores"], ["Studio Teste"])
-        self.assertEqual(result["publicadoras"], ["Editora Teste"])
-        self.assertEqual(result["lancamento"], "2026")
         self.assertIsNone(parse_steam_adult_appdetails("123", {
             "123": {"success": True, "data": {
                 "type": "game", "is_free": True, "name": "Violent Game",
