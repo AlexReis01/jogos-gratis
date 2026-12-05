@@ -7,6 +7,7 @@
   function readGridColumns(){ try { const value=Number(localStorage.getItem("notgames-kiko-grid-columns")); return Number.isInteger(value)&&value>=1&&value<=4?value:(window.matchMedia("(max-width: 620px)").matches?1:3); } catch (_) { return window.matchMedia("(max-width: 620px)").matches?1:3; } }
   function setGridColumns(value){ const columns=Number(value); if(!Number.isInteger(columns)||columns<1||columns>4)return; state.gridColumns=columns; try{localStorage.setItem("notgames-kiko-grid-columns",String(columns));}catch(_){} renderGridLayout(); }
   function renderGridLayout(){ const grid=$("offerGrid"),controls=$("gridLayoutControls"); if(!grid||!controls)return; grid.style.setProperty("--offer-columns",String(state.gridColumns)); controls.querySelectorAll("button[data-grid-columns]").forEach(button=>{const active=Number(button.dataset.gridColumns)===state.gridColumns;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active));}); }
+  document.addEventListener("click",event=>{ const target=event.target; if(!(target instanceof Element))return; const button=target.closest("#gridLayoutControls button[data-grid-columns]"); if(!button)return; event.preventDefault(); setGridColumns(button.dataset.gridColumns); },true);
   function persistSaved(){ try { localStorage.setItem("notgames-kiko-saved", JSON.stringify([...state.saved])); } catch (_) {} }
   function readPlatformSelection(){ try { const raw=localStorage.getItem("notgames-kiko-platforms"); return raw===null ? null : new Set(JSON.parse(raw)); } catch (_) { return null; } }
   function readKnownPlatforms(){ try { const raw=localStorage.getItem("notgames-kiko-platform-catalog"); return raw===null ? null : JSON.parse(raw); } catch (_) { return null; } }
@@ -431,7 +432,6 @@
       mobileRewardsLoading=false;
     }
   }
-  $("gridLayoutControls").addEventListener("click",event=>{ const button=event.target.closest("button[data-grid-columns]"); if(button)setGridColumns(button.dataset.gridColumns); });
   $("mobileRewardFilters").addEventListener("click",event=>{
     const button=event.target.closest("button[data-mobile-category]");
     if(!button) return;
