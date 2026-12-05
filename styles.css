@@ -82,3 +82,90 @@
 .page-button:disabled{opacity:.38;cursor:not-allowed}
 .page-ellipsis{padding:0 3px;color:var(--muted);font-size:12px}
 @media(max-width:420px){.offer-pagination{gap:5px}.page-button{min-width:32px;min-height:34px;padding:0 8px;font-size:9px}}
+
+
+/* Ajustes de usabilidade mobile — preserva integralmente o layout desktop */
+@media(max-width:620px){
+  .topbar{gap:10px;padding-left:14px;padding-right:14px}
+  .brand{gap:8px;min-width:0}
+  .brand-copy strong{font-size:14px}
+  .brand-copy small{font-size:7px;letter-spacing:.8px}
+  .top-actions{gap:7px;flex-shrink:0}
+  .live-dot{font-size:0;white-space:nowrap}
+  .live-dot:before{margin:0;width:7px;height:7px}
+  .install-button{white-space:nowrap;padding:8px 9px}
+  .shell{padding-left:14px;padding-right:14px}
+  .hero{min-height:270px;padding:36px 19px 28px}
+  .hero h1{font-size:clamp(39px,11vw,47px)}
+  .hero-description{font-size:13px;line-height:1.65;max-width:310px}
+  .stats{gap:7px;margin:14px 0 34px}
+  .stat-card{min-width:0;min-height:76px;padding:10px 8px;gap:7px}
+  .stat-card strong{font-size:18px}
+  .stat-card small{font-size:6.5px;line-height:1.35;letter-spacing:.25px}
+  .section-heading{align-items:flex-start;gap:10px}
+  .section-heading h2{font-size:20px;line-height:1.25}
+  .result-count{font-size:9px;text-align:right;max-width:42%;line-height:1.5}
+  .search-wrap{height:48px;gap:9px;padding:0 11px}
+  .search-wrap input{font-size:12px}
+  .search-wrap kbd{display:none}
+  #typeFilters,.offer-kind-filters,.mobile-reward-filters{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;padding:2px 1px 8px;scrollbar-width:thin;scrollbar-color:#51416f transparent}
+  #typeFilters .filter-chip,.offer-kind-filters .filter-chip,.mobile-reward-filters .filter-chip{flex:0 0 auto;white-space:nowrap}
+  .filter-row{gap:12px;margin:13px 0 18px}
+  .filter-selectors{gap:8px}
+  .platform-trigger,.genre-trigger{min-height:46px}
+  .offer-kind-filters{margin:0 0 13px}
+  .extra-filter-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px;padding:12px;font-size:10px}
+  .extra-filter-row label{min-width:0;line-height:1.4}
+  .extra-filter-row label:last-child{grid-column:1/-1;flex-wrap:wrap}
+  .extra-filter-row select{max-width:100%}
+  .offer-grid{grid-template-columns:minmax(0,1fr);gap:13px}
+  .offer-card{border-radius:15px}
+  .cover{height:190px}
+  .offer-content{padding:15px;min-height:0}
+  .offer-content h3{font-size:14px;line-height:1.45;margin-bottom:9px}
+  .platform-name{font-size:9px;margin-bottom:8px}
+  .source-name{font-size:9px}
+  .offer-meta{flex-direction:row;align-items:center;justify-content:space-between;gap:8px;font-size:10px;margin-bottom:13px}
+  .price-line{font-size:11px;white-space:nowrap}
+  .claim-button{min-height:42px;font-size:11px}
+  .details-button{min-height:39px;font-size:10px}
+  .mobile-catalog{padding-top:25px}
+  .mobile-reward-cover{height:145px}
+  .mobile-reward-card .offer-content{min-height:0}
+  .mobile-intro{font-size:12px;line-height:1.65}
+  .mobile-source{font-size:10px;line-height:1.6}
+  .news-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .news-card{padding:13px}
+  .news-card h3{font-size:14px;line-height:1.5}
+  .news-card p{font-size:12px;line-height:1.65}
+  .news-cover{aspect-ratio:16/9}
+  .feature-section{margin-top:18px;padding-top:25px}
+  .game-detail-page{padding-top:18px}
+  .game-detail-page #gameDetailContent{gap:17px}
+  .detail-cover{max-height:none;aspect-ratio:16/9}
+  .detail-body h1{font-size:27px}
+  .detail-description{font-size:12px;line-height:1.7}
+  .detail-facts>div{padding:10px}
+  .detail-facts dd{font-size:10px}
+  .detail-actions{gap:10px}
+  .detail-actions .claim-button{width:100%}
+  .offer-pagination{gap:6px;margin-top:18px}
+  .page-button{min-width:35px;min-height:38px}
+  footer{display:grid;grid-template-columns:1fr;gap:9px;padding:20px 2px 28px;font-size:10px}
+  footer span:last-child{width:auto}
+}
+@media(max-width:390px){
+  .topbar{padding-left:11px;padding-right:11px}
+  .brand-copy strong{font-size:13px}
+  .brand-copy small{font-size:6px}
+  .install-button{font-size:8px;padding:8px 7px}
+  .shell{padding-left:12px;padding-right:12px}
+  .hero{padding-left:16px;padding-right:16px}
+  .stats{gap:5px}
+  .stat-card{padding:9px 6px;gap:5px}
+  .stat-icon{width:26px;height:26px;font-size:14px}
+  .stat-card strong{font-size:16px}
+  .stat-card small{font-size:6px}
+  .cover{height:170px}
+  .section-heading h2{font-size:19px}
+}
