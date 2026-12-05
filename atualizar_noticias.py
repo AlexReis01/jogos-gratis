@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Atualiza notícias gamer públicas a partir de feeds RSS/Atom."""
 from __future__ import annotations
-import html, json, re, urllib.error, urllib.request
+import html, json, re, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -45,16 +45,43 @@ def fetch_feed(source, url):
         if link.startswith("https://"):
             rows.append({"titulo": title[:220], "resumo": summary[:420], "link": link, "imagem": image_for(entry), "fonte": source, "publicado": text_for(entry, {"pubdate", "published", "updated", "date"})})
     return rows
+def translate_news_item(item):
+    """Traduz título e resumo para pt-BR; preserva o original se o serviço falhar."""
+    if item.get("idioma") == "pt-BR": return item
+    title, summary = item.get("titulo", ""), item.get("resumo", "")
+    if not title and not summary: return item
+    marker = " NOTGAMES_SEPARADOR_7291 "
+    params = urllib.parse.urlencode({"client": "gtx", "sl": "auto", "tl": "pt", "dt": "t", "q": title + marker + summary})
+    request = urllib.request.Request("https://translate.googleapis.com/translate_a/single?" + params, headers={"User-Agent": "Mozilla/5.0 NotGamesKiko/1.0"})
+    try:
+        with urllib.request.urlopen(request, timeout=8) as response: data = json.loads(response.read(500000))
+        translated = "".join(part[0] for part in data[0] if part and part[0])
+        if marker not in translated: return item
+        translated_title, translated_summary = translated.split(marker, 1)
+        result = dict(item)
+        result.update({"titulo_original": title, "resumo_original": summary, "titulo": translated_title.strip(), "resumo": translated_summary.strip(), "idioma": "pt-BR"})
+        return result
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError, TypeError, IndexError, KeyError):
+        return item
+
 def main():
-    rows = {}
+    rows, previous = {}, {}
+    if OUTPUT.exists():
+        try: previous = {item.get("link"): item for item in json.loads(OUTPUT.read_text(encoding="utf-8")).get("noticias", []) if item.get("link")}
+        except (OSError, json.JSONDecodeError, AttributeError, TypeError): previous = {}
     for source, url in FEEDS:
         try:
-            for item in fetch_feed(source, url): rows.setdefault(item["link"], item)
+            for item in fetch_feed(source, url):
+                cached = previous.get(item["link"])
+                if cached and cached.get("idioma") == "pt-BR":
+                    for key in ("titulo", "resumo", "titulo_original", "resumo_original", "idioma"):
+                        if key in cached: item[key] = cached[key]
+                rows.setdefault(item["link"], item)
         except (urllib.error.URLError, TimeoutError, OSError, ET.ParseError, ValueError) as error: print(f"Aviso: {source} indisponível: {error}")
-    payload = {"atualizado": datetime.now(timezone.utc).isoformat(timespec="seconds"), "noticias": list(rows.values())[:48]}
-    if not payload["noticias"] and OUTPUT.exists():
-        try: payload["noticias"] = json.loads(OUTPUT.read_text(encoding="utf-8")).get("noticias", [])
-        except (OSError, json.JSONDecodeError, AttributeError): pass
+    if not rows: rows = previous
+    translated = [translate_news_item(item) for item in list(rows.values())[:48]]
+    payload = {"atualizado": datetime.now(timezone.utc).isoformat(timespec="seconds"), "noticias": translated}
     OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Notícias gamer salvas: {len(payload['noticias'])}")
+    print(f"Notícias gamer salvas: {len(payload['noticias'])} (em português quando a tradução está disponível)")
+
 if __name__ == "__main__": main()
