@@ -1,6 +1,90 @@
 {
-  "atualizado": "2026-12-05T03:38:55+00:00",
+  "atualizado": "2026-12-05T03:49:53+00:00",
   "jogos": [
+    {
+      "id": "itch.io-5ba35389340a2765",
+      "titulo": "Wafer Taggers [Free]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzIyNzYwLnBuZw==/315x250%23c/RaXz2J.png",
+      "link": "https://dred-goat.itch.io/wafer-taggers",
+      "publicado": "2026-12-05T03:42:07+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://dred-goat.itch.io"
+    },
+    {
+      "id": "itch.io-392e2a9b6114b79d",
+      "titulo": "遠雷 [Free] [Platformer]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzIyNTc3LnBuZw==/315x250%23c/AZaitD.png",
+      "link": "https://tottoria.itch.io/enrai",
+      "publicado": "2026-12-05T03:35:22+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://tottoria.itch.io"
+    },
+    {
+      "id": "itch.io-048d6e70db991d2f",
+      "titulo": "yabosm (chema's take) but Christmas [Free]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzIyNDYzLnBuZw==/315x250%23c/vX7V9q.png",
+      "link": "https://im-chema.itch.io/yabosm",
+      "publicado": "2026-12-05T03:35:20+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://im-chema.itch.io"
+    },
+    {
+      "id": "itch.io-1c17472c643c4599",
+      "titulo": "Rato Simulador: A vingança é um prato que se come podre (ele é europeu) [Free]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzIyMzkxLnBuZw==/315x250%23c/N32Nxo.png",
+      "link": "https://personyan.itch.io/rato-simulador",
+      "publicado": "2026-12-05T03:33:18+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://personyan.itch.io"
+    },
+    {
+      "id": "itch.io-1f7431fabef0c7ce",
+      "titulo": "Overdrive '96 [Free] [Role Playing] [Android]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzIyMjk0LmpwZw==/315x250%23c/UgiOHz.jpg",
+      "link": "https://overdrive-96.itch.io/overdrive-96",
+      "publicado": "2026-12-05T03:33:01+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://overdrive-96.itch.io"
+    },
+    {
+      "id": "itch.io-c542f74e8df442bd",
+      "titulo": "Ebb [Free] [Platformer]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzIyMzY5LnBuZw==/315x250%23c/6IGM%2Bp.png",
+      "link": "https://fishbowl-thief.itch.io/ebb",
+      "publicado": "2026-12-05T03:29:58+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://fishbowl-thief.itch.io"
+    },
     {
       "id": "itch.io-380644044ba32e42",
       "titulo": "Lendas: Origens — RPG Top-down [Free] [Adventure]",
@@ -170,6 +254,48 @@
       "fonte_url": "https://mahdianto.itch.io"
     },
     {
+      "id": "itch.io-d921863183dccb7f",
+      "titulo": "The Blood Deck Vol. I (SFW, FREE) [Free] [Other]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzIyMzc1LnBuZw==/315x250%23c/GWzWJ1.png",
+      "link": "https://flynn-egan.itch.io/the-blood-deck-vol-i-sfw-free",
+      "publicado": "2026-12-05T03:20:34+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://flynn-egan.itch.io"
+    },
+    {
+      "id": "itch.io-55829ab2e384969d",
+      "titulo": "Presents Please [Free] [Simulation] [Windows]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzIxODg1LnBuZw==/315x250%23c/UfG2w4.png",
+      "link": "https://ghosthostgame.itch.io/presents-please",
+      "publicado": "2026-12-05T03:20:15+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://ghosthostgame.itch.io"
+    },
+    {
+      "id": "itch.io-c329cab093b3a1c8",
+      "titulo": "Bullet Time [Free] [Shooter] [Windows]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzAxOTY3LnBuZw==/315x250%23c/CF%2Fk36.png",
+      "link": "https://bechera.itch.io/bullet-time",
+      "publicado": "2026-12-05T03:20:01+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://bechera.itch.io"
+    },
+    {
       "id": "itch.io-78b319399e6614a5",
       "titulo": "Ring Rush [Free] [Action]",
       "valor": "",
@@ -240,6 +366,20 @@
       "fonte_url": "https://rhetoric-brothers.itch.io"
     },
     {
+      "id": "itch.io-74a1e65a6ed8b006",
+      "titulo": "zombie-survival [Free] [Fighting] [Windows]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzIyNzI5LnBuZw==/315x250%23c/6IPhFf.png",
+      "link": "https://maxworld750-beep.itch.io/zombie-survival",
+      "publicado": "2026-12-05T03:07:07+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://maxworld750-beep.itch.io"
+    },
+    {
       "id": "itch.io-1b98dfa0642a5c4a",
       "titulo": "Top Commander [Free] [Strategy]",
       "valor": "",
@@ -266,6 +406,20 @@
       "fonte": "itch.io",
       "gratuito_permanente": true,
       "fonte_url": "https://huxyworkgmailcom.itch.io"
+    },
+    {
+      "id": "itch.io-cf6c4aaf63a0f76c",
+      "titulo": "SAKURA-KEN_Entan [Free] [Visual Novel]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzIyMDE3LmpwZw==/315x250%23c/AC%2BUFf.jpg",
+      "link": "https://sashimi-no-suke.itch.io/sakura-ken-entan",
+      "publicado": "2026-12-05T03:02:42+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://sashimi-no-suke.itch.io"
     },
     {
       "id": "itch.io-39c24b42d3065480",
@@ -308,6 +462,20 @@
       "fonte": "itch.io",
       "gratuito_permanente": true,
       "fonte_url": "https://miirys.itch.io"
+    },
+    {
+      "id": "itch.io-3bbadf8c5af25fb8",
+      "titulo": "GLINT [Free]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzIyNDQwLnBuZw==/315x250%23c/vKNukh.png",
+      "link": "https://booyaka101.itch.io/glint",
+      "publicado": "2026-12-05T01:35:38+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://booyaka101.itch.io"
     },
     {
       "id": "itch.io-738bca315510473e",
@@ -3629,7 +3797,7 @@
     },
     {
       "id": "itch.io-7c163a2cb4800fe7",
-      "titulo": "CarnivalWeather [Free] [Other]",
+      "titulo": "CarnivalWeather [Free] [Other] [Windows]",
       "valor": "",
       "plataformas": "PC, itch.io",
       "fim": "",
@@ -3752,6 +3920,20 @@
       "fonte": "itch.io",
       "gratuito_permanente": true,
       "fonte_url": "https://jrexpr.itch.io"
+    },
+    {
+      "id": "itch.io-a1220cec4c270ce2",
+      "titulo": "Dos Mundos [Free] [Platformer]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMjY5MDQzLnBuZw==/315x250%23c/kk3NiV.png",
+      "link": "https://laelael.itch.io/dos-mundos",
+      "publicado": "2026-12-04T05:20:48+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://laelael.itch.io"
     },
     {
       "id": "itch.io-dc17922b0910003c",
@@ -4263,6 +4445,20 @@
       "fonte_url": "https://williamcrafter.itch.io"
     },
     {
+      "id": "itch.io-b551dd97fcf7f2e4",
+      "titulo": "Moon Ferry [Free] [Simulation]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMTE5OTIwLmpwZw==/315x250%23c/51vELK.jpg",
+      "link": "https://kenryokulove.itch.io/moon-ferry",
+      "publicado": "2026-12-01T12:07:17+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://kenryokulove.itch.io"
+    },
+    {
       "id": "itch.io-7c38b28f637d73e7",
       "titulo": "Webula (DEMO) [Free] [Adventure]",
       "valor": "",
@@ -4705,6 +4901,20 @@
       "fonte": "itch.io",
       "gratuito_permanente": true,
       "fonte_url": "https://soma-games-siu.itch.io"
+    },
+    {
+      "id": "itch.io-19f43e19fd53789f",
+      "titulo": "NeedleGame Pre-Prototype [Free] [Survival]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMyMjA1ODIwLnBuZw==/315x250%23c/agpZ5H.png",
+      "link": "https://aborzoidev.itch.io/untitled-needle-preprototype",
+      "publicado": "2026-11-13T00:41:59+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://aborzoidev.itch.io"
     },
     {
       "id": "free-games-finders-716fa87b2f44fb6b",
