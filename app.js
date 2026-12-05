@@ -122,7 +122,7 @@
     page.hidden=false;
     if(changeUrl){const url=new URL(location.href);url.searchParams.set("jogo",offerId(o));history.pushState({game:offerId(o)},"",url);}window.scrollTo({top:0,behavior:"smooth"});
   }
-  function closeGameDetail(changeUrl=true){$("gameDetailPage").hidden=true;document.title="NotGames Kiko — Ofertas grátis";const descriptionMeta=document.querySelector('meta[name="description"]');if(descriptionMeta)descriptionMeta.content="Centralize jogos, DLCs e conteúdos temporariamente gratuitos.";document.querySelector(".catalog:not(.mobile-catalog):not(#gamingNews)").hidden=false;$("mobileRewardGrid").closest(".catalog").hidden=false;$("gamingNews").hidden=false;if(changeUrl){const url=new URL(location.href);url.searchParams.delete("jogo");history.pushState({},"",url);}}
+  function closeGameDetail(changeUrl=true){$("gameDetailPage").hidden=true;document.title="NotGames Kiko — Ofertas grátis";const descriptionMeta=document.querySelector('meta[name="description"]');if(descriptionMeta)descriptionMeta.content="Centralize jogos, DLCs e conteúdos temporariamente gratuitos.";document.querySelector(".catalog:not(.mobile-catalog)").hidden=false;$("mobileRewardGrid").closest(".catalog").hidden=false;if(changeUrl){const url=new URL(location.href);url.searchParams.delete("jogo");history.pushState({},"",url);}}
   function restoreGameFromUrl(){const id=new URL(location.href).searchParams.get("jogo");if(id){const offer=state.offers.find(o=>offerId(o)===id);if(offer)openGameDetail(offer,false);}}
   function makeCard(offer){
     const card=document.createElement("article"); card.className="offer-card";
