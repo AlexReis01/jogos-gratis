@@ -165,3 +165,22 @@
   .cover{height:170px}
   .section-heading h2{font-size:19px}
 }
+
+
+/* Galeria e informações ampliadas da página de detalhes */
+.game-detail-page #gameDetailContent{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:30px}
+.detail-gallery{min-width:0;position:sticky;top:18px}
+.detail-cover{display:block;width:100%;max-height:470px;aspect-ratio:16/10;object-fit:contain;object-position:center;border-radius:16px;border:1px solid var(--line);background:#090910}
+.detail-gallery-empty{min-height:180px;border:1px dashed var(--line);border-radius:16px;background:#11111b;display:grid;place-items:center}
+.detail-gallery-empty .detail-gallery-note{padding:20px;text-align:center}
+.detail-thumbnails{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.detail-thumbnail{padding:0;overflow:hidden;aspect-ratio:16/10;border:1px solid var(--line);border-radius:8px;background:#11111b;cursor:pointer;opacity:.72;transition:opacity .15s,border-color .15s}
+.detail-thumbnail.active,.detail-thumbnail:hover{opacity:1;border-color:#a78bfa}
+.detail-thumbnail img{width:100%;height:100%;display:block;object-fit:cover}
+.detail-gallery-note{margin:9px 0 0;color:var(--muted);font-size:10px;line-height:1.5}
+.detail-section-title,.detail-tags h2{font-size:14px;margin:16px 0 8px;color:#e8ddff}
+.detail-description{white-space:pre-line;overflow-wrap:anywhere}
+.detail-tags{margin:16px 0}
+.detail-tag-list{display:flex;flex-wrap:wrap;gap:7px}
+.detail-tag-list span{padding:6px 9px;border:1px solid #a78bfa45;border-radius:999px;background:#a78bfa12;color:#d9ccff;font-size:9px;line-height:1.2}
+@media(max-width:620px){.game-detail-page #gameDetailContent{grid-template-columns:minmax(0,1fr);gap:18px}.detail-gallery{position:static}.detail-cover{max-height:none;aspect-ratio:16/10}.detail-thumbnails{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.detail-body h1{font-size:26px}.detail-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-actions{align-items:stretch}.detail-actions .claim-button{width:100%;justify-content:center}.detail-section-title,.detail-tags h2{font-size:13px}}
