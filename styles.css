@@ -71,3 +71,14 @@
 @media(max-width:850px){.news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.extra-filter-row{gap:10px}.calendar-item{grid-template-columns:48px minmax(0,1fr);gap:10px}.calendar-item>.text-button{grid-column:2;justify-self:start}.calendar-date strong{font-size:20px}.news-grid{grid-template-columns:1fr}.game-detail-page #gameDetailContent{grid-template-columns:1fr}.detail-cover{max-height:260px}.detail-facts{gap:7px}.feature-section{padding-top:26px}}
 
 .news-cover{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:9px;margin:0 0 12px;background:#171725}.news-card{overflow:hidden}.news-card small{color:#77758f;font-size:9px;margin:0 0 12px}
+
+
+/* Paginação do catálogo: 20 ofertas por página */
+.offer-pagination{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;margin:22px 0 8px}
+.offer-pagination[hidden]{display:none}
+.page-button{min-width:36px;min-height:36px;padding:0 11px;border:1px solid var(--line);border-radius:9px;background:#11111b;color:#c7c3d8;font:10px 'DM Mono',monospace;cursor:pointer}
+.page-button:hover:not(:disabled){border-color:#a78bfa;color:var(--text);background:#a78bfa18}
+.page-button.active{border-color:#a78bfa80;background:#a78bfa25;color:#e4d9ff;font-weight:800}
+.page-button:disabled{opacity:.38;cursor:not-allowed}
+.page-ellipsis{padding:0 3px;color:var(--muted);font-size:12px}
+@media(max-width:420px){.offer-pagination{gap:5px}.page-button{min-width:32px;min-height:34px;padding:0 8px;font-size:9px}}
