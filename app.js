@@ -117,18 +117,12 @@
     const share=document.createElement("button");share.type="button";share.className="text-button";share.textContent="↗ Compartilhar";share.addEventListener("click",async()=>{const shareUrl=location.href;try{if(navigator.share){await navigator.share({title:title+" | NotGames Kiko",url:shareUrl});}else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(shareUrl);share.textContent="✓ Link copiado";}else{window.prompt("Copie o link deste jogo:",shareUrl);}}catch(error){if(error.name!=="AbortError")share.textContent="Não foi possível compartilhar";}});
     actions.append(link,save,share);body.append(eyebrow,heading,desc,facts,actions);root.replaceChildren(image,body);document.title=title+" | NotGames Kiko";
     const descriptionMeta=document.querySelector('meta[name="description"]');if(descriptionMeta)descriptionMeta.content=title+" — confira plataforma, gênero, detalhes e oferta grátis no NotGames Kiko.";
-    document.querySelector(".catalog:not(.mobile-catalog):not(#gamingNews)").hidden=true;
+    document.querySelector(".catalog:not(.mobile-catalog)").hidden=true;
     $("mobileRewardGrid").closest(".catalog").hidden=true;
-    $("gamingNews").hidden=true;page.hidden=false;
+    page.hidden=false;
     if(changeUrl){const url=new URL(location.href);url.searchParams.set("jogo",offerId(o));history.pushState({game:offerId(o)},"",url);}window.scrollTo({top:0,behavior:"smooth"});
   }
   function closeGameDetail(changeUrl=true){$("gameDetailPage").hidden=true;document.title="NotGames Kiko — Ofertas grátis";const descriptionMeta=document.querySelector('meta[name="description"]');if(descriptionMeta)descriptionMeta.content="Centralize jogos, DLCs e conteúdos temporariamente gratuitos.";document.querySelector(".catalog:not(.mobile-catalog):not(#gamingNews)").hidden=false;$("mobileRewardGrid").closest(".catalog").hidden=false;$("gamingNews").hidden=false;if(changeUrl){const url=new URL(location.href);url.searchParams.delete("jogo");history.pushState({},"",url);}}
-  function renderNews(rows){
-    const grid=$("newsGrid"),status=$("newsStatus");if(!grid||!status)return;grid.replaceChildren();const valid=(Array.isArray(rows)?rows:[]).filter(n=>n&&safeUrl(n.link)&&clean(n.titulo||n.title));
-    valid.slice(0,24).forEach(n=>{const card=document.createElement("article");card.className="news-card";const imageUrl=safeUrl(n.imagem||n.image);if(imageUrl){const image=document.createElement("img");image.className="news-cover";image.src=imageUrl;image.alt="";image.loading="lazy";image.decoding="async";image.addEventListener("error",()=>image.remove());card.append(image);}const source=document.createElement("span");source.className="news-source";source.textContent=n.fonte||"Notícias gamer";const title=document.createElement("h3");title.textContent=n.titulo||n.title;const summary=document.createElement("p");summary.textContent=n.resumo||n.summary||"Leia a notícia completa na fonte.";const published=Date.parse(n.publicado||n.published||"");if(!Number.isNaN(published)){const date=document.createElement("small");date.textContent=new Date(published).toLocaleDateString("pt-BR");card.append(date);}const link=document.createElement("a");link.href=safeUrl(n.link);link.target="_blank";link.rel="noopener noreferrer";link.className="claim-button";link.textContent="LER NOTÍCIA ↗";card.append(source,title,summary,link);grid.append(card);});
-    status.textContent=valid.length+" notícia(s)";if(!valid.length)grid.innerHTML="<div class=\"loading-card\"><p>As notícias ainda não foram carregadas. A atualização automática tentará novamente.</p></div>";
-  }
-  async function loadNews(){try{const response=await fetch("noticias.json?v="+Date.now(),{cache:"no-store"});if(!response.ok)throw new Error("HTTP "+response.status);const payload=await response.json();renderNews(payload.noticias||[]);}catch(_){$("newsStatus").textContent="Notícias indisponíveis";renderNews([]);}}
   function restoreGameFromUrl(){const id=new URL(location.href).searchParams.get("jogo");if(id){const offer=state.offers.find(o=>offerId(o)===id);if(offer)openGameDetail(offer,false);}}
   function makeCard(offer){
     const card=document.createElement("article"); card.className="offer-card";
@@ -421,5 +415,5 @@
     mobileCategory=button.dataset.mobileCategory;
     renderMobileRewards();
   });
-  loadOffers(); loadMobileRewards(); loadNews(); window.setInterval(loadOffers,5*60*1000); window.setInterval(loadMobileRewards,5*60*1000); window.setInterval(loadNews,30*60*1000);
+  loadOffers(); loadMobileRewards(); window.setInterval(loadOffers,5*60*1000); window.setInterval(loadMobileRewards,5*60*1000);
 })();
