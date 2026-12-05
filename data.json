@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-05T06:47:47+00:00",
+  "atualizado": "2026-12-05T06:48:48+00:00",
   "jogos": [
     {
       "id": "itch.io-93a3ad15390db5ff",
@@ -4809,7 +4809,7 @@
       "valor": "",
       "plataformas": "PC, Epic Games Store",
       "fim": "",
-      "imagem": "https://avatars.akamai.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
+      "imagem": "https://avatars.fastly.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
       "link": "https://steamcommunity.com/groups/freegamesfinders/announcements/detail/701034937717883680",
       "publicado": "2026-12-03T21:12:34+00:00",
       "tipo": "Game",
@@ -5123,7 +5123,7 @@
       "valor": "",
       "plataformas": "PC, GOG",
       "fim": "",
-      "imagem": "https://avatars.akamai.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
+      "imagem": "https://avatars.fastly.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
       "link": "https://steamcommunity.com/groups/freegamesfinders/announcements/detail/701034937717883216",
       "publicado": "2026-12-02T17:05:24+00:00",
       "tipo": "Game",
@@ -5443,7 +5443,7 @@
       "valor": "",
       "plataformas": "PC, Steam",
       "fim": "",
-      "imagem": "https://avatars.akamai.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
+      "imagem": "https://avatars.fastly.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
       "link": "https://steamcommunity.com/groups/freegamesfinders/announcements/detail/701034303005394617",
       "publicado": "2026-11-27T18:40:23+00:00",
       "tipo": "Game",
@@ -5485,7 +5485,7 @@
       "valor": "",
       "plataformas": "PC, GOG",
       "fim": "",
-      "imagem": "https://avatars.akamai.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
+      "imagem": "https://avatars.fastly.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
       "link": "https://steamcommunity.com/groups/freegamesfinders/announcements/detail/701034303005394585",
       "publicado": "2026-11-27T14:50:00+00:00",
       "tipo": "Game",
@@ -5538,7 +5538,7 @@
       "valor": "",
       "plataformas": "PC, Epic Games Store",
       "fim": "",
-      "imagem": "https://avatars.akamai.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
+      "imagem": "https://avatars.fastly.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
       "link": "https://steamcommunity.com/groups/freegamesfinders/announcements/detail/701034303005394289",
       "publicado": "2026-11-26T18:05:39+00:00",
       "tipo": "Game",
@@ -5692,7 +5692,7 @@
       "valor": "",
       "plataformas": "PC, Epic Games Store",
       "fim": "",
-      "imagem": "https://avatars.akamai.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
+      "imagem": "https://avatars.fastly.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
       "link": "https://steamcommunity.com/groups/freegamesfinders/announcements/detail/701033669261787709",
       "publicado": "2026-11-19T16:02:17+00:00",
       "tipo": "Game",
@@ -5748,7 +5748,7 @@
       "valor": "",
       "plataformas": "PC, Epic Games Store",
       "fim": "",
-      "imagem": "https://avatars.akamai.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
+      "imagem": "https://avatars.fastly.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
       "link": "https://steamcommunity.com/groups/freegamesfinders/announcements/detail/747195021920305449",
       "publicado": "2026-11-12T19:27:01+00:00",
       "tipo": "Game",
@@ -5789,7 +5789,7 @@
       "valor": "",
       "plataformas": "PC, Epic Games Store",
       "fim": "",
-      "imagem": "https://avatars.akamai.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
+      "imagem": "https://avatars.fastly.steamstatic.com/cebef01be773032093af3b4b453bb25ae85e0c93_full.jpg",
       "link": "https://steamcommunity.com/groups/freegamesfinders/announcements/detail/701032506792607913",
       "publicado": "2026-11-05T16:04:22+00:00",
       "tipo": "Game",
@@ -7100,6 +7100,36 @@
       "gratuito_permanente": true,
       "genero": "Adultos",
       "descricao": "Sword fight action dedicated to boss battles. Win the battle by dominating sword to sword clashes.",
+      "screenshots": [
+        {
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2551500/ss_acb5292e56c1dc9c518b0843ddcd78e017f1e1ef.1920x1080.jpg?t=1698971074"
+        },
+        {
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2551500/ss_b9f09b560cf9ef964c587881df93a00d363bf62c.1920x1080.jpg?t=1698971074"
+        },
+        {
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2551500/ss_0c33c22a4805555a102a76e9d18e0cbeb37fc623.1920x1080.jpg?t=1698971074"
+        },
+        {
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2551500/ss_62a4147dbabef6a58c7aa610ce07628a654881d9.1920x1080.jpg?t=1698971074"
+        },
+        {
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2551500/ss_f428278b6e58a8fed2e90fa1f212c8fff4ed6795.1920x1080.jpg?t=1698971074"
+        }
+      ],
+      "desenvolvedores": [
+        "Tonoji"
+      ],
+      "publicadoras": [
+        "Tonoji"
+      ],
+      "lancamento": "2/nov./2023",
+      "idiomas": "Japonês",
+      "categorias": [
+        "Um jogador",
+        "Compat. parcial com controle",
+        "Compartilhamento em família"
+      ],
       "tags": [
         "Adultos",
         "18+",
@@ -8229,6 +8259,44 @@
       "gratuito_permanente": true,
       "genero": "Adultos",
       "descricao": "Isekai Adventure Meets Burst-Action Strategy RPG",
+      "screenshots": [
+        {
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4247320/1703bfc227c176f7b8e4dcf4ac6f0987c4df0063/ss_1703bfc227c176f7b8e4dcf4ac6f0987c4df0063.1920x1080.jpg?t=1793079594"
+        },
+        {
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4247320/24c06b0ab8800cf42f909f4f82d27b8191ed4a00/ss_24c06b0ab8800cf42f909f4f82d27b8191ed4a00.1920x1080.jpg?t=1793079594"
+        },
+        {
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4247320/dd4ac31da35a4216eaecf1d62a28955bd9466223/ss_dd4ac31da35a4216eaecf1d62a28955bd9466223.1920x1080.jpg?t=1793079594"
+        },
+        {
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4247320/cbb71fd532b3c33e1161fc14c69a54cc4f2c9a01/ss_cbb71fd532b3c33e1161fc14c69a54cc4f2c9a01.1920x1080.jpg?t=1793079594"
+        },
+        {
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4247320/94a63f1771348286dbfb182ae00e6d65b461dc3a/ss_94a63f1771348286dbfb182ae00e6d65b461dc3a.1920x1080.jpg?t=1793079594"
+        }
+      ],
+      "desenvolvedores": [
+        "MAJOR9"
+      ],
+      "publicadoras": [
+        "MAJOR9"
+      ],
+      "lancamento": "26/ago./2026",
+      "idiomas": "Inglês * , Japonês * , Coreano * , Chinês simplificado, Chinês tradicional, Francês, Espanhol (América Latina)  * idiomas com suporte total de áudio",
+      "categorias": [
+        "Um jogador",
+        "Multijogador",
+        "JxJ",
+        "Compras em aplicativo",
+        "Conforto de câmera",
+        "Alternativas de cores",
+        "#category_contrast_controls",
+        "Opção apenas com mouse",
+        "Salvamento a qualquer momento",
+        "Som estéreo",
+        "Compartilhamento em família"
+      ],
       "tags": [
         "Adultos",
         "18+",
@@ -9042,6 +9110,51 @@
       "gratuito_permanente": true,
       "genero": "Adultos",
       "descricao": "Eat God, and you will have everything—the story of a human who devoured God.",
+      "screenshots": [
+        {
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3279780/3c78e681b05aac8932ad598c66b609e3528fc58b/ss_3c78e681b05aac8932ad598c66b609e3528fc58b.1920x1080.jpg?t=1790647223"
+        },
+        {
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3279780/ss_5559b81d3a49e53e54da159e8eae41ce3458f967.1920x1080.jpg?t=1790647223"
+        },
+        {
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3279780/ss_f154f595bf8f6f40be37fc641f25265609519580.1920x1080.jpg?t=1790647223"
+        },
+        {
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3279780/ss_3a97012858458c0d30c44d11b417f20c904ac404.1920x1080.jpg?t=1790647223"
+        },
+        {
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3279780/ab0f837fb3652a0a006dfa070407454373da824d/ss_ab0f837fb3652a0a006dfa070407454373da824d.1920x1080.jpg?t=1790647223"
+        },
+        {
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3279780/ss_7fa5ccf4a1be2abbc45062e0574ea5c16ba6905c.1920x1080.jpg?t=1790647223"
+        },
+        {
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3279780/ss_2bafe9da923f9b23444625e5b0701b7ced24e02a.1920x1080.jpg?t=1790647223"
+        },
+        {
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3279780/ss_16ce09e674cdb6fb0575dc1b4ddf9950c920ae3b.1920x1080.jpg?t=1790647223"
+        },
+        {
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3279780/ss_822c23aab57bd0d124023421b551041e857fcafb.1920x1080.jpg?t=1790647223"
+        }
+      ],
+      "desenvolvedores": [
+        "Gentlemaniac"
+      ],
+      "publicadoras": [
+        "Gentlemaniac"
+      ],
+      "lancamento": "24/ago./2025",
+      "idiomas": "Inglês, Coreano * , Chinês simplificado, Chinês tradicional, Japonês * , Espanhol (América Latina), Francês, Alemão  * idiomas com suporte total de áudio",
+      "categorias": [
+        "Um jogador",
+        "Compras em aplicativo",
+        "Controles de volume independentes",
+        "Jogável sem precisar de reação rápida",
+        "Salvamento a qualquer momento",
+        "Compartilhamento em família"
+      ],
       "tags": [
         "Adultos",
         "18+",
@@ -9915,6 +10028,42 @@
       "gratuito_permanente": true,
       "genero": "Adultos",
       "descricao": "100 peitos de todos os tipos e tamanhos estão esperando para serem encontrados nas ensolaradas praias de Venice Beach em Los Angeles!",
+      "screenshots": [
+        {
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3196830/ss_f3d35d01ea5d71f52a7b2a604b6270a48e44db22.1920x1080.jpg?t=1750317536"
+        },
+        {
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3196830/ss_43dc6f1a02712040d226ca66e4d39790e1158649.1920x1080.jpg?t=1750317536"
+        },
+        {
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3196830/ss_1fb03df9fb9eeefe2f35fa1f946414818b48bb03.1920x1080.jpg?t=1750317536"
+        },
+        {
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3196830/ss_0e5fd7d2b0dbef7b82552ec81166ce802e4275d9.1920x1080.jpg?t=1750317536"
+        },
+        {
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3196830/ss_432e6d167ad1fabc2159a1c14363a9ac64cd0de3.1920x1080.jpg?t=1750317536"
+        }
+      ],
+      "desenvolvedores": [
+        "100 Boobs"
+      ],
+      "publicadoras": [
+        "100 Boobs"
+      ],
+      "lancamento": "27/mar./2025",
+      "idiomas": "Inglês, Francês, Italiano, Alemão, Espanhol (Espanha), Árabe, Búlgaro, Tcheco, Dinamarquês, Holandês, Finlandês, Grego, Húngaro, Indonésio, Japonês, Coreano, Norueguês, Polonês, Português (Brasil), Português (Portugal), Romeno, Chinês simplificado, Espanhol (América Latina), Sueco, Tailandês, Chinês",
+      "categorias": [
+        "Um jogador",
+        "Conquistas Steam",
+        "Controles de volume independentes",
+        "Opção apenas com mouse",
+        "Jogável sem precisar de reação rápida",
+        "Salvamento a qualquer momento",
+        "Opção apenas com toque",
+        "Nuvem Steam",
+        "Compartilhamento em família"
+      ],
       "tags": [
         "Adultos",
         "18+",
@@ -9936,6 +10085,42 @@
       "gratuito_permanente": true,
       "genero": "Adultos",
       "descricao": "BOOBS is a uniquely soothing and interactive experience, letting you relax and unwind by engaging with realistic boob physics, calming visuals, and immersive gameplay designed to bring peace and comfort.",
+      "screenshots": [
+        {
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3442220/54a635772721469817922574b449bc0e4541e956/ss_54a635772721469817922574b449bc0e4541e956.1920x1080.jpg?t=1786557433"
+        },
+        {
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3442220/8e1c277c3265a873faee3ca74121cbde84198626/ss_8e1c277c3265a873faee3ca74121cbde84198626.1920x1080.jpg?t=1786557433"
+        },
+        {
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3442220/178b09226c2208d2448ef38b2656eda2f3d1d8e9/ss_178b09226c2208d2448ef38b2656eda2f3d1d8e9.1920x1080.jpg?t=1786557433"
+        },
+        {
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3442220/42f11e5751447de14843984517b73e7ef3e8ed3f/ss_42f11e5751447de14843984517b73e7ef3e8ed3f.1920x1080.jpg?t=1786557433"
+        },
+        {
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3442220/cde353384c4034cbeb01a2e80288cdca143cc504/ss_cde353384c4034cbeb01a2e80288cdca143cc504.1920x1080.jpg?t=1786557433"
+        }
+      ],
+      "desenvolvedores": [
+        "Vulva Interactive"
+      ],
+      "publicadoras": [
+        "Vulva Interactive"
+      ],
+      "lancamento": "27/jun./2025",
+      "idiomas": "Inglês",
+      "categorias": [
+        "Um jogador",
+        "Conquistas Steam",
+        "Compat. total com controle",
+        "Compat. c/ DUALSHOCK 4",
+        "Compat. c/ DUALSHOCK 4",
+        "Compat. c/ DualSense",
+        "Compat. c/ DualSense",
+        "Nuvem Steam",
+        "Compartilhamento em família"
+      ],
       "tags": [
         "Adultos",
         "18+",
@@ -10097,6 +10282,58 @@
       "gratuito_permanente": true,
       "genero": "Adultos",
       "descricao": "Dê um tapa. Vire. Dê um tapa de novo. Esta incrível simulação da bunda humana vai te deixar tonto com todo aquele salto. É um clicker automático, mas em vez de clicar, dá um tapa. Muito melhor na minha opinião.",
+      "screenshots": [
+        {
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3231090/5b218c3c76a196463fc7985a6e03d20392bf0867/ss_5b218c3c76a196463fc7985a6e03d20392bf0867.1920x1080.jpg?t=1785012264"
+        },
+        {
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3231090/4d4e35b5fe05de2782d9bfdacf1f7204ab5fb36b/ss_4d4e35b5fe05de2782d9bfdacf1f7204ab5fb36b.1920x1080.jpg?t=1785012264"
+        },
+        {
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3231090/50e4e2b08a11d64bfcedd67192e705658892a822/ss_50e4e2b08a11d64bfcedd67192e705658892a822.1920x1080.jpg?t=1785012264"
+        },
+        {
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3231090/1e99f7c9e521e27e936353d7f42cc7f2047f2333/ss_1e99f7c9e521e27e936353d7f42cc7f2047f2333.1920x1080.jpg?t=1785012264"
+        },
+        {
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3231090/102f9a353a02c505137885848500658b54640907/ss_102f9a353a02c505137885848500658b54640907.1920x1080.jpg?t=1785012264"
+        },
+        {
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3231090/dabb230fae7e235c221731b385e9cc19eb9a45ea/ss_dabb230fae7e235c221731b385e9cc19eb9a45ea.1920x1080.jpg?t=1785012264"
+        },
+        {
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3231090/1d0e9893449ecb6ed99e6b02ec7759abcb33b607/ss_1d0e9893449ecb6ed99e6b02ec7759abcb33b607.1920x1080.jpg?t=1785012264"
+        },
+        {
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3231090/d984ac6ec5922b62fcf583acd501174113aff7f1/ss_d984ac6ec5922b62fcf583acd501174113aff7f1.1920x1080.jpg?t=1785012264"
+        },
+        {
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3231090/ed2ff95c15bbd9ff2c9e2a695972ac4d1ab72a60/ss_ed2ff95c15bbd9ff2c9e2a695972ac4d1ab72a60.1920x1080.jpg?t=1785012264"
+        },
+        {
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3231090/2b552948b91c556b0e17b1aa67183d69e37fd0a5/ss_2b552948b91c556b0e17b1aa67183d69e37fd0a5.1920x1080.jpg?t=1785012264"
+        },
+        {
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3231090/27ff0da86409c1dfb534da0e71cc1b27a34dd896/ss_27ff0da86409c1dfb534da0e71cc1b27a34dd896.1920x1080.jpg?t=1785012264"
+        }
+      ],
+      "desenvolvedores": [
+        "AmarilloArts"
+      ],
+      "publicadoras": [
+        "AmarilloArts"
+      ],
+      "lancamento": "4/out./2024",
+      "idiomas": "Inglês",
+      "categorias": [
+        "Um jogador",
+        "Conquistas Steam",
+        "Compat. total com controle",
+        "Compat. c/ API da Entrada Steam",
+        "Nuvem Steam",
+        "Classificações Steam",
+        "Compartilhamento em família"
+      ],
       "tags": [
         "Adultos",
         "18+",
