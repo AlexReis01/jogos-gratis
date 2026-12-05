@@ -1,0 +1,31 @@
+name: Agendador NotGames Kiko
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: notgames-kiko-agendador
+  cancel-in-progress: false
+
+jobs:
+  disparar-atualizacao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Acionar atualização do catálogo na branch NotGames Kiko
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.actions.createWorkflowDispatch({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              workflow_id: "jogos-gratis.yml",
+              ref: "notgames-kiko"
+            });
+            core.info("Atualização do NotGames Kiko solicitada para a branch notgames-kiko.");
