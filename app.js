@@ -312,7 +312,14 @@
   });
   $("genreFilters").addEventListener("click",e=>{
     const button=e.target.closest("button[data-genre]"); if(!button)return;
-    state.genre=button.dataset.genre; populateGenres(); render();
+    const previousGenre=state.genre;
+    state.genre=button.dataset.genre;
+    // Os jogos adultos atuais são gratuitos permanentemente; leve o usuário
+    // à seção correta para que o filtro não pareça estar vazio.
+    if(state.genre==="Adultos") state.offerKind="permanent";
+    else if(previousGenre==="Adultos" && state.offerKind==="permanent") state.offerKind="all";
+    document.querySelectorAll("#offerKindFilters .filter-chip").forEach(item=>item.classList.toggle("active",item.dataset.kind===state.offerKind));
+    populateGenres(); render();
     $("genrePanel").hidden=true; $("genreTrigger").setAttribute("aria-expanded","false");
   });
   $("genrePicker").addEventListener("click",e=>e.stopPropagation());
