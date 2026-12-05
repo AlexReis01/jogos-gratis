@@ -395,6 +395,19 @@ def parse_steam_adult_appdetails(appid: str, payload: dict) -> dict | None:
         "genero": "Adultos",
         "descricao": (data.get("short_description") or
                       "Jogo gratuito com classificação sexual para adultos confirmada pela Steam.")[:500],
+        "screenshots": [
+            {"url": shot.get("path_full")}
+            for shot in (data.get("screenshots") or [])
+            if isinstance(shot, dict) and str(shot.get("path_full", "")).startswith("https://")
+        ][:12],
+        "desenvolvedores": data.get("developers") or [],
+        "publicadoras": data.get("publishers") or [],
+        "lancamento": (data.get("release_date") or {}).get("date", ""),
+        "idiomas": re.sub(r"<[^>]+>", " ", data.get("supported_languages") or "").strip()[:300],
+        "categorias": [
+            item.get("description", "") for item in (data.get("categories") or [])
+            if isinstance(item, dict) and item.get("description")
+        ][:12],
         "tags": ["Adultos", "18+", "Steam"],
         "fonte_url": f"https://store.steampowered.com/app/{appid}/",
     }
