@@ -77,10 +77,7 @@
     platformCatalog=[...new Set(state.offers.flatMap(platformList))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
     if(state.platforms===null) state.platforms=new Set(platformCatalog);
     else {
-      const previousSelection=[...state.platforms];
-      state.platforms=new Set(previousSelection.filter(name=>platformCatalog.includes(name)));
-      // Se as plataformas salvas ficaram incompatíveis com o catálogo atual, restaura a visualização completa.
-      if(previousSelection.length>0 && state.platforms.size===0) state.platforms=new Set(platformCatalog);
+      state.platforms=new Set([...state.platforms].filter(name=>platformCatalog.includes(name)));
       // Migra usuários antigos: seleciona plataformas dos jogos permanentemente grátis
       // para que os novos itens do itch.io não fiquem escondidos por filtros salvos.
       const newlyAvailable=previousCatalog===null
