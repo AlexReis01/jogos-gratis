@@ -197,7 +197,6 @@
       if(state.genre!=="all" && !offerGenres(o).includes(state.genre)) return false;
       if(["game","loot","beta"].includes(state.type) && normalizedType(o)!==state.type) return false;
       if(state.offerKind==="permanent" && !isPermanentFree(o)) return false;
-      if(state.offerKind!=="permanent" && state.type!=="saved" && state.genre!=="Adultos" && isPermanentFree(o)) return false;
       if(state.offerKind==="ending" && !isEndingSoon(o)) return false;
       if(state.extraFilters && state.extraFilters.multiplayer && !hasFeature(o,"multiplayer")) return false;
       if(state.extraFilters && state.extraFilters.coop && !hasFeature(o,"coop")) return false;
