@@ -87,7 +87,7 @@ jobs:
           local_path.write_text(json.dumps(merged, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           PY
 
-            git add data.json vistos.json noticias.json
+            git add data.json vistos.json
             if git diff --cached --quiet; then
               echo "Nenhuma mudança após sincronizar o estado remoto."
               exit 0
