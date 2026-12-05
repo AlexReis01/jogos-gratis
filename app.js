@@ -104,19 +104,38 @@
   function ageRating(o){const raw=clean(o.classificacao||o.classificacao_etaria||o.age_rating||o.idade);const match=raw.match(/(18|16|14|12|10|7|6|3)\s*\+?/);if(match)return Number(match[1]);return offerGenres(o).includes("Adultos")||/\b(nsfw|adults only|18\s*\+)\b/i.test(offerText(o))?18:null;}
   function openGameDetail(o,changeUrl=true){
     const page=$("gameDetailPage"),root=$("gameDetailContent"),title=clean(o.titulo||o.title||"Jogo");
-    const image=document.createElement("img");image.className="detail-cover";image.alt="Capa de "+title;image.src=safeUrl(o.imagem||o.image);if(!image.src)image.hidden=true;
+    const gallery=document.createElement("div");gallery.className="detail-gallery";
+    const imageValues=[o.imagem||o.image,...(Array.isArray(o.screenshots)?o.screenshots:[]),...(Array.isArray(o.imagens)?o.imagens:[]),...(Array.isArray(o.images)?o.images:[]),...(Array.isArray(o.galeria)?o.galeria:[])];
+    const galleryImages=[...new Set(imageValues.map(item=>safeUrl(typeof item==="string"?item:(item?.url||item?.src||item?.path_full||item?.path_thumbnail))).filter(Boolean))];
+    const hero=document.createElement("img");hero.className="detail-cover";hero.alt="Imagem de "+title;hero.loading="eager";hero.decoding="async";
+    if(galleryImages.length){hero.src=galleryImages[0];}else{hero.hidden=true;gallery.classList.add("detail-gallery-empty");}
+    gallery.append(hero);
+    if(galleryImages.length>1){
+      const thumbs=document.createElement("div");thumbs.className="detail-thumbnails";thumbs.setAttribute("aria-label","Imagens do jogo");
+      galleryImages.forEach((src,index)=>{const button=document.createElement("button");button.type="button";button.className="detail-thumbnail"+(index===0?" active":"");button.setAttribute("aria-label","Mostrar imagem "+(index+1));const thumb=document.createElement("img");thumb.src=src;thumb.alt="";thumb.loading="lazy";thumb.decoding="async";button.append(thumb);button.addEventListener("click",()=>{hero.src=src;thumbs.querySelectorAll(".detail-thumbnail").forEach(item=>item.classList.remove("active"));button.classList.add("active");});thumbs.append(button);});
+      gallery.append(thumbs);
+    }else{
+      const note=document.createElement("p");note.className="detail-gallery-note";note.textContent=galleryImages.length?"A fonte disponibilizou apenas a imagem de capa.":"A fonte ainda não disponibilizou imagens para este jogo.";gallery.append(note);
+    }
     const body=document.createElement("div");body.className="detail-body";
     const eyebrow=document.createElement("p");eyebrow.className="eyebrow";eyebrow.textContent=(o.fonte||"Oferta")+" · "+(isPermanentFree(o)?"GRÁTIS PERMANENTEMENTE":"OFERTA GRÁTIS");
     const heading=document.createElement("h1");heading.textContent=title;
-    const desc=document.createElement("p");desc.className="detail-description";desc.textContent=clean(o.descricao||o.description||"A fonte não forneceu uma descrição. Consulte a página oficial para mais informações.");
+    const desc=document.createElement("p");desc.className="detail-description";desc.textContent=clean(o.descricao||o.description||o.short_description||o.resumo||"A fonte não forneceu uma descrição detalhada. Consulte a página oficial para conhecer a história e a jogabilidade.");
     const facts=document.createElement("dl");facts.className="detail-facts";
-    const rows=[["Plataforma",platformList(o).join(", ")||"Não informada"],["Gênero",offerGenres(o).join(", ")||"Não informado"],["Classificação",ageRating(o)?ageRating(o)+"+":"Não informada"],["Preço original",clean(o.valor||o.original_price)||"Não informado"],["Encerra",expiry(o)?expiry(o).toLocaleString("pt-BR"):"Sem prazo informado"],["Fonte",clean(o.fonte)||"Não informada"],["Publicado",clean(o.publicado)||"Não informado"],["Modo",hasFeature(o,"multiplayer")?(hasFeature(o,"coop")?"Multiplayer / cooperativo":"Multiplayer"):"Não identificado"]];
-    rows.forEach(([label,value])=>{const box=document.createElement("div"),dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=label;dd.textContent=value;box.append(dt,dd);facts.append(box);});
+    const formatValue=value=>Array.isArray(value)?value.filter(Boolean).join(", "):clean(value);
+    const rows=[["Plataforma",platformList(o).join(", ")||"Não informada"],["Gênero",formatValue(o.genero||o.genre||o.generos)||offerGenres(o).join(", ")||"Não informado"],["Classificação",ageRating(o)?ageRating(o)+"+":"Não informada"],["Desenvolvedora",formatValue(o.desenvolvedores||o.developers)||""],["Publicadora",formatValue(o.publicadoras||o.publishers)||""],["Lançamento",formatValue(o.lancamento||o.release_date)||""],["Idiomas",formatValue(o.idiomas||o.languages)||""],["Preço original",clean(o.valor||o.original_price)||"Não informado"],["Encerra",expiry(o)?expiry(o).toLocaleString("pt-BR"):"Sem prazo informado"],["Modo",hasFeature(o,"multiplayer")?(hasFeature(o,"coop")?"Multiplayer / cooperativo":"Multiplayer"):hasFeature(o,"coop")?"Cooperativo":"Não informado"],["Fonte",clean(o.fonte)||"Não informada"]];
+    rows.filter(([,value])=>value).forEach(([label,value])=>{const box=document.createElement("div"),dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=label;dd.textContent=value;box.append(dt,dd);facts.append(box);});
+    const tags=[...(Array.isArray(o.tags)?o.tags:[]),...(Array.isArray(o.categorias)?o.categorias.map(item=>typeof item==="string"?item:item?.description):[])].map(clean).filter(Boolean);
+    let tagSection=null;
+    if(tags.length){tagSection=document.createElement("div");tagSection.className="detail-tags";const tagTitle=document.createElement("h2");tagTitle.textContent="Categorias e recursos";const tagList=document.createElement("div");tagList.className="detail-tag-list";[...new Set(tags)].slice(0,14).forEach(value=>{const chip=document.createElement("span");chip.textContent=value;tagList.append(chip);});tagSection.append(tagTitle,tagList);}
     const actions=document.createElement("div");actions.className="detail-actions";const link=document.createElement("a");link.className="claim-button";link.href=safeUrl(o.link)||"#";link.target="_blank";link.rel="noopener noreferrer";link.textContent="ABRIR OFERTA OFICIAL ↗";
     const save=document.createElement("button");save.type="button";save.className="text-button";save.textContent=state.saved.has(offerId(o))?"♥ Salvo":"♡ Salvar";save.addEventListener("click",()=>{toggleSaved(o);save.textContent=state.saved.has(offerId(o))?"♥ Salvo":"♡ Salvar";});
     const share=document.createElement("button");share.type="button";share.className="text-button";share.textContent="↗ Compartilhar";share.addEventListener("click",async()=>{const shareUrl=location.href;try{if(navigator.share){await navigator.share({title:title+" | NotGames Kiko",url:shareUrl});}else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(shareUrl);share.textContent="✓ Link copiado";}else{window.prompt("Copie o link deste jogo:",shareUrl);}}catch(error){if(error.name!=="AbortError")share.textContent="Não foi possível compartilhar";}});
-    actions.append(link,save,share);body.append(eyebrow,heading,desc,facts,actions);root.replaceChildren(image,body);document.title=title+" | NotGames Kiko";
-    const descriptionMeta=document.querySelector('meta[name="description"]');if(descriptionMeta)descriptionMeta.content=title+" — confira plataforma, gênero, detalhes e oferta grátis no NotGames Kiko.";
+    actions.append(link,save,share);
+    const aboutTitle=document.createElement("h2");aboutTitle.className="detail-section-title";aboutTitle.textContent="Sobre o jogo";
+    body.append(eyebrow,heading,aboutTitle,desc,facts);if(tagSection)body.append(tagSection);body.append(actions);
+    root.replaceChildren(gallery,body);document.title=title+" | NotGames Kiko";
+    const descriptionMeta=document.querySelector('meta[name="description"]');if(descriptionMeta)descriptionMeta.content=title+" — confira imagens, informações e oferta grátis no NotGames Kiko.";
     document.querySelector(".catalog:not(.mobile-catalog)").hidden=true;
     $("mobileRewardGrid").closest(".catalog").hidden=true;
     page.hidden=false;
