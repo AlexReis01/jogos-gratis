@@ -1,6 +1,34 @@
 {
-  "atualizado": "2026-12-05T06:42:27+00:00",
+  "atualizado": "2026-12-05T06:45:32+00:00",
   "jogos": [
+    {
+      "id": "itch.io-93a3ad15390db5ff",
+      "titulo": "Stranded [Free] [Survival] [Windows]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzI4MzM5LnBuZw==/315x250%23c/S%2BPMtK.png",
+      "link": "https://frenziedd3x.itch.io/stranded",
+      "publicado": "2026-12-05T06:35:05+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://frenziedd3x.itch.io"
+    },
+    {
+      "id": "itch.io-ae5c98494d1bfc8f",
+      "titulo": "Flappy Birb [Free]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzI4MTQ4LnBuZw==/315x250%23c/%2BEPxKj.png",
+      "link": "https://siddhantsandhir.itch.io/flappy-birb",
+      "publicado": "2026-12-05T06:30:27+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://siddhantsandhir.itch.io"
+    },
     {
       "id": "itch.io-285ae9184c8198cf",
       "titulo": "屁力弹射 [Free] [Platformer]",
@@ -14,6 +42,20 @@
       "fonte": "itch.io",
       "gratuito_permanente": true,
       "fonte_url": "https://bingtangxueli040922-cpu.itch.io"
+    },
+    {
+      "id": "itch.io-dc459bd5d5b0f4e4",
+      "titulo": "RedSix [Free] [Strategy]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzI4Mzk5LnBuZw==/315x250%23c/JP5CeU.png",
+      "link": "https://barnisz.itch.io/redsix",
+      "publicado": "2026-12-05T06:23:51+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://barnisz.itch.io"
     },
     {
       "id": "itch.io-99413b73ef648abb",
@@ -240,6 +282,20 @@
       "fonte_url": "https://soyeuceda.itch.io"
     },
     {
+      "id": "itch.io-c157e1ce1ad8c5d7",
+      "titulo": "Call lumamart [Free] [Windows]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzI3MTYzLnBuZw==/315x250%23c/RLdQCz.png",
+      "link": "https://instantpopsicletrap.itch.io/call-lumamart",
+      "publicado": "2026-12-05T05:58:48+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://instantpopsicletrap.itch.io"
+    },
+    {
       "id": "itch.io-e85d5a03e8b4db23",
       "titulo": "Desktop Cat Buddy [Free] [Windows]",
       "valor": "",
@@ -252,6 +308,34 @@
       "fonte": "itch.io",
       "gratuito_permanente": true,
       "fonte_url": "https://akhdarstudio.itch.io"
+    },
+    {
+      "id": "itch.io-1ff9b4e5a36639f4",
+      "titulo": "Ninja Run [Free]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzI4MTY5LnBuZw==/315x250%23c/Wp0%2B56.png",
+      "link": "https://ranjitku73.itch.io/ninja-run",
+      "publicado": "2026-12-05T05:56:44+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://ranjitku73.itch.io"
+    },
+    {
+      "id": "itch.io-090460d94a0ab455",
+      "titulo": "Lost Art [Free] [Puzzle]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzI3MDgzLnBuZw==/315x250%23c/gxzIks.png",
+      "link": "https://jackalope-studios.itch.io/lost-art",
+      "publicado": "2026-12-05T05:52:39+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://jackalope-studios.itch.io"
     },
     {
       "id": "itch.io-dec53545ca9fe947",
@@ -296,12 +380,26 @@
       "fonte_url": "https://pitz72.itch.io"
     },
     {
+      "id": "itch.io-6c35af925709879c",
+      "titulo": "Errandale [Free] [Adventure]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzI3OTQ4LmpwZw==/315x250%23c/jZN1MH.jpg",
+      "link": "https://ascentery.itch.io/errandale",
+      "publicado": "2026-12-05T05:37:31+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://ascentery.itch.io"
+    },
+    {
       "id": "itch.io-f19b9b1cd5c05ac1",
       "titulo": "CHOTTO BITのAIクイズ アルトマン編 [Free]",
       "valor": "",
       "plataformas": "PC, itch.io",
       "fim": "",
-      "imagem": "https://img.itch.zone/aW1nLzMzMzI4MjkyLnBuZw==/315x250%23c/R%2BakEp.png",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzI4NjIwLnBuZw==/315x250%23c/9zC2L0.png",
       "link": "https://chotto-bit.itch.io/chotto-bitai-altman",
       "publicado": "2026-12-05T05:32:41+00:00",
       "tipo": "Game",
@@ -329,7 +427,7 @@
       "valor": "",
       "plataformas": "PC, itch.io",
       "fim": "",
-      "imagem": "https://img.itch.zone/aW1nLzMzMzI4Mjg0LnBuZw==/315x250%23c/ZRRwI2.png",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzI4NjExLnBuZw==/315x250%23c/LTD4R%2B.png",
       "link": "https://chotto-bit.itch.io/chotto-bitai-alphago",
       "publicado": "2026-12-05T05:31:01+00:00",
       "tipo": "Game",
@@ -352,6 +450,20 @@
       "fonte_url": "https://daskeladden76.itch.io"
     },
     {
+      "id": "itch.io-48e62490895ee075",
+      "titulo": "Operation Last Stand [Free] [Action]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzI2OTkwLnBuZw==/315x250%23c/ZaZh3v.png",
+      "link": "https://qiwara.itch.io/operation-last-stand",
+      "publicado": "2026-12-05T05:11:01+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://qiwara.itch.io"
+    },
+    {
       "id": "itch.io-26fb9e8c67f7addd",
       "titulo": "CHROMA DASH1.0 [Free] [Sports] [Windows]",
       "valor": "",
@@ -364,6 +476,20 @@
       "fonte": "itch.io",
       "gratuito_permanente": true,
       "fonte_url": "https://xqy20150908.itch.io"
+    },
+    {
+      "id": "itch.io-242aab0621143a99",
+      "titulo": "Lights & Labels (free demo) [Free] [Puzzle]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzI0NjMxLnBuZw==/315x250%23c/6HliHN.png",
+      "link": "https://pixelbagel.itch.io/lights-and-labels-demo",
+      "publicado": "2026-12-05T04:35:19+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://pixelbagel.itch.io"
     },
     {
       "id": "itch.io-5ba35389340a2765",
@@ -1008,6 +1134,20 @@
       "fonte": "itch.io",
       "gratuito_permanente": true,
       "fonte_url": "https://booyaka101.itch.io"
+    },
+    {
+      "id": "itch.io-3be626191babf944",
+      "titulo": "HandTube [Free]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzI4NTcwLmpwZw==/315x250%23c/O0yseB.jpg",
+      "link": "https://handinabag.itch.io/handtube",
+      "publicado": "2026-12-05T01:29:28+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://handinabag.itch.io"
     },
     {
       "id": "itch.io-738bca315510473e",
@@ -5020,6 +5160,20 @@
       "fonte_url": "https://irmos.itch.io"
     },
     {
+      "id": "itch.io-ade46615a636d291",
+      "titulo": "New Atlantis [Free] [Action]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMjQ4NDQzLnBuZw==/315x250%23c/3Oo3X6.png",
+      "link": "https://yugo94.itch.io/new-atlantis",
+      "publicado": "2026-12-02T07:39:47+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://yugo94.itch.io"
+    },
+    {
       "id": "3866",
       "titulo": "Overclocked: A History of Violence (GOG) Giveaway",
       "valor": "$14.99",
@@ -5185,6 +5339,20 @@
       "fonte": "itch.io",
       "gratuito_permanente": true,
       "fonte_url": "https://combatfreaks.itch.io"
+    },
+    {
+      "id": "itch.io-4c2fe2ab5f495861",
+      "titulo": "Dead Plate: Table for One [Free] [Role Playing] [Windows] [macOS]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMDAxMjA2LnBuZw==/315x250%23c/djAbdE.png",
+      "link": "https://graveyard-team.itch.io/dead-plate-table-for-one",
+      "publicado": "2026-11-29T09:35:34+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://graveyard-team.itch.io"
     },
     {
       "id": "itch.io-792c90916b82b424",
