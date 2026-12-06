@@ -1,5 +1,5 @@
 /* NotGames Kiko — cache da interface; ofertas sempre tentam vir da rede. */
-const CACHE_NAME = "notgames-kiko-shell-v29";
+const CACHE_NAME = "notgames-kiko-shell-v30";
 const APP_FILES = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.webmanifest", "./icone.png"];
 
 self.addEventListener("install", event => {
@@ -14,6 +14,17 @@ self.addEventListener("fetch", event => {
   const url = new URL(request.url);
   if (url.pathname.endsWith("/data.json")) {
     event.respondWith(fetch(request, { cache: "no-store" }));
+    return;
+  }
+  // Sempre busca a versão atual dos scripts e estilos; usa cache apenas sem rede.
+  if (request.destination === "script" || request.destination === "style") {
+    event.respondWith(fetch(request, { cache: "no-store" }).then(response => {
+      if (response.ok && response.type === "basic") {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+      }
+      return response;
+    }).catch(() => caches.match(request)));
     return;
   }
   if (request.mode === "navigate") {
