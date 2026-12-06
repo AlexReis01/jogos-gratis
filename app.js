@@ -2,7 +2,7 @@
   "use strict";
   const DATA_URL = "data.json";
   const $ = (id) => document.getElementById(id);
-  const state = { offers: [], currentPage: 1, pageSize: 20, pageSignature: "", gridColumns: readGridColumns(), type: "all", genre: "all", offerKind: "all", platforms: readPlatformSelection(), query: "", saved: new Set(readSaved()), extraFilters: { multiplayer: false, coop: false, online: false, age: "all" } };
+  const state = { offers: [], currentPage: 1, pageSize: 20, pageSignature: "", gridColumns: readGridColumns(), type: "all", genre: "all", offerKind: "temporary", platforms: readPlatformSelection(), query: "", saved: new Set(readSaved()), extraFilters: { multiplayer: false, coop: false, online: false, age: "all" } };
   function readSaved(){ try { return JSON.parse(localStorage.getItem("notgames-kiko-saved") || "[]"); } catch (_) { return []; } }
   function readGridColumns(){ try { const value=Number(localStorage.getItem("notgames-kiko-grid-columns")); return Number.isInteger(value)&&value>=1&&value<=4?value:(window.matchMedia("(max-width: 620px)").matches?1:3); } catch (_) { return window.matchMedia("(max-width: 620px)").matches?1:3; } }
   function setGridColumns(value){ const columns=Number(value); if(!Number.isInteger(columns)||columns<1||columns>4)return; state.gridColumns=columns; try{localStorage.setItem("notgames-kiko-grid-columns",String(columns));}catch(_){} renderGridLayout(); }
@@ -196,9 +196,9 @@
       if(state.type==="saved" && !state.saved.has(offerId(o))) return false;
       if(state.genre!=="all" && !offerGenres(o).includes(state.genre)) return false;
       if(["game","loot","beta"].includes(state.type) && normalizedType(o)!==state.type) return false;
-      if(state.offerKind!=="permanent" && isPermanentFree(o)) return false;
+      if(state.offerKind==="temporary" && isPermanentFree(o)) return false;
       if(state.offerKind==="permanent" && !isPermanentFree(o)) return false;
-      if(state.offerKind==="ending" && !isEndingSoon(o)) return false;
+      if(state.offerKind==="ending" && (isPermanentFree(o) || !isEndingSoon(o))) return false;
       if(state.extraFilters && state.extraFilters.multiplayer && !hasFeature(o,"multiplayer")) return false;
       if(state.extraFilters && state.extraFilters.coop && !hasFeature(o,"coop")) return false;
       if(state.extraFilters && state.extraFilters.online && !hasFeature(o,"online")) return false;
@@ -317,7 +317,7 @@
     // Os jogos adultos atuais são gratuitos permanentemente; leve o usuário
     // à seção correta para que o filtro não pareça estar vazio.
     if(state.genre==="Adultos") state.offerKind="permanent";
-    else if(previousGenre==="Adultos" && state.offerKind==="permanent") state.offerKind="all";
+    else if(previousGenre==="Adultos" && state.offerKind==="permanent") state.offerKind="temporary";
     document.querySelectorAll("#offerKindFilters .filter-chip").forEach(item=>item.classList.toggle("active",item.dataset.kind===state.offerKind));
     populateGenres(); render();
     $("genrePanel").hidden=true; $("genreTrigger").setAttribute("aria-expanded","false");
@@ -326,10 +326,10 @@
   $("offerKindFilters").addEventListener("click",e=>{const button=e.target.closest("button[data-kind]");if(!button)return;state.offerKind=button.dataset.kind;document.querySelectorAll("#offerKindFilters .filter-chip").forEach(b=>b.classList.toggle("active",b===button));render();});
   $("refreshButton").addEventListener("click",loadOffers); $("retryButton").addEventListener("click",loadOffers);
   $("clearFilters").addEventListener("click",()=>{
-    state.type="all"; state.genre="all"; state.offerKind="all"; state.platforms=new Set(platformCatalog); state.query=""; state.extraFilters={multiplayer:false,coop:false,online:false,age:"all"}; $("extraFilters").querySelectorAll("input[data-extra]").forEach(input=>input.checked=false); $("ageFilter").value="all"; $("searchInput").value="";
+    state.type="all"; state.genre="all"; state.offerKind="temporary"; state.platforms=new Set(platformCatalog); state.query=""; state.extraFilters={multiplayer:false,coop:false,online:false,age:"all"}; $("extraFilters").querySelectorAll("input[data-extra]").forEach(input=>input.checked=false); $("ageFilter").value="all"; $("searchInput").value="";
     $("platformOptions").querySelectorAll('input[type="checkbox"]').forEach(input=>input.checked=true);
     persistPlatforms(); updatePlatformSummary();
-    document.querySelectorAll("#typeFilters .filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.type==="all")); document.querySelectorAll("#genreFilters .filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.genre==="all")); document.querySelectorAll("#offerKindFilters .filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.kind==="all")); render();
+    document.querySelectorAll("#typeFilters .filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.type==="all")); document.querySelectorAll("#genreFilters .filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.genre==="all")); document.querySelectorAll("#offerKindFilters .filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.kind==="temporary")); render();
   });
   document.addEventListener("keydown",e=>{if(e.key==="/" && !["INPUT","TEXTAREA"].includes(document.activeElement.tagName)){e.preventDefault();$("searchInput").focus();}});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadOffers();});
