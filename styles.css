@@ -275,9 +275,3 @@
 .added-at{font:9px 'DM Mono',monospace;color:#aaa5bd;line-height:1.4;margin:-2px 0 8px;overflow-wrap:anywhere}
 @media(max-width:620px){.added-at{font-size:8px;margin:-2px 0 6px}}
 @media(max-width:390px){.added-at{font-size:7px}}
-
-/* Contagem regressiva das ofertas */
-.offer-countdown{color:#f0b56b;font:9px "DM Mono",monospace;font-weight:700}
-.extra-filter-row label:has(#sortFilter){display:flex;align-items:center;gap:6px}
-.extra-filter-row select{max-width:170px}
-@media(max-width:620px){.offer-countdown{font-size:8px}.extra-filter-row label:has(#sortFilter){width:100%;justify-content:space-between}}
