@@ -2,7 +2,7 @@
   "use strict";
   const DATA_URL = "data.json";
   const $ = (id) => document.getElementById(id);
-  const state = { offers: [], currentPage: 1, permanentPage: 1, pageSize: 20, pageSignature: "", gridColumns: readGridColumns(), type: "all", genre: "all", endingSoonOnly: false, platforms: readPlatformSelection(), query: "", saved: new Set(readSaved()), extraFilters: { multiplayer: false, coop: false, online: false, age: "all" } };
+  const state = { offers: [], currentPage: 1, permanentPage: 1, pageSize: 20, pageSignature: "", gridColumns: readGridColumns(), type: "all", genre: "all", sortBy: "recent", endingSoonOnly: false, platforms: readPlatformSelection(), query: "", saved: new Set(readSaved()), extraFilters: { multiplayer: false, coop: false, online: false, age: "all" } };
   function readSaved(){ try { return JSON.parse(localStorage.getItem("notgames-kiko-saved") || "[]"); } catch (_) { return []; } }
   function readGridColumns(){ try { const value=Number(localStorage.getItem("notgames-kiko-grid-columns")); return Number.isInteger(value)&&value>=1&&value<=4?value:(window.matchMedia("(max-width: 620px)").matches?1:3); } catch (_) { return window.matchMedia("(max-width: 620px)").matches?1:3; } }
   function setGridColumns(value){ const columns=Number(value); if(!Number.isInteger(columns)||columns<1||columns>4)return; state.gridColumns=columns; try{localStorage.setItem("notgames-kiko-grid-columns",String(columns));}catch(_){} renderGridLayout(); }
@@ -66,6 +66,7 @@
   function safeUrl(value){ try { const u=new URL(value, location.href); return ["http:","https:"].includes(u.protocol) ? u.href : ""; } catch (_) { return ""; } }
   function formatExpiry(offer){ const d=expiry(offer); if(!d) return "Prazo não informado"; return "Até " + d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"}); }
   function formatAddedAt(offer){ const raw=clean(offer.publicado || offer.data_adicionado || offer.adicionado_em || offer.added_at || offer.first_seen || offer.published_at || offer.created_at); if(!raw) return "Data de inclusão não informada"; const date=new Date(raw); if(Number.isNaN(date.getTime())) return "Data de inclusão não informada"; return "Adicionado em "+date.toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}); }
+  function formatCountdown(offer){ const end=expiry(offer); if(!end||isPermanentFree(offer))return ""; const ms=end.getTime()-Date.now(); if(ms<=0)return "Oferta encerrada"; const minutes=Math.floor(ms/60000),days=Math.floor(minutes/1440),hours=Math.floor((minutes%1440)/60),mins=minutes%60; return days>0?`Termina em ${days}d ${hours}h`:hours>0?`Termina em ${hours}h ${mins}min`:`Termina em ${Math.max(1,mins)}min`; }
   function updatePlatformSummary(){
     const total=platformCatalog.length, selected=state.platforms.size;
     $("platformSelectedCount").textContent=selected===total?"Todas":selected+" de "+total;
@@ -128,7 +129,7 @@
     const desc=document.createElement("p");desc.className="detail-description";desc.textContent=clean(o.descricao||o.description||o.short_description||o.resumo||"A fonte não forneceu uma descrição detalhada. Consulte a página oficial para conhecer a história e a jogabilidade.");
     const facts=document.createElement("dl");facts.className="detail-facts";
     const formatValue=value=>Array.isArray(value)?value.filter(Boolean).join(", "):clean(value);
-    const rows=[["Plataforma",platformList(o).join(", ")||"Não informada"],["Gênero",formatValue(o.genero||o.genre||o.generos)||offerGenres(o).join(", ")||"Não informado"],["Classificação",ageRating(o)?ageRating(o)+"+":"Não informada"],["Desenvolvedora",formatValue(o.desenvolvedores||o.developers)||""],["Publicadora",formatValue(o.publicadoras||o.publishers)||""],["Lançamento",formatValue(o.lancamento||o.release_date)||""],["Idiomas",formatValue(o.idiomas||o.languages)||""],["Preço original",clean(o.valor||o.original_price)||"Não informado"],["Encerra",expiry(o)?expiry(o).toLocaleString("pt-BR"):"Sem prazo informado"],["Modo",hasFeature(o,"multiplayer")?(hasFeature(o,"coop")?"Multiplayer / cooperativo":"Multiplayer"):hasFeature(o,"coop")?"Cooperativo":"Não informado"],["Fonte",clean(o.fonte)||"Não informada"]];
+    const rows=[["Plataforma",platformList(o).join(", ")||"Não informada"],["Gênero",formatValue(o.genero||o.genre||o.generos)||offerGenres(o).join(", ")||"Não informado"],["Classificação",ageRating(o)?ageRating(o)+"+":"Não informada"],["Desenvolvedora",formatValue(o.desenvolvedores||o.developers)||""],["Publicadora",formatValue(o.publicadoras||o.publishers)||""],["Lançamento",formatValue(o.lancamento||o.release_date)||""],["Idiomas",formatValue(o.idiomas||o.languages)||""],["Preço original",clean(o.valor||o.original_price)||"Não informado"],["Encerra",expiry(o)?expiry(o).toLocaleString("pt-BR"):"Sem prazo informado"],["Contagem regressiva",formatCountdown(o)||"Sem contagem regressiva"],["Adicionado ao site",formatAddedAt(o)],["Modo",hasFeature(o,"multiplayer")?(hasFeature(o,"coop")?"Multiplayer / cooperativo":"Multiplayer"):hasFeature(o,"coop")?"Cooperativo":"Não informado"],["Fonte",clean(o.fonte)||"Não informada"]];
     rows.filter(([,value])=>value).forEach(([label,value])=>{const box=document.createElement("div"),dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=label;dd.textContent=value;box.append(dt,dd);facts.append(box);});
     const tags=[...(Array.isArray(o.tags)?o.tags:[]),...(Array.isArray(o.categorias)?o.categorias.map(item=>typeof item==="string"?item:item?.description):[])].map(clean).filter(Boolean);
     let tagSection=null;
@@ -180,8 +181,9 @@
     const title=document.createElement("h3"); title.textContent=escapeText(offer.titulo || offer.title || "Oferta grátis");
     const meta=document.createElement("div"); meta.className="offer-meta";
     const end=document.createElement("span"); end.textContent=formatExpiry(offer);
+    const countdown=document.createElement("span"); countdown.className="offer-countdown"; countdown.textContent=formatCountdown(offer); if(expiry(offer)&&!isPermanentFree(offer)){countdown.dataset.countdown="true";countdown.dataset.expiresAt=String(expiry(offer).getTime());}
     const price=document.createElement("span"); price.className="price-line"; const original=clean(offer.valor || offer.original_price); price.textContent=original && original!=="N/A" ? original+" → GRÁTIS" : "GRÁTIS";
-    meta.append(end,price);
+    meta.append(end,countdown,price);
     const link=safeUrl(offer.link || offer.url); const action=document.createElement("a"); action.className="claim-button"; action.textContent="RESGATAR OFERTA ↗"; action.href=link || "#"; action.target="_blank"; action.rel="noopener noreferrer"; if(!link){action.setAttribute("aria-disabled","true");action.style.opacity=".5";action.addEventListener("click",e=>e.preventDefault());}
     const details=document.createElement("button"); details.type="button"; details.className="details-button"; details.textContent="VER DETALHES"; details.addEventListener("click",()=>openGameDetail(offer));
     content.append(platform,source,addedAt,title,meta,details,action); card.append(cover,content); return card;
@@ -207,7 +209,7 @@
       if(state.platforms.size < platformCatalog.length && !offerPlatforms.some(name=>state.platforms.has(name))) return false;
       const hay=[o.titulo,o.title,o.plataformas,o.platforms,o.tipo,o.type,o.fonte,o.descricao,o.description,o.genero,o.genre,o.categoria].join(" ").toLocaleLowerCase("pt-BR");
       return !state.query || hay.includes(state.query);
-    }).map((offer,index)=>({offer,index})).sort((a,b)=>publishedTime(b.offer)-publishedTime(a.offer) || a.index-b.index).map(item=>item.offer);
+    }).map((offer,index)=>({offer,index})).sort((a,b)=>{if(state.sortBy==="az")return clean(a.offer.titulo||a.offer.title).localeCompare(clean(b.offer.titulo||b.offer.title),"pt-BR")||a.index-b.index;if(state.sortBy==="ending"){const ae=expiry(a.offer)?.getTime()??Infinity,be=expiry(b.offer)?.getTime()??Infinity;return ae-be||a.index-b.index;}return publishedTime(b.offer)-publishedTime(a.offer)||a.index-b.index;}).map(item=>item.offer);
   }
   function renderPagination(totalItems,navId,page,section){
     const nav=$(navId); if(!nav)return;
@@ -286,6 +288,7 @@
   }
   $("searchInput").addEventListener("input",e=>{state.query=e.target.value.trim().toLocaleLowerCase("pt-BR");render();});
   $("extraFilters").addEventListener("change",event=>{const input=event.target;if(input.matches("[data-extra]"))state.extraFilters[input.dataset.extra]=input.checked;if(input.id==="ageFilter")state.extraFilters.age=input.value;render();});
+  $("sortFilter").addEventListener("change",event=>{state.sortBy=event.target.value;render();});
   $("detailBack").addEventListener("click",()=>closeGameDetail());
   window.addEventListener("popstate",()=>{const id=new URL(location.href).searchParams.get("jogo");if(!id)closeGameDetail(false);else{const offer=state.offers.find(o=>offerId(o)===id);if(offer)openGameDetail(offer,false);}});
   $("platformTrigger").addEventListener("click",()=>{
@@ -340,7 +343,7 @@
   $("refreshButton").addEventListener("click",loadOffers); $("retryButton").addEventListener("click",loadOffers);
   document.addEventListener("click",event=>{if(event.target.closest(".clear-filters-action"))$("clearFilters").click();});
   $("clearFilters").addEventListener("click",()=>{
-    state.type="all"; state.genre="all"; state.endingSoonOnly=false; state.currentPage=1; state.permanentPage=1; state.platforms=new Set(platformCatalog); state.query=""; state.extraFilters={multiplayer:false,coop:false,online:false,age:"all"}; $("extraFilters").querySelectorAll("input[data-extra]").forEach(input=>input.checked=false); $("ageFilter").value="all"; $("searchInput").value="";
+    state.type="all"; state.genre="all"; state.sortBy="recent"; $("sortFilter").value="recent"; state.endingSoonOnly=false; state.currentPage=1; state.permanentPage=1; state.platforms=new Set(platformCatalog); state.query=""; state.extraFilters={multiplayer:false,coop:false,online:false,age:"all"}; $("extraFilters").querySelectorAll("input[data-extra]").forEach(input=>input.checked=false); $("ageFilter").value="all"; $("searchInput").value="";
     $("platformOptions").querySelectorAll('input[type="checkbox"]').forEach(input=>input.checked=true);
     persistPlatforms(); updatePlatformSummary();
     document.querySelectorAll("#typeFilters .filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.type==="all")); document.querySelectorAll("#genreFilters .filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.genre==="all")); document.querySelectorAll("#offerKindFilters .filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.kind==="temporary")); render();
@@ -385,5 +388,6 @@
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     });
   }
+  window.setInterval(()=>{let expired=false;document.querySelectorAll("[data-countdown][data-expires-at]").forEach(node=>{const remaining=Number(node.dataset.expiresAt)-Date.now();if(remaining<=0){node.textContent="Oferta encerrada";expired=true;}else{const minutes=Math.floor(remaining/60000),days=Math.floor(minutes/1440),hours=Math.floor((minutes%1440)/60),mins=minutes%60;node.textContent=days>0?`Termina em ${days}d ${hours}h`:hours>0?`Termina em ${hours}h ${mins}min`:`Termina em ${Math.max(1,mins)}min`;}});if(expired)render();},60000);
   loadOffers(); window.setInterval(loadOffers,5*60*1000);
 })();
