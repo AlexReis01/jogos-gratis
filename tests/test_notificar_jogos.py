@@ -112,10 +112,7 @@ class OfferValidationTests(unittest.TestCase):
             {"id": "published", "publicado": "2026-11-30T10:00:00+00:00"},
         ]})
         incoming = [{"id": "old"}, {"id": "published"}, {"id": "new"}]
-        with patch("notificar_jogos.datetime") as clock:
-            clock.now.return_value = datetime(2026, 12, 6, 12, 0, tzinfo=timezone.utc)
-            clock.now.return_value.isoformat.return_value = "2026-12-06T12:00:00+00:00"
-            result = add_first_seen_dates(incoming)
+        result = add_first_seen_dates(incoming)
         self.assertEqual(result[0]["data_adicionado"], "2026-12-01T10:00:00+00:00")
         self.assertEqual(result[1]["data_adicionado"], "2026-11-30T10:00:00+00:00")
         self.assertTrue(result[2]["data_adicionado"])
