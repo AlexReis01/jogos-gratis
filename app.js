@@ -60,7 +60,7 @@
 
   function expiry(offer){ const raw=clean(offer.fim || offer.end_date); if(!raw || raw.toLowerCase()==="n/a") return null; const d=new Date(raw.replace(" ","T")); return Number.isNaN(d.getTime()) ? null : d; }
   function isExpired(offer){ const d=expiry(offer); return d ? d.getTime() < Date.now() : false; }
-  function isPermanentFree(offer){ return offer.gratuito_permanente === true || clean(offer.fonte).toLowerCase() === "itch.io"; }
+  function isPermanentFree(offer){ return offer.gratuito_permanente === true; }
   function isEndingSoon(offer){ const d=expiry(offer); if(!d) return false; const remaining=d.getTime()-Date.now(); return remaining>=0 && remaining<=7*24*60*60*1000; }
   function escapeText(value){ return clean(value); }
   function safeUrl(value){ try { const u=new URL(value, location.href); return ["http:","https:"].includes(u.protocol) ? u.href : ""; } catch (_) { return ""; } }
@@ -258,8 +258,10 @@
   }
   function toggleSaved(offer){ const id=offerId(offer); if(state.saved.has(id)) state.saved.delete(id); else state.saved.add(id); persistSaved(); render(); }
   let offersLoading=false;
+  let automaticRetryTimer=null;
   async function loadOffers(){
     if(offersLoading) return;
+    if(automaticRetryTimer){window.clearTimeout(automaticRetryTimer);automaticRetryTimer=null;}
     offersLoading=true;
     const controller=new AbortController();
     const timeout=window.setTimeout(()=>controller.abort(),20000);
@@ -280,7 +282,8 @@
       status.textContent="Não foi possível atualizar";
       grid.hidden=true; $("errorState").hidden=false;
       const detail=controller.signal.aborted?"A resposta demorou mais de 20 segundos. Tente novamente.":error.message;
-      $("errorMessage").textContent="Detalhe: "+detail+" Verifique a conexão e tente novamente.";
+      $("errorMessage").textContent="Detalhe: "+detail+" Nova tentativa automática em 15 segundos.";
+      automaticRetryTimer=window.setTimeout(()=>{automaticRetryTimer=null;loadOffers();},15000);
     }finally{
       window.clearTimeout(timeout);
       offersLoading=false;
