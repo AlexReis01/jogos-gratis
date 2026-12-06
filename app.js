@@ -2,11 +2,11 @@
   "use strict";
   const DATA_URL = "data.json";
   const $ = (id) => document.getElementById(id);
-  const state = { offers: [], currentPage: 1, pageSize: 20, pageSignature: "", gridColumns: readGridColumns(), type: "all", genre: "all", offerKind: "temporary", platforms: readPlatformSelection(), query: "", saved: new Set(readSaved()), extraFilters: { multiplayer: false, coop: false, online: false, age: "all" } };
+  const state = { offers: [], currentPage: 1, permanentPage: 1, pageSize: 20, pageSignature: "", gridColumns: readGridColumns(), type: "all", genre: "all", offerKind: "temporary", platforms: readPlatformSelection(), query: "", saved: new Set(readSaved()), extraFilters: { multiplayer: false, coop: false, online: false, age: "all" } };
   function readSaved(){ try { return JSON.parse(localStorage.getItem("notgames-kiko-saved") || "[]"); } catch (_) { return []; } }
   function readGridColumns(){ try { const value=Number(localStorage.getItem("notgames-kiko-grid-columns")); return Number.isInteger(value)&&value>=1&&value<=4?value:(window.matchMedia("(max-width: 620px)").matches?1:3); } catch (_) { return window.matchMedia("(max-width: 620px)").matches?1:3; } }
   function setGridColumns(value){ const columns=Number(value); if(!Number.isInteger(columns)||columns<1||columns>4)return; state.gridColumns=columns; try{localStorage.setItem("notgames-kiko-grid-columns",String(columns));}catch(_){} renderGridLayout(); }
-  function renderGridLayout(){ const grid=$("offerGrid"),controls=$("gridLayoutControls"); if(!grid||!controls)return; grid.style.setProperty("--offer-columns",String(state.gridColumns)); controls.querySelectorAll("button[data-grid-columns]").forEach(button=>{const active=Number(button.dataset.gridColumns)===state.gridColumns;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active));}); }
+  function renderGridLayout(){ const controls=$("gridLayoutControls"); if(!controls)return; [$("offerGrid"),$("permanentGrid")].filter(Boolean).forEach(grid=>grid.style.setProperty("--offer-columns",String(state.gridColumns))); controls.querySelectorAll("button[data-grid-columns]").forEach(button=>{const active=Number(button.dataset.gridColumns)===state.gridColumns;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active));}); }
   document.addEventListener("click",event=>{ const target=event.target; if(!(target instanceof Element))return; const button=target.closest("#gridLayoutControls button[data-grid-columns]"); if(!button)return; event.preventDefault(); setGridColumns(button.dataset.gridColumns); },true);
   function persistSaved(){ try { localStorage.setItem("notgames-kiko-saved", JSON.stringify([...state.saved])); } catch (_) {} }
   function readPlatformSelection(){ try { const raw=localStorage.getItem("notgames-kiko-platforms"); return raw===null ? null : new Set(JSON.parse(raw)); } catch (_) { return null; } }
@@ -185,7 +185,7 @@
     content.append(platform,source,title,meta,details,action); card.append(cover,content); return card;
   }
   function publishedTime(offer){
-    const raw=clean(offer.publicado || offer.published_at || offer.created_at);
+    const raw=clean(offer.publicado || offer.data_adicionado || offer.adicionado_em || offer.added_at || offer.first_seen || offer.published_at || offer.created_at);
     if(!raw) return 0;
     const time=Date.parse(raw);
     return Number.isNaN(time) ? 0 : time;
@@ -208,39 +208,52 @@
       if(state.platforms.size < platformCatalog.length && !offerPlatforms.some(name=>state.platforms.has(name))) return false;
       const hay=[o.titulo,o.title,o.plataformas,o.platforms,o.tipo,o.type,o.fonte,o.descricao,o.description,o.genero,o.genre,o.categoria].join(" ").toLocaleLowerCase("pt-BR");
       return !state.query || hay.includes(state.query);
-    }).sort((a,b)=>publishedTime(b)-publishedTime(a));
+    }).map((offer,index)=>({offer,index})).sort((a,b)=>publishedTime(b.offer)-publishedTime(a.offer) || a.index-b.index).map(item=>item.offer);
   }
-  function renderPagination(totalItems){
-    const nav=$("offerPagination"); if(!nav) return;
+  function renderPagination(totalItems,navId,page,section){
+    const nav=$(navId); if(!nav)return;
     const pages=Math.ceil(totalItems/state.pageSize);
-    nav.replaceChildren();
-    nav.hidden=pages<=1;
-    if(pages<=1) return;
-    const addButton=(label,page,disabled=false,active=false)=>{
-      const button=document.createElement("button"); button.type="button"; button.className="page-button"+(active?" active":""); button.textContent=label; button.disabled=disabled; button.setAttribute("aria-label",/^\\d+$/.test(label)?"Página "+label:label); if(active)button.setAttribute("aria-current","page"); button.dataset.page=String(page); nav.appendChild(button);
+    nav.replaceChildren(); nav.hidden=pages<=1;
+    if(pages<=1)return;
+    const addButton=(label,target,disabled=false,active=false)=>{
+      const button=document.createElement("button"); button.type="button"; button.className="page-button"+(active?" active":""); button.textContent=label; button.disabled=disabled; button.dataset.page=String(target); button.dataset.section=section; if(active)button.setAttribute("aria-current","page"); nav.appendChild(button);
     };
-    addButton("‹ Anterior",state.currentPage-1,state.currentPage===1);
-    const start=Math.max(1,Math.min(state.currentPage-2,pages-4));
-    const end=Math.min(pages,start+4);
-    if(start>1){addButton("1",1,false,state.currentPage===1);if(start>2){const dots=document.createElement("span");dots.className="page-ellipsis";dots.textContent="…";nav.appendChild(dots);}}
-    for(let page=start;page<=end;page++) addButton(String(page),page,false,page===state.currentPage);
-    if(end<pages){if(end<pages-1){const dots=document.createElement("span");dots.className="page-ellipsis";dots.textContent="…";nav.appendChild(dots);}addButton(String(pages),pages,false,state.currentPage===pages);}
-    addButton("Próxima ›",state.currentPage+1,state.currentPage===pages);
+    addButton("‹ Anterior",page-1,page===1);
+    const first=Math.max(1,Math.min(page-2,pages-4)),last=Math.min(pages,first+4);
+    if(first>1){addButton("1",1,false,page===1);if(first>2){const dots=document.createElement("span");dots.className="page-ellipsis";dots.textContent="…";nav.appendChild(dots);}}
+    for(let n=first;n<=last;n++)addButton(String(n),n,false,n===page);
+    if(last<pages){if(last<pages-1){const dots=document.createElement("span");dots.className="page-ellipsis";dots.textContent="…";nav.appendChild(dots);}addButton(String(pages),pages,false,page===pages);}
+    addButton("Próxima ›",page+1,page===pages);
   }
   function render(){
-    const grid=$("offerGrid"); grid.innerHTML=""; renderGridLayout();
+    const temporaryGrid=$("offerGrid"),permanentGrid=$("permanentGrid");
+    temporaryGrid.innerHTML="";permanentGrid.innerHTML="";renderGridLayout();
     const items=visibleOffers();
-    const signature=[state.type,state.genre,state.offerKind,state.query,[...state.platforms].sort().join(","),JSON.stringify(state.extraFilters),items.map(offerId).join("|")].join("::");
-    if(signature!==state.pageSignature){state.currentPage=1;state.pageSignature=signature;}
-    const totalPages=Math.max(1,Math.ceil(items.length/state.pageSize));
-    state.currentPage=Math.min(state.currentPage,totalPages);
-    const start=(state.currentPage-1)*state.pageSize;
-    const pageItems=items.slice(start,start+state.pageSize);
-    $("totalCount").textContent=String(state.offers.filter(o=>!isExpired(o)).length); $("savedCount").textContent=String(state.saved.size); $("resultCount").textContent=items.length+" resultado(s) · página "+state.currentPage+" de "+totalPages;
-    pageItems.forEach(o=>grid.appendChild(makeCard(o)));
-    renderPagination(items.length);
-    
-    $("emptyState").hidden=items.length!==0; grid.hidden=items.length===0; $("errorState").hidden=true;
+    const signature=[state.type,state.genre,state.query,[...state.platforms].sort().join(","),JSON.stringify(state.extraFilters),items.map(offerId).join("|")].join("::");
+    if(signature!==state.pageSignature){state.currentPage=1;state.permanentPage=1;state.pageSignature=signature;}
+    const temporary=items.filter(o=>!isPermanentFree(o));
+    const permanent=items.filter(isPermanentFree);
+    const draw=(rows,gridId,navId,emptyId,pageKey,section)=>{
+      const pages=Math.max(1,Math.ceil(rows.length/state.pageSize));
+      state[pageKey]=Math.min(state[pageKey],pages);
+      const page=state[pageKey],begin=(page-1)*state.pageSize;
+      rows.slice(begin,begin+state.pageSize).forEach(o=>$(gridId).appendChild(makeCard(o)));
+      renderPagination(rows.length,navId,page,section);
+      $(emptyId).hidden=rows.length!==0;$(gridId).hidden=rows.length===0;
+    };
+    draw(temporary,"offerGrid","offerPagination","temporaryEmpty","currentPage","temporary");
+    draw(permanent,"permanentGrid","permanentPagination","permanentEmpty","permanentPage","permanent");
+    $("totalCount").textContent=String(state.offers.filter(o=>!isExpired(o)).length);
+    $("savedCount").textContent=String(state.saved.size);
+    $("resultCount").textContent=items.length+" resultado(s) · "+temporary.length+" temporários · "+permanent.length+" permanentes";
+    $("emptyState").hidden=true;$("errorState").hidden=true;
+  }
+  for(const navId of ["offerPagination","permanentPagination"]){
+    $(navId).addEventListener("click",event=>{
+      const button=event.target.closest("button[data-page]");if(!button||button.disabled)return;
+      const page=Number(button.dataset.page);if(!Number.isInteger(page)||page<1)return;
+      state[button.dataset.section==="permanent"?"permanentPage":"currentPage"]=page;render();
+    });
   }
   function toggleSaved(offer){ const id=offerId(offer); if(state.saved.has(id)) state.saved.delete(id); else state.saved.add(id); persistSaved(); render(); }
   let offersLoading=false;
@@ -311,25 +324,18 @@
     $("platformPanel").hidden=true; $("platformTrigger").setAttribute("aria-expanded","false");
   });
   $("genreFilters").addEventListener("click",e=>{
-    const button=e.target.closest("button[data-genre]"); if(!button)return;
-    const previousGenre=state.genre;
-    state.genre=button.dataset.genre;
-    // Os jogos adultos atuais são gratuitos permanentemente; leve o usuário
-    // à seção correta para que o filtro não pareça estar vazio.
-    if(state.genre==="Adultos") state.offerKind="permanent";
-    else if(previousGenre==="Adultos" && state.offerKind==="permanent") state.offerKind="temporary";
-    document.querySelectorAll("#offerKindFilters .filter-chip").forEach(item=>item.classList.toggle("active",item.dataset.kind===state.offerKind));
-    populateGenres(); render();
-    $("genrePanel").hidden=true; $("genreTrigger").setAttribute("aria-expanded","false");
+    const button=e.target.closest("button[data-genre]");if(!button)return;
+    state.genre=button.dataset.genre;populateGenres();render();
+    $("genrePanel").hidden=true;$("genreTrigger").setAttribute("aria-expanded","false");
   });
   $("genrePicker").addEventListener("click",e=>e.stopPropagation());
-  $("offerKindFilters").addEventListener("click",e=>{const button=e.target.closest("button[data-kind]");if(!button)return;state.offerKind=button.dataset.kind;document.querySelectorAll("#offerKindFilters .filter-chip").forEach(b=>b.classList.toggle("active",b===button));render();});
   $("refreshButton").addEventListener("click",loadOffers); $("retryButton").addEventListener("click",loadOffers);
+  document.addEventListener("click",event=>{if(event.target.closest(".clear-filters-action"))$("clearFilters").click();});
   $("clearFilters").addEventListener("click",()=>{
-    state.type="all"; state.genre="all"; state.offerKind="temporary"; state.platforms=new Set(platformCatalog); state.query=""; state.extraFilters={multiplayer:false,coop:false,online:false,age:"all"}; $("extraFilters").querySelectorAll("input[data-extra]").forEach(input=>input.checked=false); $("ageFilter").value="all"; $("searchInput").value="";
+    state.type="all"; state.genre="all"; state.currentPage=1; state.permanentPage=1; state.platforms=new Set(platformCatalog); state.query=""; state.extraFilters={multiplayer:false,coop:false,online:false,age:"all"}; $("extraFilters").querySelectorAll("input[data-extra]").forEach(input=>input.checked=false); $("ageFilter").value="all"; $("searchInput").value="";
     $("platformOptions").querySelectorAll('input[type="checkbox"]').forEach(input=>input.checked=true);
     persistPlatforms(); updatePlatformSummary();
-    document.querySelectorAll("#typeFilters .filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.type==="all")); document.querySelectorAll("#genreFilters .filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.genre==="all")); document.querySelectorAll("#offerKindFilters .filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.kind==="temporary")); render();
+    document.querySelectorAll("#typeFilters .filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.type==="all")); document.querySelectorAll("#genreFilters .filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.genre==="all")); render();
   });
   document.addEventListener("keydown",e=>{if(e.key==="/" && !["INPUT","TEXTAREA"].includes(document.activeElement.tagName)){e.preventDefault();$("searchInput").focus();}});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadOffers();});
