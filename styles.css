@@ -268,5 +268,3 @@
 .category-heading h2{margin-bottom:5px}
 .category-heading p:not(.eyebrow){margin:5px 0 0;color:var(--muted);font-size:11px;line-height:1.5}
 .permanent-category{margin-top:42px;padding-top:30px}
-
-#permanentGrid{grid-template-columns:repeat(var(--offer-columns,3),minmax(0,1fr));align-items:start;grid-auto-rows:max-content}

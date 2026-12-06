@@ -2,7 +2,7 @@
   "use strict";
   const DATA_URL = "data.json";
   const $ = (id) => document.getElementById(id);
-  const state = { offers: [], currentPage: 1, permanentPage: 1, pageSize: 20, pageSignature: "", gridColumns: readGridColumns(), type: "all", genre: "all", platforms: readPlatformSelection(), query: "", saved: new Set(readSaved()), extraFilters: { multiplayer: false, coop: false, online: false, age: "all" } };
+  const state = { offers: [], currentPage: 1, permanentPage: 1, pageSize: 20, pageSignature: "", gridColumns: readGridColumns(), type: "all", genre: "all", offerKind: "temporary", platforms: readPlatformSelection(), query: "", saved: new Set(readSaved()), extraFilters: { multiplayer: false, coop: false, online: false, age: "all" } };
   function readSaved(){ try { return JSON.parse(localStorage.getItem("notgames-kiko-saved") || "[]"); } catch (_) { return []; } }
   function readGridColumns(){ try { const value=Number(localStorage.getItem("notgames-kiko-grid-columns")); return Number.isInteger(value)&&value>=1&&value<=4?value:(window.matchMedia("(max-width: 620px)").matches?1:3); } catch (_) { return window.matchMedia("(max-width: 620px)").matches?1:3; } }
   function setGridColumns(value){ const columns=Number(value); if(!Number.isInteger(columns)||columns<1||columns>4)return; state.gridColumns=columns; try{localStorage.setItem("notgames-kiko-grid-columns",String(columns));}catch(_){} renderGridLayout(); }
@@ -196,6 +196,9 @@
       if(state.type==="saved" && !state.saved.has(offerId(o))) return false;
       if(state.genre!=="all" && !offerGenres(o).includes(state.genre)) return false;
       if(["game","loot","beta"].includes(state.type) && normalizedType(o)!==state.type) return false;
+      if(state.offerKind==="temporary" && isPermanentFree(o)) return false;
+      if(state.offerKind==="permanent" && !isPermanentFree(o)) return false;
+      if(state.offerKind==="ending" && (isPermanentFree(o) || !isEndingSoon(o))) return false;
       if(state.extraFilters && state.extraFilters.multiplayer && !hasFeature(o,"multiplayer")) return false;
       if(state.extraFilters && state.extraFilters.coop && !hasFeature(o,"coop")) return false;
       if(state.extraFilters && state.extraFilters.online && !hasFeature(o,"online")) return false;
@@ -287,7 +290,7 @@
     const button=event.target.closest("button[data-page]"); if(!button||button.disabled)return;
     const page=Number(button.dataset.page); if(!Number.isInteger(page)||page<1)return;
     state.currentPage=page;
-    state.pageSignature=[state.type,state.genre,state.query,[...state.platforms].sort().join(","),JSON.stringify(state.extraFilters),visibleOffers().map(offerId).join("|")].join("::");
+    state.pageSignature=[state.type,state.genre,state.offerKind,state.query,[...state.platforms].sort().join(","),JSON.stringify(state.extraFilters),visibleOffers().map(offerId).join("|")].join("::");
     render();
     $("offerGrid").scrollIntoView({behavior:"smooth",block:"start"});
   });
