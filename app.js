@@ -59,12 +59,12 @@
   }
 
   function expiry(offer){ const raw=clean(offer.fim || offer.end_date); if(!raw || raw.toLowerCase()==="n/a") return null; const d=new Date(raw.replace(" ","T")); return Number.isNaN(d.getTime()) ? null : d; }
-  function isExpired(offer){ const d=expiry(offer); return d ? d.getTime() < Date.now() : false; }
+  function isExpired(offer){ if(isPermanentFree(offer)) return false; const d=expiry(offer); return d ? d.getTime() < Date.now() : false; }
   function isPermanentFree(offer){ return offer.gratuito_permanente === true; }
   function isEndingSoon(offer){ const d=expiry(offer); if(!d) return false; const remaining=d.getTime()-Date.now(); return remaining>=0 && remaining<=7*24*60*60*1000; }
   function escapeText(value){ return clean(value); }
   function safeUrl(value){ try { const u=new URL(value, location.href); return ["http:","https:"].includes(u.protocol) ? u.href : ""; } catch (_) { return ""; } }
-  function formatExpiry(offer){ const d=expiry(offer); if(!d) return "Prazo não informado"; return "Até " + d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"}); }
+  function formatExpiry(offer){ const d=expiry(offer); if(!d||isPermanentFree(offer)) return ""; return "Até " + d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"}); }
   function formatAddedAt(offer){ const raw=clean(offer.publicado || offer.data_adicionado || offer.adicionado_em || offer.added_at || offer.first_seen || offer.published_at || offer.created_at); if(!raw) return "Data de inclusão não informada"; const date=new Date(raw); if(Number.isNaN(date.getTime())) return "Data de inclusão não informada"; return "Adicionado em "+date.toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}); }
   function formatCountdown(offer){ const end=expiry(offer); if(!end||isPermanentFree(offer))return "Tempo indeterminado"; const ms=end.getTime()-Date.now(); if(ms<=0)return "Oferta encerrada"; const minutes=Math.floor(ms/60000),days=Math.floor(minutes/1440),hours=Math.floor((minutes%1440)/60),mins=minutes%60; return days>0?`Termina em ${days}d ${hours}h`:hours>0?`Termina em ${hours}h ${mins}min`:`Termina em ${Math.max(1,mins)}min`; }
   function updatePlatformSummary(){
@@ -129,7 +129,7 @@
     const desc=document.createElement("p");desc.className="detail-description";desc.textContent=clean(o.descricao||o.description||o.short_description||o.resumo||"A fonte não forneceu uma descrição detalhada. Consulte a página oficial para conhecer a história e a jogabilidade.");
     const facts=document.createElement("dl");facts.className="detail-facts";
     const formatValue=value=>Array.isArray(value)?value.filter(Boolean).join(", "):clean(value);
-    const rows=[["Plataforma",platformList(o).join(", ")||"Não informada"],["Gênero",formatValue(o.genero||o.genre||o.generos)||offerGenres(o).join(", ")||"Não informado"],["Classificação",ageRating(o)?ageRating(o)+"+":"Não informada"],["Desenvolvedora",formatValue(o.desenvolvedores||o.developers)||""],["Publicadora",formatValue(o.publicadoras||o.publishers)||""],["Lançamento",formatValue(o.lancamento||o.release_date)||""],["Idiomas",formatValue(o.idiomas||o.languages)||""],["Preço original",clean(o.valor||o.original_price)||"Não informado"],["Encerra",expiry(o)&&!isPermanentFree(o)?expiry(o).toLocaleString("pt-BR"):"Tempo indeterminado"],["Contagem regressiva",formatCountdown(o)],["Adicionado ao site",formatAddedAt(o)],["Modo",hasFeature(o,"multiplayer")?(hasFeature(o,"coop")?"Multiplayer / cooperativo":"Multiplayer"):hasFeature(o,"coop")?"Cooperativo":"Não informado"],["Fonte",clean(o.fonte)||"Não informada"]];
+    const rows=[["Plataforma",platformList(o).join(", ")||"Não informada"],["Gênero",formatValue(o.genero||o.genre||o.generos)||offerGenres(o).join(", ")||"Não informado"],["Classificação",ageRating(o)?ageRating(o)+"+":"Não informada"],["Desenvolvedora",formatValue(o.desenvolvedores||o.developers)||""],["Publicadora",formatValue(o.publicadoras||o.publishers)||""],["Lançamento",formatValue(o.lancamento||o.release_date)||""],["Idiomas",formatValue(o.idiomas||o.languages)||""],["Preço original",clean(o.valor||o.original_price)||"Não informado"],["Encerra",expiry(o)&&!isPermanentFree(o)?expiry(o).toLocaleString("pt-BR"):""],["Contagem regressiva",formatCountdown(o)],["Adicionado ao site",formatAddedAt(o)],["Modo",hasFeature(o,"multiplayer")?(hasFeature(o,"coop")?"Multiplayer / cooperativo":"Multiplayer"):hasFeature(o,"coop")?"Cooperativo":"Não informado"],["Fonte",clean(o.fonte)||"Não informada"]];
     rows.filter(([,value])=>value).forEach(([label,value])=>{const box=document.createElement("div"),dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=label;dd.textContent=value;box.append(dt,dd);facts.append(box);});
     const tags=[...(Array.isArray(o.tags)?o.tags:[]),...(Array.isArray(o.categorias)?o.categorias.map(item=>typeof item==="string"?item:item?.description):[])].map(clean).filter(Boolean);
     let tagSection=null;
@@ -183,7 +183,7 @@
     const end=document.createElement("span"); end.textContent=formatExpiry(offer);
     const countdown=document.createElement("span"); countdown.className="offer-countdown"; countdown.textContent=formatCountdown(offer); if(expiry(offer)&&!isPermanentFree(offer)){countdown.dataset.countdown="true";countdown.dataset.expiresAt=String(expiry(offer).getTime());}
     const price=document.createElement("span"); price.className="price-line"; const original=clean(offer.valor || offer.original_price); price.textContent=original && original!=="N/A" ? original+" → GRÁTIS" : "GRÁTIS";
-    meta.append(end,countdown,price);
+    if(end.textContent) meta.append(end); meta.append(countdown,price);
     const link=safeUrl(offer.link || offer.url); const action=document.createElement("a"); action.className="claim-button"; action.textContent="RESGATAR OFERTA ↗"; action.href=link || "#"; action.target="_blank"; action.rel="noopener noreferrer"; if(!link){action.setAttribute("aria-disabled","true");action.style.opacity=".5";action.addEventListener("click",e=>e.preventDefault());}
     const details=document.createElement("button"); details.type="button"; details.className="details-button"; details.textContent="VER DETALHES"; details.addEventListener("click",()=>openGameDetail(offer));
     content.append(platform,source,addedAt,title,meta,details,action); card.append(cover,content); return card;
@@ -271,7 +271,7 @@
       if(!response.ok) throw new Error("Servidor respondeu "+response.status);
       const payload=await response.json(); const rows=Array.isArray(payload)?payload:(payload.jogos || payload.offers || []);
       if(!Array.isArray(rows)) throw new Error("Formato de dados inesperado");
-      state.offers=rows.filter(o=>o && typeof o==="object");
+      state.offers=rows.filter(o=>o && typeof o==="object" && !isExpired(o));
       populatePlatforms(); populateGenres(); render(); restoreGameFromUrl();
       const updated=payload.atualizado || payload.updated_at;
       const when=updated?new Date(updated):null;
