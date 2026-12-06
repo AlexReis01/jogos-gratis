@@ -260,11 +260,3 @@
   flex:0 0 auto;
   min-height:0;
 }
-
-
-/* Catálogo dividido em duas seções reais, com grades e paginação próprias */
-.offer-category-section{margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
-.category-heading{margin-bottom:16px}
-.category-heading h2{margin-bottom:5px}
-.category-heading p:not(.eyebrow){margin:5px 0 0;color:var(--muted);font-size:11px;line-height:1.5}
-.permanent-category{margin-top:42px;padding-top:30px}

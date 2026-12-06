@@ -91,21 +91,18 @@
           </div>
         </div>
       </div>
+      <div class="filter-group offer-kind-filters" id="offerKindFilters" aria-label="Separar ofertas temporárias, jogos grátis permanentes e ofertas terminando em breve">
+        <button class="filter-chip active" data-kind="temporary" type="button">Ofertas temporárias</button>
+        <button class="filter-chip" data-kind="permanent" type="button">Jogos grátis</button>
+        <button class="filter-chip" data-kind="ending" type="button">Terminando em 7 dias</button>
+      </div>
       <div class="extra-filter-row" id="extraFilters" aria-label="Filtros adicionais"><label><input type="checkbox" data-extra="multiplayer"> Multiplayer</label><label><input type="checkbox" data-extra="coop"> Cooperativo</label><label><input type="checkbox" data-extra="online"> Online</label><label>Classificação <select id="ageFilter"><option value="all">Todas</option><option value="18">Somente 18+</option><option value="under18">Até 17 anos</option></select></label></div>
       <div class="grid-layout-row"><span class="grid-layout-label">JOGOS POR LINHA</span><div class="grid-layout-controls" id="gridLayoutControls" role="group" aria-label="Quantidade de jogos por linha"><button type="button" data-grid-columns="1" aria-label="Uma coluna" aria-pressed="false">1</button><button type="button" data-grid-columns="2" aria-label="Duas colunas" aria-pressed="false">2</button><button type="button" data-grid-columns="3" aria-label="Três colunas" aria-pressed="false">3</button><button type="button" data-grid-columns="4" aria-label="Quatro colunas" aria-pressed="false">4</button></div></div>
-      <section class="offer-category-section" aria-labelledby="temporaryHeading">
-        <div class="section-heading category-heading"><div><p class="eyebrow">OFERTAS COM PRAZO</p><h2 id="temporaryHeading">Ofertas temporárias</h2><p>Jogos e conteúdos grátis por tempo limitado.</p></div></div>
-        <div id="offerGrid" class="offer-grid" aria-live="polite"><div class="loading-card"><span class="spinner"></span><p>Procurando ofertas temporárias…</p></div></div>
-        <nav id="offerPagination" class="offer-pagination" aria-label="Paginação das ofertas temporárias" hidden></nav>
-        <div id="temporaryEmpty" class="empty-state" hidden><span>⌕</span><h3>Nenhuma oferta temporária encontrada</h3><p>Tente mudar os filtros ou a busca.</p><button class="text-button clear-filters-action" type="button">Limpar filtros</button></div>
-      </section>
-      <section class="offer-category-section permanent-category" aria-labelledby="permanentHeading">
-        <div class="section-heading category-heading"><div><p class="eyebrow">GRÁTIS PARA SEMPRE</p><h2 id="permanentHeading">Jogos grátis permanentes</h2><p>Jogos que ficam disponíveis gratuitamente, sem prazo promocional.</p></div></div>
-        <div id="permanentGrid" class="offer-grid" aria-live="polite"></div>
-        <nav id="permanentPagination" class="offer-pagination" aria-label="Paginação dos jogos grátis permanentes" hidden></nav>
-        <div id="permanentEmpty" class="empty-state" hidden><span>⌕</span><h3>Nenhum jogo grátis permanente encontrado</h3><p>Tente mudar os filtros ou a busca.</p><button class="text-button clear-filters-action" type="button">Limpar filtros</button></div>
-      </section>
-      <div id="emptyState" hidden></div>
+      <div id="offerGrid" class="offer-grid" aria-live="polite">
+        <div class="loading-card"><span class="spinner"></span><p>Procurando oportunidades gratuitas…</p></div>
+      </div>
+      <nav id="offerPagination" class="offer-pagination" aria-label="Paginação das ofertas" hidden></nav>
+      <div id="emptyState" class="empty-state" hidden><span>⌕</span><h3>Nada por aqui</h3><p>Tente mudar os filtros ou a busca.</p><button id="clearFilters" class="text-button" type="button">Limpar filtros</button></div>
       <div id="errorState" class="error-state" hidden><h3>Não conseguimos carregar as ofertas</h3><p id="errorMessage">Confira sua conexão e tente novamente.</p><button id="retryButton" class="primary-button" type="button">Tentar novamente</button></div>
     </section>
     <section class="game-detail-page" id="gameDetailPage" hidden aria-live="polite"><button class="text-button detail-back" id="detailBack" type="button">← Voltar ao catálogo</button><div id="gameDetailContent"></div></section>
