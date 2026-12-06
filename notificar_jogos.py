@@ -192,30 +192,6 @@ def enrich_catalog_images(offers: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 
 
-def add_first_seen_dates(offers: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Registra quando cada jogo entrou no catálogo sem alterar sua data em execuções futuras."""
-    previous_by_key: dict[str, dict[str, Any]] = {}
-    if DATA_FILE.exists():
-        try:
-            previous = json.loads(DATA_FILE.read_text(encoding="utf-8"))
-            previous_offers = previous.get("jogos", []) if isinstance(previous, dict) else []
-            for item in previous_offers:
-                if not isinstance(item, dict):
-                    continue
-                for key in (item.get("id"), item.get("link")):
-                    if key:
-                        previous_by_key[str(key)] = item
-        except (OSError, json.JSONDecodeError):
-            pass
-
-    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    for offer in offers:
-        previous = previous_by_key.get(str(offer.get("id") or "")) or previous_by_key.get(str(offer.get("link") or ""))
-        first_seen = (previous or {}).get("data_adicionado") or (previous or {}).get("publicado") or offer.get("data_adicionado")
-        offer["data_adicionado"] = first_seen or now
-    return offers
-
-
 def merge_preserved_permanent_offers(offers: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Mantém jogos marcados como permanentemente grátis entre atualizações do feed."""
     if not DATA_FILE.exists():
@@ -329,8 +305,7 @@ def run() -> None:
     # Garante uma tentativa de capa para toda oferta que chegar ao catálogo,
     # inclusive as vindas da GamerPower, não apenas dos feeds complementares.
     offers = enrich_catalog_images(offers)
-    offers = add_first_seen_dates(offers)
-    offers.sort(key=lambda offer: (offer.get("publicado") or offer.get("data_adicionado") or "", offer.get("titulo", "").casefold()), reverse=True)
+    offers.sort(key=lambda offer: (offer.get("publicado") or "", offer.get("titulo", "").casefold()), reverse=True)
     guard_empty_catalog(offers)
     seen = load_seen()
     first_run = not SEEN_FILE.exists()

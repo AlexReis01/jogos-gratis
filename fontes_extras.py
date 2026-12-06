@@ -323,10 +323,10 @@ def parse_itch_adult_listing(page_html: str) -> list[dict]:
     return list(unique.values())
 
 
-def fetch_itch_adult_games(max_pages: int = 8) -> list[dict]:
+def fetch_itch_adult_games(max_pages: int = 4) -> list[dict]:
     """Descobre jogos gratuitos NSFW além da lista curada, com paginação limitada."""
     discovered = {}
-    for page in range(1, max(1, min(int(max_pages), 10)) + 1):
+    for page in range(1, max(1, min(int(max_pages), 6)) + 1):
         query = urllib.parse.urlencode({"sort": "date", "page": page})
         url = "https://itch.io/games/free/tag-nsfw?" + query
         request = urllib.request.Request(url, headers=HEADERS)
@@ -413,7 +413,7 @@ def parse_steam_adult_appdetails(appid: str, payload: dict) -> dict | None:
     }
 
 
-def fetch_steam_adult_games(max_pages_per_descriptor: int = 3, max_games: int = 60) -> list[dict]:
+def fetch_steam_adult_games(max_pages_per_descriptor: int = 2, max_games: int = 30) -> list[dict]:
     """Descobre jogos Steam grátis com descritores 18+ (3/4), confirmando cada app."""
     found = {}
     checked = set()
