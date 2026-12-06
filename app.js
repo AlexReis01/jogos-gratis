@@ -2,7 +2,7 @@
   "use strict";
   const DATA_URL = "data.json";
   const $ = (id) => document.getElementById(id);
-  const state = { offers: [], currentPage: 1, permanentPage: 1, pageSize: 20, pageSignature: "", gridColumns: readGridColumns(), type: "all", genre: "all", platforms: readPlatformSelection(), query: "", saved: new Set(readSaved()), extraFilters: { multiplayer: false, coop: false, online: false, age: "all" } };
+  const state = { offers: [], currentPage: 1, permanentPage: 1, pageSize: 20, pageSignature: "", gridColumns: readGridColumns(), type: "all", genre: "all", endingSoonOnly: false, platforms: readPlatformSelection(), query: "", saved: new Set(readSaved()), extraFilters: { multiplayer: false, coop: false, online: false, age: "all" } };
   function readSaved(){ try { return JSON.parse(localStorage.getItem("notgames-kiko-saved") || "[]"); } catch (_) { return []; } }
   function readGridColumns(){ try { const value=Number(localStorage.getItem("notgames-kiko-grid-columns")); return Number.isInteger(value)&&value>=1&&value<=4?value:(window.matchMedia("(max-width: 620px)").matches?1:3); } catch (_) { return window.matchMedia("(max-width: 620px)").matches?1:3; } }
   function setGridColumns(value){ const columns=Number(value); if(!Number.isInteger(columns)||columns<1||columns>4)return; state.gridColumns=columns; try{localStorage.setItem("notgames-kiko-grid-columns",String(columns));}catch(_){} renderGridLayout(); }
@@ -228,7 +228,7 @@
     const items=visibleOffers();
     const signature=[state.type,state.genre,state.query,[...state.platforms].sort().join(","),JSON.stringify(state.extraFilters),items.map(offerId).join("|")].join("::");
     if(signature!==state.pageSignature){state.currentPage=1;state.permanentPage=1;state.pageSignature=signature;}
-    const temporary=items.filter(o=>!isPermanentFree(o));
+    const temporary=items.filter(o=>!isPermanentFree(o) && (!state.endingSoonOnly || isEndingSoon(o)));
     const permanent=items.filter(isPermanentFree);
     const draw=(rows,gridId,navId,emptyId,pageKey,section)=>{
       const pages=Math.max(1,Math.ceil(rows.length/state.pageSize));
@@ -283,14 +283,6 @@
     }
   }
   $("searchInput").addEventListener("input",e=>{state.query=e.target.value.trim().toLocaleLowerCase("pt-BR");render();});
-  $("offerPagination").addEventListener("click",event=>{
-    const button=event.target.closest("button[data-page]"); if(!button||button.disabled)return;
-    const page=Number(button.dataset.page); if(!Number.isInteger(page)||page<1)return;
-    state.currentPage=page;
-    state.pageSignature=[state.type,state.genre,state.query,[...state.platforms].sort().join(","),JSON.stringify(state.extraFilters),visibleOffers().map(offerId).join("|")].join("::");
-    render();
-    $("offerGrid").scrollIntoView({behavior:"smooth",block:"start"});
-  });
   $("extraFilters").addEventListener("change",event=>{const input=event.target;if(input.matches("[data-extra]"))state.extraFilters[input.dataset.extra]=input.checked;if(input.id==="ageFilter")state.extraFilters.age=input.value;render();});
   $("detailBack").addEventListener("click",()=>closeGameDetail());
   window.addEventListener("popstate",()=>{const id=new URL(location.href).searchParams.get("jogo");if(!id)closeGameDetail(false);else{const offer=state.offers.find(o=>offerId(o)===id);if(offer)openGameDetail(offer,false);}});
@@ -326,13 +318,30 @@
     $("genrePanel").hidden=true;$("genreTrigger").setAttribute("aria-expanded","false");
   });
   $("genrePicker").addEventListener("click",e=>e.stopPropagation());
+  $("offerKindFilters").addEventListener("click",event=>{
+    const button=event.target.closest("button[data-kind]");if(!button)return;
+    const kind=button.dataset.kind;
+    if(kind==="temporary"||kind==="permanent"){
+      const target=$(kind==="temporary"?"temporaryHeading":"permanentHeading");
+      if(target)target.scrollIntoView({behavior:"smooth",block:"start"});
+      document.querySelectorAll("#offerKindFilters .filter-chip").forEach(item=>item.classList.toggle("active",item===button));
+      return;
+    }
+    if(kind==="ending"){
+      state.endingSoonOnly=!state.endingSoonOnly;
+      state.currentPage=1;
+      button.classList.toggle("active",state.endingSoonOnly);
+      render();
+      $("temporaryHeading").scrollIntoView({behavior:"smooth",block:"start"});
+    }
+  });
   $("refreshButton").addEventListener("click",loadOffers); $("retryButton").addEventListener("click",loadOffers);
   document.addEventListener("click",event=>{if(event.target.closest(".clear-filters-action"))$("clearFilters").click();});
   $("clearFilters").addEventListener("click",()=>{
-    state.type="all"; state.genre="all"; state.currentPage=1; state.permanentPage=1; state.platforms=new Set(platformCatalog); state.query=""; state.extraFilters={multiplayer:false,coop:false,online:false,age:"all"}; $("extraFilters").querySelectorAll("input[data-extra]").forEach(input=>input.checked=false); $("ageFilter").value="all"; $("searchInput").value="";
+    state.type="all"; state.genre="all"; state.endingSoonOnly=false; state.currentPage=1; state.permanentPage=1; state.platforms=new Set(platformCatalog); state.query=""; state.extraFilters={multiplayer:false,coop:false,online:false,age:"all"}; $("extraFilters").querySelectorAll("input[data-extra]").forEach(input=>input.checked=false); $("ageFilter").value="all"; $("searchInput").value="";
     $("platformOptions").querySelectorAll('input[type="checkbox"]').forEach(input=>input.checked=true);
     persistPlatforms(); updatePlatformSummary();
-    document.querySelectorAll("#typeFilters .filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.type==="all")); document.querySelectorAll("#genreFilters .filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.genre==="all")); render();
+    document.querySelectorAll("#typeFilters .filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.type==="all")); document.querySelectorAll("#genreFilters .filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.genre==="all")); document.querySelectorAll("#offerKindFilters .filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.kind==="temporary")); render();
   });
   document.addEventListener("keydown",e=>{if(e.key==="/" && !["INPUT","TEXTAREA"].includes(document.activeElement.tagName)){e.preventDefault();$("searchInput").focus();}});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadOffers();});
