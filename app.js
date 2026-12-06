@@ -344,13 +344,15 @@
     }
   });
   $("refreshButton").addEventListener("click",loadOffers); $("retryButton").addEventListener("click",loadOffers);
-  document.addEventListener("click",event=>{if(event.target.closest(".clear-filters-action"))$("clearFilters").click();});
-  $("clearFilters").addEventListener("click",()=>{
+  function clearAllFilters(){
     state.type="all"; state.genre="all"; state.sortBy="recent"; $("sortFilter").value="recent"; state.endingSoonOnly=false; state.currentPage=1; state.permanentPage=1; state.platforms=new Set(platformCatalog); state.query=""; state.extraFilters={multiplayer:false,coop:false,online:false,age:"all"}; $("extraFilters").querySelectorAll("input[data-extra]").forEach(input=>input.checked=false); $("ageFilter").value="all"; $("searchInput").value="";
     $("platformOptions").querySelectorAll('input[type="checkbox"]').forEach(input=>input.checked=true);
     persistPlatforms(); updatePlatformSummary();
     document.querySelectorAll("#typeFilters .filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.type==="all")); document.querySelectorAll("#genreFilters .filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.genre==="all")); document.querySelectorAll("#offerKindFilters .filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.kind==="temporary")); render();
-  });
+  }
+  document.addEventListener("click",event=>{if(event.target.closest(".clear-filters-action"))clearAllFilters();});
+  const clearFiltersButton=$("clearFilters");
+  if(clearFiltersButton) clearFiltersButton.addEventListener("click",clearAllFilters);
   document.addEventListener("keydown",e=>{if(e.key==="/" && !["INPUT","TEXTAREA"].includes(document.activeElement.tagName)){e.preventDefault();$("searchInput").focus();}});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadOffers();});
   let installPrompt = null;
