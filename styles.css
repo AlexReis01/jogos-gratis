@@ -270,8 +270,3 @@
 .permanent-category{margin-top:42px;padding-top:30px}
 
 #permanentGrid{grid-template-columns:repeat(var(--offer-columns,3),minmax(0,1fr));align-items:start;grid-auto-rows:max-content}
-
-/* Data e horário em que o jogo entrou no catálogo */
-.added-at{font:9px 'DM Mono',monospace;color:#aaa5bd;line-height:1.4;margin:-2px 0 8px;overflow-wrap:anywhere}
-@media(max-width:620px){.added-at{font-size:8px;margin:-2px 0 6px}}
-@media(max-width:390px){.added-at{font-size:7px}}
