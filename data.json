@@ -1,6 +1,141 @@
 {
-  "atualizado": "2026-12-06T16:51:22+00:00",
+  "atualizado": "2026-12-06T17:00:27+00:00",
   "jogos": [
+    {
+      "id": "itch.io-bfd1f306593f3aa6",
+      "titulo": "BasicFih [Free] [Windows]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzNDEwNzc2LnBuZw==/315x250%23c/fH5bCM.png",
+      "link": "https://rfas-dev.itch.io/basicfih",
+      "publicado": "2026-12-06T16:50:00+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://rfas-dev.itch.io",
+      "data_adicionado": "2026-12-06T17:00:27+00:00"
+    },
+    {
+      "id": "itch.io-623c027b37ef5738",
+      "titulo": "Back to Physics [Free] [Puzzle] [Windows]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzNDEwNjYyLnBuZw==/315x250%23c/AgOozY.png",
+      "link": "https://nana123459919.itch.io/back-to-physics",
+      "publicado": "2026-12-06T16:48:00+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://nana123459919.itch.io",
+      "data_adicionado": "2026-12-06T17:00:27+00:00"
+    },
+    {
+      "id": "itch.io-ed49559e5c89b68e",
+      "titulo": "projectX [Free] [Shooter]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzNDEwNzU0LnBuZw==/315x250%23c/h%2B%2Bn3O.png",
+      "link": "https://kiel-go.itch.io/projectx",
+      "publicado": "2026-12-06T16:47:13+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://kiel-go.itch.io",
+      "data_adicionado": "2026-12-06T17:00:27+00:00"
+    },
+    {
+      "id": "itch.io-23d8076faa01e947",
+      "titulo": "Worst Pizza Delivery! [Free]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzNDEwNzMwLnBuZw==/315x250%23c/g9iT%2FP.png",
+      "link": "https://katzuigames.itch.io/worst-pizza-delivery",
+      "publicado": "2026-12-06T16:47:05+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://katzuigames.itch.io",
+      "data_adicionado": "2026-12-06T17:00:27+00:00"
+    },
+    {
+      "id": "itch.io-0ff2940d7b4f1977",
+      "titulo": "In Which a Scientist Gets Pushed in Time by His Innovation and Has to Trace Back with the Help of Evolution [Free]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzNDEwNjQ0LnBuZw==/315x250%23c/sCsEkX.png",
+      "link": "https://arerumi.itch.io/in-which-a-scientist-gets-pushed-in-time-by-his-innovation-and-has-to-trace-back",
+      "publicado": "2026-12-06T16:46:25+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://arerumi.itch.io",
+      "data_adicionado": "2026-12-06T17:00:27+00:00"
+    },
+    {
+      "id": "itch.io-67d335ce90c54395",
+      "titulo": "Chakravyuh [Free] [Action]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzNDA5NDQwLmpwZw==/315x250%23c/K9tPG%2F.jpg",
+      "link": "https://stane02.itch.io/chakravyuh",
+      "publicado": "2026-12-06T16:45:52+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://stane02.itch.io",
+      "data_adicionado": "2026-12-06T17:00:27+00:00"
+    },
+    {
+      "id": "itch.io-53b0359ce4cea3ce",
+      "titulo": "GridEden: Cyber-Tactical Roguelike Deckbuilder [Free] [Card Game] [Windows]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1hZ2UvNTUzNTU3MS8zMzQxMDQ2My5wbmc=/315x250%23c/sd3udV.png",
+      "link": "https://halcyonsystems86.itch.io/grideden-halcy",
+      "publicado": "2026-12-06T16:45:09+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://halcyonsystems86.itch.io",
+      "data_adicionado": "2026-12-06T17:00:27+00:00"
+    },
+    {
+      "id": "itch.io-ba2ab14ccd4ea5a8",
+      "titulo": "Jaga Warung [Free] [Simulation] [Windows]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzNDEwNzU2LnBuZw==/315x250%23c/5T9eq8.png",
+      "link": "https://refibyyan.itch.io/jaga-warung",
+      "publicado": "2026-12-06T16:44:48+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://refibyyan.itch.io",
+      "data_adicionado": "2026-12-06T17:00:27+00:00"
+    },
+    {
+      "id": "itch.io-24c00045fa2c7c40",
+      "titulo": "OneSmallChoice [Free] [Adventure] [Windows]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzNDEwMDc3LnBuZw==/315x250%23c/mqWyQo.png",
+      "link": "https://anderc.itch.io/onesmallchoice",
+      "publicado": "2026-12-06T16:41:20+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://anderc.itch.io",
+      "data_adicionado": "2026-12-06T17:00:27+00:00"
+    },
     {
       "id": "itch.io-2da3070bb2002b2c",
       "titulo": "Bloomrift [Free]",
@@ -15,6 +150,21 @@
       "gratuito_permanente": true,
       "fonte_url": "https://sun97bj.itch.io",
       "data_adicionado": "2026-12-06T16:43:24+00:00"
+    },
+    {
+      "id": "itch.io-0650e10c75e5182f",
+      "titulo": "Shattering Realm [Free] [Action]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzNDA5ODQ4LmpwZWc=/315x250%23c/AKhs5s.jpeg",
+      "link": "https://dolphinsden.itch.io/shattering-realm",
+      "publicado": "2026-12-06T16:38:16+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://dolphinsden.itch.io",
+      "data_adicionado": "2026-12-06T17:00:27+00:00"
     },
     {
       "id": "itch.io-4108fd6556982011",
@@ -75,6 +225,36 @@
       "gratuito_permanente": true,
       "fonte_url": "https://modal-473.itch.io",
       "data_adicionado": "2026-12-06T16:43:24+00:00"
+    },
+    {
+      "id": "itch.io-6af732b8566e5c74",
+      "titulo": "Please Let Me Lose [Free] [Platformer]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzNDEwNjM1LnBuZw==/315x250%23c/p4j4z%2F.png",
+      "link": "https://audreymds.itch.io/please-let-me-lose",
+      "publicado": "2026-12-06T16:36:58+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://audreymds.itch.io",
+      "data_adicionado": "2026-12-06T17:00:27+00:00"
+    },
+    {
+      "id": "itch.io-359eda48c2ce80f4",
+      "titulo": "Peace Added in Post [Free] [Puzzle]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzNDEwMDc1LnBuZw==/315x250%23c/cRfCjr.png",
+      "link": "https://march-rabbit.itch.io/peace-added-in-post",
+      "publicado": "2026-12-06T16:36:13+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://march-rabbit.itch.io",
+      "data_adicionado": "2026-12-06T17:00:27+00:00"
     },
     {
       "id": "itch.io-90bef84ed914119c",
@@ -182,6 +362,36 @@
       "data_adicionado": "2026-12-06T16:43:24+00:00"
     },
     {
+      "id": "itch.io-99d844dc58adee63",
+      "titulo": "Closing Time: The Last Guest [Free] [Adventure] [Windows] [macOS] [Linux] [Android]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzNDEwNTM4LnBuZw==/315x250%23c/7nuevy.png",
+      "link": "https://aymaanashraf.itch.io/closing-time-the-last-guest",
+      "publicado": "2026-12-06T16:27:53+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://aymaanashraf.itch.io",
+      "data_adicionado": "2026-12-06T17:00:27+00:00"
+    },
+    {
+      "id": "itch.io-6491ac6b4c5c760e",
+      "titulo": "ONE MORE SHOT! [Free] [Simulation]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzNDA2ODQyLnBuZw==/315x250%23c/slUcyf.png",
+      "link": "https://wilanta.itch.io/one-more-shot",
+      "publicado": "2026-12-06T16:26:46+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://wilanta.itch.io",
+      "data_adicionado": "2026-12-06T17:00:27+00:00"
+    },
+    {
       "id": "itch.io-1d092deb3fc31ce6",
       "titulo": "Mythrift [Free] [Strategy]",
       "valor": "",
@@ -240,6 +450,21 @@
       "gratuito_permanente": true,
       "fonte_url": "https://studiosmarihuanos.itch.io",
       "data_adicionado": "2026-12-06T16:43:24+00:00"
+    },
+    {
+      "id": "itch.io-93bfce5d6dcdedba",
+      "titulo": "Afterbang [Free] [Strategy]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzNDA4NzYxLnBuZw==/315x250%23c/VbmhJa.png",
+      "link": "https://afterbang.itch.io/afterbang",
+      "publicado": "2026-12-06T16:20:38+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://afterbang.itch.io",
+      "data_adicionado": "2026-12-06T17:00:27+00:00"
     },
     {
       "id": "itch-adult-279e3cc95fdddac8",
@@ -3436,7 +3661,7 @@
       "valor": "",
       "plataformas": "PC, itch.io",
       "fim": "",
-      "imagem": "https://img.itch.zone/aW1nLzMwNDM0MjUyLnBuZw==/original/GsQFL0.png",
+      "imagem": "",
       "link": "https://fleshforgestudio.itch.io/milk-homestead",
       "publicado": "",
       "tipo": "Game",
@@ -7407,6 +7632,21 @@
       "data_adicionado": "2026-12-06T16:43:24+00:00"
     },
     {
+      "id": "itch.io-9deaaf4436c07b71",
+      "titulo": "Let Us Go Then [Free] [Interactive Fiction]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzNDEwNzQ3LnBuZw==/315x250%23c/sWvflb.png",
+      "link": "https://tsnd.itch.io/let-us-go-then",
+      "publicado": "2026-12-06T16:16:51+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://tsnd.itch.io",
+      "data_adicionado": "2026-12-06T17:00:27+00:00"
+    },
+    {
       "id": "itch.io-3c35be387b5b67e6",
       "titulo": "Thin Ice Drift: No Brakes [Free] [Puzzle]",
       "valor": "",
@@ -7497,6 +7737,21 @@
       "data_adicionado": "2026-12-06T16:19:41+00:00"
     },
     {
+      "id": "itch.io-d1015960e4211428",
+      "titulo": "JELAGA [Free] [Platformer] [Windows]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzkyMDEzLnBuZw==/315x250%23c/fm9JuC.png",
+      "link": "https://fyiworks.itch.io/jelaga",
+      "publicado": "2026-12-06T16:13:25+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://fyiworks.itch.io",
+      "data_adicionado": "2026-12-06T17:00:27+00:00"
+    },
+    {
       "id": "itch.io-da1b9163e54b781b",
       "titulo": "Popcorn Pan [Free] [Action]",
       "valor": "",
@@ -7542,6 +7797,21 @@
       "data_adicionado": "2026-12-06T16:19:41+00:00"
     },
     {
+      "id": "itch.io-ffa59909efa27dab",
+      "titulo": "To be Better [Free] [Windows]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzNDA4ODY0LnBuZw==/315x250%23c/dg2Xlb.png",
+      "link": "https://ner34.itch.io/to-be-better",
+      "publicado": "2026-12-06T16:10:45+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://ner34.itch.io",
+      "data_adicionado": "2026-12-06T17:00:27+00:00"
+    },
+    {
       "id": "itch.io-37751b58aba2fe31",
       "titulo": "Night Light [Free] [Strategy]",
       "valor": "",
@@ -7570,6 +7840,21 @@
       "gratuito_permanente": true,
       "fonte_url": "https://wobblebox.itch.io",
       "data_adicionado": "2026-12-06T16:19:41+00:00"
+    },
+    {
+      "id": "itch.io-398878b63c2e9677",
+      "titulo": "Wobbly cat walk [Free] [Action]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzNDA5NzY1LnBuZw==/315x250%23c/tLQPkB.png",
+      "link": "https://brigantz.itch.io/wobbly-cat-walk",
+      "publicado": "2026-12-06T16:09:28+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://brigantz.itch.io",
+      "data_adicionado": "2026-12-06T17:00:27+00:00"
     },
     {
       "id": "itch.io-8899e50d0fc1ec89",
@@ -7630,6 +7915,36 @@
       "gratuito_permanente": true,
       "fonte_url": "https://rbert009.itch.io",
       "data_adicionado": "2026-12-06T16:19:41+00:00"
+    },
+    {
+      "id": "itch.io-8731c7f5ce3025e5",
+      "titulo": "Dungeon's Convict [Free] [Action]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzNDEwNTMwLnBuZw==/315x250%23c/44JFq4.png",
+      "link": "https://casualcoder-dev.itch.io/dungeons-convict",
+      "publicado": "2026-12-06T16:04:56+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://casualcoder-dev.itch.io",
+      "data_adicionado": "2026-12-06T17:00:27+00:00"
+    },
+    {
+      "id": "itch.io-57ce546a4e00bb94",
+      "titulo": "The Last Seed [Free] [Adventure] [Windows]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzNDA3Mjg4LnBuZw==/315x250%23c/t5mYmO.png",
+      "link": "https://onropxxx.itch.io/the-last-seed",
+      "publicado": "2026-12-06T16:00:45+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://onropxxx.itch.io",
+      "data_adicionado": "2026-12-06T17:00:27+00:00"
     },
     {
       "id": "itch.io-74593adc6c921519",
@@ -7707,6 +8022,36 @@
       "data_adicionado": "2026-12-06T16:43:24+00:00"
     },
     {
+      "id": "itch.io-6995401d2435d907",
+      "titulo": "Singularity [Free] [Windows]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzNDA5Nzg4LnBuZw==/315x250%23c/ZFSdEU.png",
+      "link": "https://turpatur.itch.io/singularity",
+      "publicado": "2026-12-06T15:52:38+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://turpatur.itch.io",
+      "data_adicionado": "2026-12-06T17:00:27+00:00"
+    },
+    {
+      "id": "itch.io-09508ebafd4185f7",
+      "titulo": "Everything is gonna explode [Free] [Puzzle] [Windows]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzNDA1NTY4LnBuZw==/315x250%23c/X2aV%2Ff.png",
+      "link": "https://s4dned.itch.io/everything-is-gonna-explode",
+      "publicado": "2026-12-06T15:52:34+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://s4dned.itch.io",
+      "data_adicionado": "2026-12-06T17:00:27+00:00"
+    },
+    {
       "id": "itch.io-4f05747b7478bf75",
       "titulo": "Monsters we Make Project 3 [Free]",
       "valor": "",
@@ -7720,6 +8065,21 @@
       "gratuito_permanente": true,
       "fonte_url": "https://rogerstag.itch.io",
       "data_adicionado": "2026-12-06T15:50:37+00:00"
+    },
+    {
+      "id": "itch.io-8a3805e10cdf7a67",
+      "titulo": "HackDice [Free] [Strategy] [Windows]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzNDA2NjE2LnBuZw==/315x250%23c/cKitcv.png",
+      "link": "https://nabiludiin.itch.io/hackdice",
+      "publicado": "2026-12-06T15:50:20+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://nabiludiin.itch.io",
+      "data_adicionado": "2026-12-06T17:00:27+00:00"
     },
     {
       "id": "itch.io-e585d025c5c38865",
@@ -8112,6 +8472,21 @@
       "data_adicionado": "2026-12-06T15:36:26+00:00"
     },
     {
+      "id": "itch.io-ebea1e6c44385632",
+      "titulo": "Crank Legion (Demo) [Free] [Strategy]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzNDA2MjcwLnBuZw==/315x250%23c/cncdT9.png",
+      "link": "https://moomanow.itch.io/crank-legion-demo",
+      "publicado": "2026-12-06T15:36:09+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://moomanow.itch.io",
+      "data_adicionado": "2026-12-06T17:00:27+00:00"
+    },
+    {
       "id": "itch.io-21821e7528323530",
       "titulo": "洗衣大作战 [Free] [Action] [Windows]",
       "valor": "",
@@ -8170,6 +8545,21 @@
       "gratuito_permanente": true,
       "fonte_url": "https://anniegm.itch.io",
       "data_adicionado": "2026-12-06T15:32:56+00:00"
+    },
+    {
+      "id": "itch.io-c2fbeaa18f6b1e42",
+      "titulo": "Carvels [Free] [Puzzle] [Windows]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzNDA1NjIyLnBuZw==/315x250%23c/zpO3dC.png",
+      "link": "https://korosannii.itch.io/carvels",
+      "publicado": "2026-12-06T15:32:46+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://korosannii.itch.io",
+      "data_adicionado": "2026-12-06T17:00:27+00:00"
     },
     {
       "id": "itch.io-04b4de404c0bff36",
@@ -8517,6 +8907,21 @@
       "data_adicionado": "2026-12-06T15:24:08+00:00"
     },
     {
+      "id": "itch.io-d55a9df5326850a1",
+      "titulo": "Magix Combat [Free] [Fighting]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzNDA1MTk0LnBuZw==/315x250%23c/axGVfr.png",
+      "link": "https://cloft.itch.io/magix-combat",
+      "publicado": "2026-12-06T15:23:53+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://cloft.itch.io",
+      "data_adicionado": "2026-12-06T17:00:27+00:00"
+    },
+    {
       "id": "itch.io-b5d1a8b111b5052d",
       "titulo": "Barnacle Bids [Free] [Simulation]",
       "valor": "",
@@ -8830,6 +9235,21 @@
       "gratuito_permanente": true,
       "fonte_url": "https://mightymax-games.itch.io",
       "data_adicionado": "2026-12-06T15:04:02+00:00"
+    },
+    {
+      "id": "itch.io-64aa3214d7a6255e",
+      "titulo": "Bounsend AI [Free] [Simulation] [Windows]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzNDEwNzMyLnBuZw==/315x250%23c/9i%2ByRf.png",
+      "link": "https://yasim.itch.io/bounsend-ai",
+      "publicado": "2026-12-06T15:03:29+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://yasim.itch.io",
+      "data_adicionado": "2026-12-06T17:00:27+00:00"
     },
     {
       "id": "itch.io-e1f772149726ebc8",
@@ -9177,6 +9597,21 @@
       "data_adicionado": "2026-12-06T16:43:24+00:00"
     },
     {
+      "id": "itch.io-3de4d7642a80add2",
+      "titulo": "Aura Monster [Free] [Card Game]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzNDEwOTIyLnBuZw==/315x250%23c/vAU0Gz.png",
+      "link": "https://farizidisini.itch.io/aura-monster",
+      "publicado": "2026-12-06T12:38:42+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://farizidisini.itch.io",
+      "data_adicionado": "2026-12-06T17:00:27+00:00"
+    },
+    {
       "id": "itch.io-1c7057c4f40e8dec",
       "titulo": "Pow! (C64, REU512K) [Free] [Action]",
       "valor": "",
@@ -9280,6 +9715,21 @@
       "gratuito_permanente": true,
       "fonte_url": "https://savpixels.itch.io",
       "data_adicionado": "2026-12-06T16:19:41+00:00"
+    },
+    {
+      "id": "itch.io-eee52fb9c4e2c1e6",
+      "titulo": "Three Day's Notice [Free] [Windows]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzNDAzNjIxLnBuZw==/315x250%23c/hxvN4b.png",
+      "link": "https://jambread-studio.itch.io/three-days-notice",
+      "publicado": "2026-12-06T11:02:01+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://jambread-studio.itch.io",
+      "data_adicionado": "2026-12-06T17:00:27+00:00"
     },
     {
       "id": "itch.io-8ba323537a7abb4c",
@@ -9715,6 +10165,21 @@
       "gratuito_permanente": true,
       "fonte_url": "https://cybertumbler.itch.io",
       "data_adicionado": "2026-12-06T09:22:53+00:00"
+    },
+    {
+      "id": "itch.io-c95237fa4b76309c",
+      "titulo": "Snow - Galaxy War [Free] [Platformer]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzg3MTAzLnBuZw==/315x250%23c/SLs6Y3.png",
+      "link": "https://hollowwick.itch.io/snow-galaxy-war",
+      "publicado": "2026-12-06T09:03:35+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://hollowwick.itch.io",
+      "data_adicionado": "2026-12-06T17:00:27+00:00"
     },
     {
       "id": "itch.io-c2ab16f7bb8796e0",
@@ -12147,6 +12612,21 @@
       "data_adicionado": "2026-12-05T19:20:29+00:00"
     },
     {
+      "id": "itch.io-e34926602ee7177b",
+      "titulo": "Too much ads [Free]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzNDEwOTU4LnBuZw==/315x250%23c/UrC8oj.png",
+      "link": "https://itstimothy999.itch.io/too-much-ads",
+      "publicado": "2026-12-05T19:01:46+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://itstimothy999.itch.io",
+      "data_adicionado": "2026-12-06T17:00:27+00:00"
+    },
+    {
       "id": "itch.io-05480b42ae146e40",
       "titulo": "Swarm Rush [Free] [Action]",
       "valor": "",
@@ -12160,6 +12640,21 @@
       "gratuito_permanente": true,
       "fonte_url": "https://flickper.itch.io",
       "data_adicionado": "2026-12-05T18:59:06+00:00"
+    },
+    {
+      "id": "itch.io-c1f3c8f485a53af4",
+      "titulo": "Calculus? Hold My Deck! [Free] [Windows]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzNDEwMzY4LmdpZg==/original/%2FccNwM.gif",
+      "link": "https://blank-creation.itch.io/calculus-hold-my-deck",
+      "publicado": "2026-12-05T18:42:58+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://blank-creation.itch.io",
+      "data_adicionado": "2026-12-06T17:00:27+00:00"
     },
     {
       "id": "itch.io-283715dea3d2678f",
@@ -12655,6 +13150,21 @@
       "gratuito_permanente": true,
       "fonte_url": "https://creativetherapyco.itch.io",
       "data_adicionado": "2026-12-05T17:12:33+00:00"
+    },
+    {
+      "id": "itch.io-508473cd91e4345b",
+      "titulo": "Saya akan LAWAN!!! [Free] [Role Playing]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMzg2NTg5LnBuZw==/315x250%23c/V2PZ%2F9.png",
+      "link": "https://joyzstudio.itch.io/saya-akan-lawan",
+      "publicado": "2026-12-05T16:52:42+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://joyzstudio.itch.io",
+      "data_adicionado": "2026-12-06T17:00:27+00:00"
     },
     {
       "id": "itch.io-dc221deae4c7b518",
@@ -20840,6 +21350,21 @@
       "data_adicionado": "2026-12-01T23:59:23+00:00"
     },
     {
+      "id": "itch.io-48d2f7684499a14a",
+      "titulo": "Bites Silly Symphonies - The Lost Jolly Meal [Free] [Role Playing]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzNDEwMTg3LmpwZw==/315x250%23c/K6yi%2Fe.jpg",
+      "link": "https://bitesyourfinger.itch.io/tljm",
+      "publicado": "2026-12-01T20:47:01+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://bitesyourfinger.itch.io",
+      "data_adicionado": "2026-12-06T17:00:27+00:00"
+    },
+    {
       "id": "itch.io-695ff3479d1f83d8",
       "titulo": "MyCampusOnline [Free] [Role Playing] [Windows]",
       "valor": "",
@@ -20853,6 +21378,21 @@
       "gratuito_permanente": true,
       "fonte_url": "https://joeyculture.itch.io",
       "data_adicionado": "2026-12-01T20:11:05+00:00"
+    },
+    {
+      "id": "itch.io-9a85f348b608f604",
+      "titulo": "Slaughter [Free] [Strategy] [Windows] [macOS] [Linux]",
+      "valor": "",
+      "plataformas": "PC, itch.io",
+      "fim": "",
+      "imagem": "https://img.itch.zone/aW1nLzMzMTM5Nzk5LnBuZw==/315x250%23c/wXEEME.png",
+      "link": "https://cybermonkey.itch.io/slaughter",
+      "publicado": "2026-12-01T19:36:47+00:00",
+      "tipo": "Game",
+      "fonte": "itch.io",
+      "gratuito_permanente": true,
+      "fonte_url": "https://cybermonkey.itch.io",
+      "data_adicionado": "2026-12-06T17:00:27+00:00"
     },
     {
       "id": "itch.io-5b4a17cb822f6a33",
