@@ -4,7 +4,7 @@ from unittest.mock import patch
 import urllib.parse
 from datetime import datetime, timezone
 
-from notificar_jogos import extract_rows, normalize_offer, parse_datetime, valid_https_url, fetch_offers, guard_empty_catalog, FeedError, enrich_catalog_images, merge_preserved_permanent_offers
+from notificar_jogos import extract_rows, normalize_offer, parse_datetime, valid_https_url, fetch_offers, guard_empty_catalog, FeedError, enrich_catalog_images, merge_preserved_permanent_offers, add_first_seen_dates
 
 
 NOW = datetime(2026, 12, 2, 12, 0, tzinfo=timezone.utc)
@@ -103,6 +103,22 @@ class OfferValidationTests(unittest.TestCase):
 
         self.assertEqual({item["id"] for item in result}, {"itch-old-game", "new-game"})
         self.assertNotIn("temporary-old", {item["id"] for item in result})
+
+    @patch("notificar_jogos.DATA_FILE")
+    def test_first_seen_date_is_stable_and_added_for_new_games(self, data_file):
+        data_file.exists.return_value = True
+        data_file.read_text.return_value = json.dumps({"jogos": [
+            {"id": "old", "data_adicionado": "2026-12-01T10:00:00+00:00"},
+            {"id": "published", "publicado": "2026-11-30T10:00:00+00:00"},
+        ]})
+        incoming = [{"id": "old"}, {"id": "published"}, {"id": "new"}]
+        with patch("notificar_jogos.datetime") as clock:
+            clock.now.return_value = datetime(2026, 12, 6, 12, 0, tzinfo=timezone.utc)
+            clock.now.return_value.isoformat.return_value = "2026-12-06T12:00:00+00:00"
+            result = add_first_seen_dates(incoming)
+        self.assertEqual(result[0]["data_adicionado"], "2026-12-01T10:00:00+00:00")
+        self.assertEqual(result[1]["data_adicionado"], "2026-11-30T10:00:00+00:00")
+        self.assertTrue(result[2]["data_adicionado"])
 
     @patch("notificar_jogos.DATA_FILE")
     def test_current_feed_version_wins_for_existing_permanent_game(self, data_file):
