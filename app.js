@@ -65,6 +65,7 @@
   function escapeText(value){ return clean(value); }
   function safeUrl(value){ try { const u=new URL(value, location.href); return ["http:","https:"].includes(u.protocol) ? u.href : ""; } catch (_) { return ""; } }
   function formatExpiry(offer){ const d=expiry(offer); if(!d) return "Prazo não informado"; return "Até " + d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"}); }
+  function formatAddedAt(offer){ const raw=clean(offer.publicado || offer.data_adicionado || offer.adicionado_em || offer.added_at || offer.first_seen || offer.published_at || offer.created_at); if(!raw) return "Data de inclusão não informada"; const date=new Date(raw); if(Number.isNaN(date.getTime())) return "Data de inclusão não informada"; return "Adicionado em "+date.toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}); }
   function updatePlatformSummary(){
     const total=platformCatalog.length, selected=state.platforms.size;
     $("platformSelectedCount").textContent=selected===total?"Todas":selected+" de "+total;
@@ -175,6 +176,7 @@
     const content=document.createElement("div"); content.className="offer-content";
     const platform=document.createElement("div"); platform.className="platform-name"; platform.textContent=platformList(offer).join(" · ") || "Plataforma não informada";
     const source=document.createElement("div"); source.className="source-name"; source.textContent=offer.fonte ? "Fonte: "+offer.fonte : "";
+    const addedAt=document.createElement("div"); addedAt.className="added-at"; addedAt.textContent=formatAddedAt(offer);
     const title=document.createElement("h3"); title.textContent=escapeText(offer.titulo || offer.title || "Oferta grátis");
     const meta=document.createElement("div"); meta.className="offer-meta";
     const end=document.createElement("span"); end.textContent=formatExpiry(offer);
@@ -182,7 +184,7 @@
     meta.append(end,price);
     const link=safeUrl(offer.link || offer.url); const action=document.createElement("a"); action.className="claim-button"; action.textContent="RESGATAR OFERTA ↗"; action.href=link || "#"; action.target="_blank"; action.rel="noopener noreferrer"; if(!link){action.setAttribute("aria-disabled","true");action.style.opacity=".5";action.addEventListener("click",e=>e.preventDefault());}
     const details=document.createElement("button"); details.type="button"; details.className="details-button"; details.textContent="VER DETALHES"; details.addEventListener("click",()=>openGameDetail(offer));
-    content.append(platform,source,title,meta,details,action); card.append(cover,content); return card;
+    content.append(platform,source,addedAt,title,meta,details,action); card.append(cover,content); return card;
   }
   function publishedTime(offer){
     const raw=clean(offer.publicado || offer.data_adicionado || offer.adicionado_em || offer.added_at || offer.first_seen || offer.published_at || offer.created_at);
