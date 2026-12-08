@@ -2,7 +2,7 @@ name: Agendador NotGames Kiko
 
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
