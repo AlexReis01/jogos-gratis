@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-17T14:09:47+00:00",
+  "atualizado": "2026-12-17T15:49:04+00:00",
   "jogos": [
     {
       "id": "itch.io-1261a6ad14d235d2",
@@ -17964,7 +17964,7 @@
       "valor": "",
       "plataformas": "PC, itch.io",
       "fim": "",
-      "imagem": "https://img.itch.zone/aW1nLzMzMjQxMzI5LmpwZw==/original/E%2Ba8FO.jpg",
+      "imagem": "",
       "link": "https://nacar3dx.itch.io/kum3d",
       "publicado": "",
       "tipo": "Game",
@@ -19281,7 +19281,7 @@
       "valor": "",
       "plataformas": "PC, itch.io",
       "fim": "",
-      "imagem": "https://img.itch.zone/aW1nLzE3NTg4ODc1LnBuZw==/original/bSZQgH.png",
+      "imagem": "",
       "link": "https://ohnoanotherbutton.itch.io/dont-fear-the-jester",
       "publicado": "",
       "tipo": "Game",
@@ -19424,7 +19424,7 @@
       "valor": "",
       "plataformas": "PC, itch.io",
       "fim": "",
-      "imagem": "https://img.itch.zone/aW1nLzMyMTk1MzM3LmpwZw==/315x250%23c/eAc7YV.jpg",
+      "imagem": "https://img.itch.zone/aW1nLzM0MDk3MDkxLmpwZw==/315x250%23c/pcAH%2Fo.jpg",
       "link": "https://bohohon.itch.io/deep-vault-69",
       "publicado": "",
       "tipo": "Game",
@@ -37190,21 +37190,6 @@
       "gratuito_permanente": true,
       "fonte_url": "https://boldo.itch.io",
       "data_adicionado": "2026-12-08T15:58:07+00:00"
-    },
-    {
-      "id": "gog-590df90784d4b48c",
-      "titulo": "The Adventures of Tango Rio",
-      "valor": "",
-      "plataformas": "PC, GOG",
-      "fim": "",
-      "imagem": "https://uploads.freegogpcgames.com/image/the-adventures-of-tango-rio.webp",
-      "link": "https://freegogpcgames.com/43579/the-adventures-of-tango-rio/",
-      "publicado": "2026-11-17T15:03:26+00:00",
-      "tipo": "Game",
-      "fonte": "GOG",
-      "gratuito_permanente": false,
-      "fonte_url": "https://freegogpcgames.com",
-      "data_adicionado": "2026-11-17T15:03:26+00:00"
     },
     {
       "id": "itch.io-08c733f5ec02bf59",
